@@ -26,18 +26,18 @@ export function Hero({ onOpenContact }: HeroProps) {
       ref={sectionRef}
       className="relative flex w-full flex-col justify-between overflow-x-clip overflow-y-hidden bg-[#FCF7F2]"
     >
-      {/* Extended Sky Backdrop (ceu.webp) with fine photographic grainy texture */}
+      {/* Extended Sky Backdrop (ceu2.webp) with fine photographic grainy texture */}
       <motion.div
         style={{ y: skyY }}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
         <img
-          src="/images/ceu.webp"
+          src="/images/ceu2.webp"
           alt=""
           className="h-full w-full object-cover object-top"
         />
-        {/* Crisp analog film grain overlay over ceu.webp */}
+        {/* Crisp analog film grain overlay over ceu2.webp */}
         <div className="sky-grain absolute inset-0 opacity-[0.26] mix-blend-overlay" />
         <div className="sky-grain absolute inset-0 opacity-[0.10] mix-blend-multiply" />
       </motion.div>
