@@ -1,0 +1,113 @@
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
+import Lenis from 'lenis';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { ImpactRibbon } from './components/ImpactRibbon';
+import { SolutionsStage } from './components/SolutionsStage';
+import {
+  SavingsSimulator,
+  type SimulationSummary,
+} from './components/SavingsSimulator';
+import { ProjectsBento } from './components/ProjectsBento';
+import { ProcessTimeline } from './components/ProcessTimeline';
+import { AboutAndTestimonials } from './components/AboutAndTestimonials';
+import { FaqAndContact } from './components/FaqAndContact';
+import { Footer } from './components/Footer';
+import GradualBlur from './components/ui/GradualBlur';
+
+export default function App() {
+  const [selectedService, setSelectedService] = useState<string | null>(null);
+  const [simulation, setSimulation] = useState<SimulationSummary | null>(null);
+
+  // Smooth inertial scroll via Lenis (disabled automatically if prefers-reduced-motion)
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    // Smoothly handle in-page anchor links with Lenis
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]');
+      if (!target) return;
+      const hash = target.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const el = document.querySelector(hash);
+      if (el instanceof HTMLElement) {
+        e.preventDefault();
+        lenis.scrollTo(el, { offset: -76 });
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      document.removeEventListener('click', handleAnchorClick);
+      lenis.destroy();
+    };
+  }, []);
+
+  const handleSelectService = (serviceTitle: string) => {
+    setSelectedService(serviceTitle);
+    setSimulation(null);
+  };
+
+  const handleApplySimulation = (summary: SimulationSummary) => {
+    setSimulation(summary);
+    setSelectedService('Autoconsumo Solar 24h');
+  };
+
+  const handleClearContext = () => {
+    setSelectedService(null);
+    setSimulation(null);
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#FCF7F2] text-[#0E1A14]">
+        <Navbar onOpenContact={() => {}} />
+
+        <main>
+          <Hero onOpenContact={() => {}} />
+          <ImpactRibbon />
+          <SolutionsStage onSelectService={handleSelectService} />
+          <SavingsSimulator onApplySimulation={handleApplySimulation} />
+          <ProjectsBento />
+          <ProcessTimeline />
+          <AboutAndTestimonials />
+          <FaqAndContact
+            selectedService={selectedService}
+            simulation={simulation}
+            onClearContext={handleClearContext}
+          />
+        </main>
+
+        <Footer />
+
+        <GradualBlur
+          target="page"
+          position="bottom"
+          height="4.5rem"
+          strength={1.15}
+          layers={6}
+          curve="ease-out"
+          autoHide
+        />
+      </div>
+    </MotionConfig>
+  );
+}

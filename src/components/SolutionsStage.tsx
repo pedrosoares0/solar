@@ -1,0 +1,198 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BatteryCharging,
+  ChartLineUp,
+  Gauge,
+  ThermometerHot,
+  Wind,
+  Wrench,
+} from '@phosphor-icons/react';
+import { Reveal, SNAPPY_EASE } from './ui/Primitives';
+import { cn } from '../lib/cn';
+
+interface SolutionsStageProps {
+  onSelectService: (serviceTitle: string) => void;
+}
+
+interface BenefitSolutionItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  icon: typeof Gauge;
+}
+
+const BENEFIT_ITEMS: BenefitSolutionItem[] = [
+  {
+    id: 'fotovoltaico',
+    title: 'Autoconsumo Solar Fotovoltaico',
+    description:
+      'Reduza até 75% na fatura elétrica com módulos monocristalinos Tier-1 e 25 anos de garantia de rendimento.',
+    image: '/images/service-fotovoltaico.jpg',
+    icon: Gauge,
+  },
+  {
+    id: 'baterias',
+    title: 'Baterias & Autonomia 24h',
+    description:
+      'Armazene o excedente solar diurno para alimentar a moradia à noite e integrar carregamento de veículos elétricos.',
+    image: '/images/project-moradia.jpg',
+    icon: BatteryCharging,
+  },
+  {
+    id: 'aerotermia',
+    title: 'Aerotermia, Geotermia & Solar Térmico',
+    description:
+      'Aquecimento central hidráulico, piso radiante e águas quentes sanitárias com eficiência sazonal A+++.',
+    image: '/images/service-aerotermia.jpg',
+    icon: ThermometerHot,
+  },
+  {
+    id: 'climatizacao',
+    title: 'Climatização Silenciosa Integrada',
+    description:
+      'Sistemas inverter e condutas ocultas desenhadas para o conforto térmico invisível em moradias e empresas.',
+    image: '/images/service-climatizacao.jpg',
+    icon: Wind,
+  },
+  {
+    id: 'valorizacao',
+    title: 'Valorização do Imóvel & Classe A+',
+    description:
+      'Imóveis eficientes e energeticamente autónomos elevam a certificação energética e o valor patrimonial.',
+    image: '/images/project-industria.jpg',
+    icon: ChartLineUp,
+  },
+  {
+    id: 'manutencao',
+    title: 'Chave na Mão & Assistência em Viseu',
+    description:
+      'Projeto técnico, licenciamento DGEG e manutenção preventiva assegurados pela nossa equipa residente desde 2008.',
+    image: '/images/about-engineering.jpg',
+    icon: Wrench,
+  },
+];
+
+export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
+  const [activeIndex, setActiveIndex] = useState<number>(2);
+  const active = BENEFIT_ITEMS[activeIndex] ?? BENEFIT_ITEMS[0];
+
+  return (
+    <section id="solucoes" className="relative bg-[#FCF7F2] py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <Reveal className="max-w-2xl">
+          <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.06]">
+            Engenharia integrada para produzir e climatizar com eficiência.
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-[#4C5B53] sm:text-base max-w-[52ch]">
+            Soluções completas de energia solar, armazenamento e climatização
+            dimensionadas pela nossa equipa técnica em Viseu.
+          </p>
+        </Reveal>
+
+        {/* Solaris Benefits-inspired Split Architectural Showcase */}
+        <div className="mt-10 rounded-[28px] border border-[#E8E0D5] bg-[#F3EFE8] p-2.5 sm:p-3">
+          <div className="grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-12 lg:gap-3">
+            {/* Left Vertical Interactive Stack (6 cols) */}
+            <div className="flex flex-col gap-2.5 lg:col-span-6">
+              {BENEFIT_ITEMS.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                const Icon = item.icon;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-expanded={isActive}
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      onSelectService(item.title);
+                    }}
+                    className={cn(
+                      'group w-full rounded-[18px] bg-white px-5 py-4 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5]',
+                      isActive
+                        ? 'shadow-[0_14px_34px_-24px_rgba(15,20,18,0.22)] ring-1 ring-[#0F1412]/8'
+                        : 'hover:bg-[#FDFBF8]'
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
+                        <span
+                          className={cn(
+                            'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
+                            isActive
+                              ? 'bg-[#D9F056] text-[#0F1412]'
+                              : 'bg-transparent text-[#2B3730] group-hover:bg-[#F5EFE7]'
+                          )}
+                        >
+                          <Icon weight="regular" className="h-[18px] w-[18px]" />
+                        </span>
+                        <span className="font-display text-[16px] font-medium tracking-[-0.015em] text-[#0F1412] sm:text-[17px]">
+                          {item.title}
+                        </span>
+                      </div>
+
+                      <span
+                        className={cn(
+                          'flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-200',
+                          isActive
+                            ? 'text-[#0F1412]'
+                            : 'text-[#6A7770] group-hover:text-[#0F1412]'
+                        )}
+                        aria-hidden="true"
+                      >
+                        {isActive ? (
+                          <ArrowUpRight weight="regular" className="h-4 w-4" />
+                        ) : (
+                          <ArrowRight
+                            weight="regular"
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                          />
+                        )}
+                      </span>
+                    </div>
+
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: SNAPPY_EASE }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pt-2.5 pr-6 text-[14px] leading-relaxed text-[#55645C]">
+                            {item.description}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Clean Full-Height Architectural Photography (6 cols) */}
+            <div className="relative min-h-[300px] overflow-hidden rounded-[20px] bg-[#E8E0D5] sm:min-h-[380px] lg:col-span-6 lg:min-h-full">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={active.image}
+                  src={active.image}
+                  alt={active.title}
+                  initial={{ opacity: 0, scale: 1.035 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.99 }}
+                  transition={{ duration: 0.45, ease: SNAPPY_EASE }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
