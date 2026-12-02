@@ -21,10 +21,10 @@ export function Footer() {
 
   return (
     <footer className="relative bg-[#FCF7F2] text-[#0F1412]">
-      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Centered Dark GeoSolar Logo */}
+      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Centered Logo, Legal & Dev Credit */}
       <div
         ref={bannerRef}
-        className="relative flex min-h-[280px] w-full items-center justify-center overflow-hidden sm:min-h-[360px] lg:min-h-[430px]"
+        className="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden sm:min-h-[390px] lg:min-h-[450px]"
       >
         <motion.div
           style={{ y: skyY }}
@@ -46,7 +46,7 @@ export function Footer() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.9, ease: SNAPPY_EASE }}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 z-10 w-[34%] max-w-[440px] min-w-[140px] select-none"
+          className="pointer-events-none absolute bottom-0 left-0 z-10 w-[33%] max-w-[430px] min-w-[130px] select-none"
         >
           <img
             src="/images/placa-footer.webp"
@@ -62,7 +62,7 @@ export function Footer() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.9, delay: 0.08, ease: SNAPPY_EASE }}
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 z-10 w-[34%] max-w-[440px] min-w-[140px] select-none"
+          className="pointer-events-none absolute right-0 bottom-0 z-10 w-[33%] max-w-[430px] min-w-[130px] select-none"
         >
           <img
             src="/images/placa-footer.webp"
@@ -71,48 +71,104 @@ export function Footer() {
           />
         </motion.div>
 
-        {/* Centered Monumental Dark GeoSolar Logo */}
-        <motion.a
-          href="#topo"
-          aria-label="GeoSolar — Voltar ao topo"
-          initial={{ opacity: 0, y: 22, scale: 0.95, filter: 'blur(6px)' }}
-          whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-          className="relative z-20 mx-auto block w-[58%] max-w-[540px] px-4 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02]"
-        >
-          <span className="relative block w-full">
-            <img
-              src="/images/logo-geo.png"
-              alt="GeoSolar"
-              className="w-full opacity-0 select-none"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-[#121715]"
-              style={{
-                maskImage: "url('/images/logo-geo.png')",
-                WebkitMaskImage: "url('/images/logo-geo.png')",
-                maskSize: 'contain',
-                WebkitMaskSize: 'contain',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-                maskPosition: 'center',
-                WebkitMaskPosition: 'center',
-              }}
-            />
-          </span>
-        </motion.a>
+        {/* Centered Brand Stack: GeoSolar Logo + Legal Info + Dev Credit */}
+        <div className="relative z-20 mx-auto flex w-full max-w-[600px] flex-col items-center px-6 py-12 text-center">
+          <motion.a
+            href="#topo"
+            aria-label="GeoSolar — Voltar ao topo"
+            initial={{ opacity: 0, y: 22, scale: 0.95, filter: 'blur(6px)' }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
+            className="block w-[76%] max-w-[500px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02]"
+          >
+            <span className="relative block w-full">
+              <img
+                src="/images/logo-geo.png"
+                alt="GeoSolar"
+                className="w-full opacity-0 select-none"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#121715]"
+                style={{
+                  maskImage: "url('/images/logo-geo.png')",
+                  WebkitMaskImage: "url('/images/logo-geo.png')",
+                  maskSize: 'contain',
+                  WebkitMaskSize: 'contain',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskPosition: 'center',
+                  WebkitMaskPosition: 'center',
+                }}
+              />
+            </span>
+          </motion.a>
+
+          {/* Compact Legal & Fiscal Line */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, delay: 0.26, ease: SNAPPY_EASE }}
+            className="mt-6 space-y-0.5 text-[11px] leading-relaxed font-medium text-[#121715]/80 sm:text-xs"
+          >
+            <p>
+              © {new Date().getFullYear()} {COMPANY.legalName}
+            </p>
+            <p className="font-mono text-[10.5px] text-[#121715]/75 tabular-nums sm:text-[11px]">
+              NIF {COMPANY.nif} · CAE 43222 · Viseu
+            </p>
+          </motion.div>
+
+          {/* Developer Attribution with Masked Pedro Soares Logo */}
+          <motion.a
+            href="https://github.com/pedrosoares0"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Desenvolvido por Pedro Soares (GitHub)"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, delay: 0.34, ease: SNAPPY_EASE }}
+            className="group mt-3.5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium text-[#121715]/80 transition-opacity duration-200 hover:text-[#121715]"
+          >
+            <span>Desenvolvido por</span>
+            <span className="relative inline-block h-[18px] w-auto">
+              <img
+                src="/images/logo-pedro.webp"
+                alt="Pedro Soares"
+                className="h-[18px] w-auto opacity-0 select-none"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#121715] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                style={{
+                  maskImage: "url('/images/logo-pedro.webp')",
+                  WebkitMaskImage: "url('/images/logo-pedro.webp')",
+                  maskSize: 'contain',
+                  WebkitMaskSize: 'contain',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskPosition: 'left center',
+                  WebkitMaskPosition: 'left center',
+                }}
+              />
+            </span>
+          </motion.a>
+        </div>
       </div>
 
-      {/* 2. Ultra-Clean Essential Footer Strip */}
+      {/* 2. Ultra-Clean Essential Contact Strip Below the Sky Banner */}
       <div className="border-t border-[#E5DDD2] bg-[#FCF7F2]">
-        <div className="mx-auto max-w-[1440px] px-6 py-7 sm:px-10 lg:px-12">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            {/* Essential Direct Contacts */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13.5px] text-[#25312B]">
+        <div className="mx-auto max-w-[1440px] px-6 py-6 sm:px-10 lg:px-12">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-[#25312B]">
               <span className="inline-flex items-center gap-2">
-                <MapPin weight="fill" className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]" />
+                <MapPin
+                  weight="fill"
+                  className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
+                />
                 <span>
                   {COMPANY.address}, {COMPANY.postal}
                 </span>
@@ -122,7 +178,10 @@ export function Footer() {
                 href={COMPANY.phoneHref}
                 className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#0F1412]"
               >
-                <Phone weight="fill" className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]" />
+                <Phone
+                  weight="fill"
+                  className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
+                />
                 <span>{COMPANY.phone}</span>
               </a>
 
@@ -138,7 +197,6 @@ export function Footer() {
               </a>
             </div>
 
-            {/* Compact External Links */}
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={COMPANY.mapsUrl}
@@ -164,13 +222,6 @@ export function Footer() {
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
             </div>
-          </div>
-
-          <div className="mt-5 flex flex-col gap-1.5 border-t border-[#E5DDD2]/80 pt-5 text-xs text-[#6B7A71] sm:flex-row sm:items-center sm:justify-between">
-            <span>© {new Date().getFullYear()} {COMPANY.legalName}</span>
-            <span className="font-mono tabular-nums">
-              NIF {COMPANY.nif} · CAE 43222 · Viseu
-            </span>
           </div>
         </div>
       </div>
