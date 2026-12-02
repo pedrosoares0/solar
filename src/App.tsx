@@ -12,6 +12,7 @@ import {
 import { ProjectsBento } from './components/ProjectsBento';
 import { ProcessTimeline } from './components/ProcessTimeline';
 import { AboutAndTestimonials } from './components/AboutAndTestimonials';
+import { GalleryCarousel } from './components/GalleryCarousel';
 import { FaqSection } from './components/FaqSection';
 import { FaqAndContact } from './components/FaqAndContact';
 import { Footer } from './components/Footer';
@@ -90,6 +91,7 @@ export default function App() {
           <ProjectsBento />
           <ProcessTimeline />
           <AboutAndTestimonials />
+          <GalleryCarousel />
           <FaqSection />
           <FaqAndContact
             selectedService={selectedService}
