@@ -102,6 +102,23 @@ input[type="range"].solar-slider::-moz-range-thumb {
   transition: transform 160ms var(--ease-snappy);
 }
 
+/* Whisper-soft GPU-only diagonal sunlight breathing (transform + opacity only) */
+@keyframes sun-drift {
+  0%, 100% {
+    opacity: 0.86;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(10px, 6px, 0) scale(1.02);
+  }
+}
+
+.animate-sun-drift {
+  animation: sun-drift 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 /* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
