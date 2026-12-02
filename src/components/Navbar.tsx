@@ -67,11 +67,11 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               scrolled ? 'opacity-100' : 'opacity-0'
             )}
           />
-          {/* Masked warm cream-beige logo over Hero sky */}
+          {/* Masked crisp black logo over Hero sky */}
           <span
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute inset-0 left-1 bg-[#FCF7F2] transition-opacity duration-400 drop-shadow-[0_1px_6px_rgba(15,20,18,0.12)]',
+              'pointer-events-none absolute inset-0 left-1 bg-[#0F1412] transition-opacity duration-400',
               scrolled ? 'opacity-0' : 'opacity-100'
             )}
             style={{

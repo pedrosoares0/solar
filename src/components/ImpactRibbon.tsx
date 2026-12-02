@@ -42,15 +42,6 @@ export function ImpactRibbon() {
       aria-label="Indicadores GeoSolar"
       className="relative border-b border-[#E6DACB] bg-[#FCF7F2]"
     >
-      {/* Signature solid #D9F056 hairline accent */}
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, ease: SNAPPY_EASE }}
-        className="h-[2px] w-full origin-left bg-[#D9F056]"
-      />
-
       <div className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10 lg:px-12 lg:py-12">
         <div className="grid grid-cols-2 gap-y-8 gap-x-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#E6DACB]">
           {IMPACT_METRICS.map((metric, idx) => (

@@ -52,9 +52,9 @@ export function PrimaryCta({
   disabled = false,
 }: PrimaryCtaProps) {
   const styles = cn(
-    'group inline-flex items-center justify-between gap-3 rounded-full font-medium whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5] focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none',
-    size === 'sm' && 'pl-4 pr-1.5 py-1.5 text-[13.5px]',
-    size === 'md' && 'pl-5 pr-1.5 py-1.5 text-[14.5px]',
+    'group inline-flex items-center justify-between gap-3 rounded-[11px] font-medium whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5] focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none',
+    size === 'sm' && 'pl-3.5 pr-1.5 py-1.5 text-[13.5px]',
+    size === 'md' && 'pl-4 pr-1.5 py-1.5 text-[14.5px]',
     size === 'lg' && 'pl-5 pr-2 py-2 text-[15px]',
     variant === 'dark' &&
       'bg-[#131916] text-white border border-white/10 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.22),inset_0_-2px_0_rgba(0,0,0,0.48),0_10px_24px_-10px_rgba(15,20,18,0.48),0_2px_4px_rgba(15,20,18,0.16)] hover:bg-[#1C2521] active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45),0_4px_12px_-6px_rgba(15,20,18,0.4)]',
@@ -68,7 +68,7 @@ export function PrimaryCta({
   );
 
   const badgeStyles = cn(
-    'flex items-center justify-center rounded-full transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+    'flex items-center justify-center rounded-[7px] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
     size === 'sm' ? 'h-7 w-7' : 'h-8 w-8',
     variant === 'dark' &&
       'bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),inset_0_-1.5px_0_rgba(15,20,18,0.18)]',
