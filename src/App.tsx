@@ -17,6 +17,7 @@ import { FaqSection } from './components/FaqSection';
 import { FaqAndContact } from './components/FaqAndContact';
 import { Footer } from './components/Footer';
 import GradualBlur from './components/ui/GradualBlur';
+import { SectionReveal } from './components/ui/Primitives';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<string | null>(null);
@@ -30,7 +31,7 @@ export default function App() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.072,
+      lerp: 0.075,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,
       smoothWheel: true,
@@ -51,7 +52,7 @@ export default function App() {
       const el = document.querySelector(hash);
       if (el instanceof HTMLElement) {
         e.preventDefault();
-        lenis.scrollTo(el, { offset: -76 });
+        lenis.scrollTo(el, { offset: -72 });
       }
     };
 
@@ -85,29 +86,58 @@ export default function App() {
 
         <main>
           <Hero onOpenContact={() => {}} />
-          <ImpactRibbon />
-          <SolutionsStage onSelectService={handleSelectService} />
-          <SavingsSimulator onApplySimulation={handleApplySimulation} />
-          <ProjectsBento />
-          <ProcessTimeline />
-          <AboutAndTestimonials />
-          <GalleryCarousel />
-          <FaqSection />
-          <FaqAndContact
-            selectedService={selectedService}
-            simulation={simulation}
-            onClearContext={handleClearContext}
-          />
+
+          <SectionReveal>
+            <ImpactRibbon />
+          </SectionReveal>
+
+          <SectionReveal>
+            <SolutionsStage onSelectService={handleSelectService} />
+          </SectionReveal>
+
+          <SectionReveal>
+            <SavingsSimulator onApplySimulation={handleApplySimulation} />
+          </SectionReveal>
+
+          <SectionReveal>
+            <ProjectsBento />
+          </SectionReveal>
+
+          <SectionReveal preserveSticky>
+            <ProcessTimeline />
+          </SectionReveal>
+
+          <SectionReveal>
+            <AboutAndTestimonials />
+          </SectionReveal>
+
+          <SectionReveal>
+            <GalleryCarousel />
+          </SectionReveal>
+
+          <SectionReveal>
+            <FaqSection />
+          </SectionReveal>
+
+          <SectionReveal>
+            <FaqAndContact
+              selectedService={selectedService}
+              simulation={simulation}
+              onClearContext={handleClearContext}
+            />
+          </SectionReveal>
         </main>
 
-        <Footer />
+        <SectionReveal>
+          <Footer />
+        </SectionReveal>
 
         <GradualBlur
           target="page"
           position="bottom"
           height="3.25rem"
           strength={0.65}
-          layers={6}
+          layers={4}
           curve="ease-out"
           autoHide
         />

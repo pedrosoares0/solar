@@ -116,8 +116,9 @@ const FIT_ASPECT: Partial<Record<FlexCarouselFit, number>> = {
   square: 1,
   landscape: 4 / 3,
 };
-const TAPS = 12;
-const PIXEL_BUDGET = 4.5e6;
+const TAPS = 6;
+const PIXEL_BUDGET = 1.65e6;
+const MAX_TEX_DIM = 960;
 const INTRO_DURATION: Record<string, number> = {
   rise: 2.1,
   bloom: 1.6,
@@ -418,11 +419,12 @@ export default function FlexCarousel({
     if (!container) return undefined;
 
     const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
+      dpr: Math.min(window.devicePixelRatio || 1, 1.5),
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
+      powerPreference: 'high-performance',
     });
     const gl = renderer.gl;
     if (!renderer.isWebgl2) {
@@ -467,7 +469,7 @@ export default function FlexCarousel({
       width: 2,
       height: 2,
       depth: false,
-      minFilter: gl.LINEAR_MIPMAP_LINEAR,
+      minFilter: gl.LINEAR,
       magFilter: gl.LINEAR,
     });
 
@@ -577,29 +579,34 @@ export default function FlexCarousel({
       image.decoding = 'async';
       image.onload = () => {
         if (!alive || !slots.includes(slot)) return;
-        texture.image = image;
-        texture.update();
-        slot.image = [image.naturalWidth || 1, image.naturalHeight || 1];
-        slot.aspect = slot.image[0] / slot.image[1];
-        try {
-          const probe = document.createElement('canvas');
-          probe.width = 8;
-          probe.height = 8;
-          const ctx = probe.getContext('2d', { willReadFrequently: true });
+        const nw = image.naturalWidth || 1;
+        const nh = image.naturalHeight || 1;
+        slot.aspect = nw / nh;
+
+        // Downscale oversized textures before GPU upload to prevent main-thread & VRAM spikes
+        const maxSide = Math.max(nw, nh);
+        if (maxSide > MAX_TEX_DIM) {
+          const scale = MAX_TEX_DIM / maxSide;
+          const tw = Math.max(1, Math.round(nw * scale));
+          const th = Math.max(1, Math.round(nh * scale));
+          const off = document.createElement('canvas');
+          off.width = tw;
+          off.height = th;
+          const ctx = off.getContext('2d');
           if (ctx) {
-            ctx.drawImage(image, 0, 0, 8, 8);
-            const data = ctx.getImageData(0, 0, 8, 8).data;
-            const avg = [0, 0, 0];
-            for (let i = 0; i < data.length; i += 4) {
-              avg[0] += data[i];
-              avg[1] += data[i + 1];
-              avg[2] += data[i + 2];
-            }
-            slot.color = avg.map((v) => v / 64 / 255);
+            ctx.drawImage(image, 0, 0, tw, th);
+            texture.image = off;
+            slot.image = [tw, th];
+          } else {
+            texture.image = image;
+            slot.image = [nw, nh];
           }
-        } catch {
-          slot.color = [0.92, 0.89, 0.85];
+        } else {
+          texture.image = image;
+          slot.image = [nw, nh];
         }
+        texture.update();
+        slot.color = [0.91, 0.88, 0.84];
         slot.loaded = true;
         dirty = true;
         start();
@@ -811,7 +818,7 @@ export default function FlexCarousel({
       height = Math.max(1, container.clientHeight);
       renderer.dpr = Math.min(
         window.devicePixelRatio || 1,
-        2,
+        1.5,
         Math.sqrt(PIXEL_BUDGET / (width * height))
       );
       renderer.setSize(width, height);
@@ -947,7 +954,6 @@ export default function FlexCarousel({
         autoplayAt = now;
         step(m, 1);
       }
-      if (s.autoplay && !reducedMotion) animating = true;
 
       const travel = Math.abs(pos - lastPos) / dt;
       lastPos = pos;
@@ -1124,8 +1130,6 @@ export default function FlexCarousel({
           gl.clear(gl.COLOR_BUFFER_BIT);
         }
         renderer.bindFramebuffer();
-        target.texture.bind();
-        gl.generateMipmap(gl.TEXTURE_2D);
 
         lensUniforms.uResolution.value = [width, height];
         lensUniforms.uDpr.value = dpr;
@@ -1405,6 +1409,28 @@ export default function FlexCarousel({
     });
     intersectionObserver.observe(container);
 
+    // Lightweight timer wakes the WebGL loop ONLY when an autoplay step is actually due
+    // (0% GPU usage while resting between slides)
+    const autoplayTimer = window.setInterval(() => {
+      const s = settingsRef.current;
+      if (
+        visible &&
+        alive &&
+        s?.autoplay &&
+        !reducedMotion &&
+        introState.done &&
+        focus.target === 0 &&
+        !pointer.over &&
+        !pointer.down &&
+        !hasFocus &&
+        !document.hidden &&
+        performance.now() - interactedAt > 3000 &&
+        performance.now() - autoplayAt >= s.interval * 1000
+      ) {
+        start();
+      }
+    }, 500);
+
     engineRef.current = {
       wake: () => {
         dirty = true;
@@ -1420,6 +1446,7 @@ export default function FlexCarousel({
       alive = false;
       visible = false;
       engineRef.current = null;
+      window.clearInterval(autoplayTimer);
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();

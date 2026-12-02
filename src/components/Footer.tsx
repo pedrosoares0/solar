@@ -21,10 +21,10 @@ export function Footer() {
 
   return (
     <footer className="relative bg-[#FCF7F2] text-[#0F1412]">
-      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Centered Logo, Legal & Dev Credit */}
+      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental GeoSolar Logo */}
       <div
         ref={bannerRef}
-        className="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden sm:min-h-[390px] lg:min-h-[450px]"
+        className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden sm:min-h-[460px] lg:min-h-[540px]"
       >
         <motion.div
           style={{ y: skyY }}
@@ -71,8 +71,8 @@ export function Footer() {
           />
         </motion.div>
 
-        {/* Centered Brand Stack: GeoSolar Logo + Legal Info + Dev Credit */}
-        <div className="relative z-20 mx-auto flex w-full max-w-[600px] flex-col items-center px-6 py-12 text-center">
+        {/* Centered Brand Stack: Monumental GeoSolar Logo + Legal Info + Dev Credit */}
+        <div className="relative z-20 mx-auto flex w-full max-w-[920px] flex-col items-center px-6 py-14 text-center">
           <motion.a
             href="#topo"
             aria-label="GeoSolar — Voltar ao topo"
@@ -80,7 +80,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-            className="block w-[76%] max-w-[500px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02]"
+            className="block w-[86%] max-w-[820px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015]"
           >
             <span className="relative block w-full">
               <img

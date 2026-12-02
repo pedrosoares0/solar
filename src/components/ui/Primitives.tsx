@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from '@phosphor-icons/react';
 import { cn } from '../../lib/cn';
@@ -26,6 +26,65 @@ export function Reveal({ children, className, delay = 0, y = 20 }: RevealProps) 
   );
 }
 
+interface SectionRevealProps {
+  children: ReactNode;
+  className?: string;
+  /** Keep true for sections containing position:sticky so no transform is ever applied to ancestors */
+  preserveSticky?: boolean;
+}
+
+/**
+ * Ultra-lightweight GPU-friendly section entrance reveal using a single IntersectionObserver.
+ * Transitions to `transform: none` once visible to release GPU layers and preserve sticky descendants.
+ */
+export function SectionReveal({
+  children,
+  className,
+  preserveSticky = false,
+}: SectionRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.04 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        'transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+        visible
+          ? 'opacity-100 translate-y-0'
+          : preserveSticky
+          ? 'opacity-0'
+          : 'opacity-0 translate-y-7',
+        className
+      )}
+      style={visible ? { transform: 'none' } : undefined}
+    >
+      {children}
+    </div>
+  );
+}
+
 interface PrimaryCtaProps {
   label: string;
   href?: string;
@@ -38,8 +97,8 @@ interface PrimaryCtaProps {
 }
 
 /**
- * Tactile Soft-3D architectural CTA button with layered specular bevels,
- * recessed bottom depth, and crisp physical press response.
+ * Tactile Soft-3D architectural CTA button with concentric rounded-rectangle geometry,
+ * layered specular bevels, and crisp physical press response.
  */
 export function PrimaryCta({
   label,
