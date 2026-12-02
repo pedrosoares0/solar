@@ -1,7 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios.
-// 200 more hand-made React components at https://studios.lou15.com/?ref=21st-code
+// Market Card by Louis Studios — adapted with light white & green surface support for GeoSolar.
 
 import * as React from "react";
 
@@ -11,6 +10,7 @@ export interface MarketCardProps {
   format?: (value: number) => string;
   label?: string;
   deltaLabel?: string;
+  deltaOverride?: string;
   deltaMode?: "previous" | "first";
   deltaWords?: {
     up: string;
@@ -28,7 +28,7 @@ export interface MarketCardProps {
   downColor?: string;
   upColor?: string;
   background?: string;
-  grid?: boolean;
+  theme?: "light" | "dark";
   fill?: number;
   interactive?: boolean;
   revealed?: boolean;
@@ -42,8 +42,8 @@ export interface MarketCardProps {
 
 const CW = 499;
 const CH = 203;
-const RADIUS = 27;
-const FILL_TALL = 0.92;
+const RADIUS = 26;
+const FILL_TALL = 0.96;
 const DEFAULT_FONT =
   '"Host Grotesk Variable", "Inter Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
 const DEFAULT_DATA = [
@@ -51,30 +51,29 @@ const DEFAULT_DATA = [
   12.05, 12.67, 12.83, 12.47, 11.78,
 ];
 
-const X0F = 0.455411;
-const X1F = 1.014863;
-const YTOPF = 0.444408;
-const YBOTF = 0.898283;
-const TENSION = 1.2;
-const LINE_W = 6.4;
+const X0F = 0.44;
+const X1F = 1.01;
+const YTOPF = 0.42;
+const YBOTF = 0.88;
+const TENSION = 1.15;
+const LINE_W = 5.6;
 const RING_R = 7;
-const RING_W = 4;
+const RING_W = 3.8;
 
 const BASE = 0.8555;
 const PAD_X = 26.5;
-const LABEL_SIZE = 16.5;
+const LABEL_SIZE = 15.5;
 const LABEL_BASE = 33;
-const FIG_SIZE = 74;
-const FIG_BASE = 132;
+const FIG_SIZE = 68;
+const FIG_BASE = 128;
 const FIG_TRACK = -0.025;
 const FIG_CURRENCY_KERN = 0.02;
-const ONE_FOOT = { left: 0.0435, width: 0.467, height: 0.087, extra: 0.114 };
-const CAP_SIZE = 12.1;
-const CAP_LH = 14;
+const CAP_SIZE = 12.2;
+const CAP_LH = 15;
 const CAP_BASE = 171;
 const CHIP_SIZE = 11;
 const CHIP_H = 23;
-const CHIP_GAP = 27.5;
+const CHIP_GAP = 27;
 
 const GX = 18;
 const GY = 8;
@@ -93,7 +92,8 @@ const GLOW_T = [
   0.667, 0.726, 0.861, 1.032, 0.12, -0.029, 0.017, -0.004, 0.004, 0, -0.008,
   -0.017, -0.013, 0.046, 0.121, 0.369, 0.442, 0.595, 0.659, 0.736, 0.809, 0.931,
 ];
-const RAMP = [
+
+const DARK_RAMP = [
   [-18.9, 1.328, 1.248],
   [-13.8, 1.357, 1.165],
   [-6.9, 1.315, 1.15],
@@ -106,21 +106,10 @@ const RAMP = [
   [4.6, 0.624, 0.362],
   [8.6, 0.434, 0.279],
 ];
-const RIM_GAIN = 0.26;
-const RIM_W = 9;
-const SHEEN_PAST = 0.45;
-const SHEEN_TOP = 0.1075;
-const SHEEN_TOP_W = 31;
-const SHEEN_BOT = 0.061;
-const SHEEN_BOT_W = 12;
-const SHEEN_RIGHT = 0.034;
-const SHEEN_RIGHT_W = 16;
-const UNDER_FROM = 0.735;
-const UNDER_MAX = 0.8;
 
-const T_END = 2.05;
+const T_END = 1.65;
 const BREATH_PERIOD = 5.4;
-const HALO_PERIOD = 2.7;
+const HALO_PERIOD = 2.6;
 
 type RGB = [number, number, number];
 
@@ -148,15 +137,6 @@ function parseColor(input: string, fallback: RGB): RGB {
       .map((v) => (v.endsWith("%") ? parseFloat(v) * 2.55 : parseFloat(v)));
     if (p.length >= 3 && p.slice(0, 3).every((v) => isFinite(v)))
       return [p[0], p[1], p[2]];
-  }
-  m = /^hsla?\(([^)]+)\)$/.exec(s);
-  if (m) {
-    const p = m[1]
-      .split(/[\s,/]+/)
-      .filter(Boolean)
-      .map((v) => parseFloat(v));
-    if (p.length >= 3 && p.slice(0, 3).every((v) => isFinite(v)))
-      return hslToRgb(p[0], p[1] / 100, p[2] / 100);
   }
   return fallback;
 }
@@ -360,11 +340,8 @@ class Field {
   tmap = new Float32Array(0);
   mxCached = -1;
   lut = new Float32Array(0);
-  surf = new Float32Array(0);
-  rimAdd: RGB = [0, 0, 0];
-  sheen = new Float32Array(0);
-  colRight = new Float32Array(0);
-  colRim = new Float32Array(0);
+  cardRgb: RGB = [255, 255, 255];
+  isLight = true;
   key = "";
 
   resize(w: number, h: number) {
@@ -377,37 +354,44 @@ class Field {
     this.key = "";
   }
 
-  palette(accent: RGB, card: RGB) {
-    const key = accent.join(",") + "|" + card.join(",") + "|" + this.h;
+  palette(accent: RGB, card: RGB, isLight: boolean) {
+    const key =
+      accent.join(",") + "|" + card.join(",") + "|" + isLight + "|" + this.h;
     if (key === this.key) return;
     this.key = key;
-    const [h, s, l] = rgbToHsl(accent);
-    const stops = RAMP.map(([dh, ks, kl]) => hslToRgb(h + dh, s * ks, l * kl));
+    this.cardRgb = card;
+    this.isLight = isLight;
+
     const N = 512;
     this.lut = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) {
-      const f = (i / (N - 1)) * (stops.length - 1);
-      const j = Math.min(stops.length - 2, Math.floor(f));
-      const c = mixRgb(stops[j], stops[j + 1], f - j);
-      this.lut[i * 3] = c[0];
-      this.lut[i * 3 + 1] = c[1];
-      this.lut[i * 3 + 2] = c[2];
-    }
-    this.surf = new Float32Array(this.h * 3);
-    for (let y = 0; y < this.h; y++) {
-      const cy = ((y + 0.5) / this.h) * CH;
-      const a =
-        SHEEN_TOP * Math.exp(-cy / SHEEN_TOP_W) +
-        SHEEN_BOT * Math.exp(-(CH - cy) / SHEEN_BOT_W);
-      for (let k = 0; k < 3; k++)
-        this.surf[y * 3 + k] = card[k] + (255 - card[k]) * a;
-    }
-    const rim = stops[0];
-    this.rimAdd = [rim[0] * RIM_GAIN, rim[1] * RIM_GAIN, rim[2] * RIM_GAIN];
-    this.sheen = new Float32Array(this.h);
-    for (let y = 0; y < this.h; y++) {
-      const cy = ((y + 0.5) / this.h) * CH;
-      this.sheen[y] = SHEEN_PAST * SHEEN_TOP * Math.exp(-cy / SHEEN_TOP_W);
+
+    if (isLight) {
+      // Soft luminous green-lime wash fading cleanly into crisp white card surface
+      const strong = mixRgb(card, accent, 0.58);
+      const mid = mixRgb(card, accent, 0.34);
+      const pale = mixRgb(card, accent, 0.14);
+      const stops: RGB[] = [strong, mid, pale, card];
+      for (let i = 0; i < N; i++) {
+        const f = (i / (N - 1)) * (stops.length - 1);
+        const j = Math.min(stops.length - 2, Math.floor(f));
+        const c = mixRgb(stops[j], stops[j + 1], f - j);
+        this.lut[i * 3] = c[0];
+        this.lut[i * 3 + 1] = c[1];
+        this.lut[i * 3 + 2] = c[2];
+      }
+    } else {
+      const [h, s, l] = rgbToHsl(accent);
+      const stops = DARK_RAMP.map(([dh, ks, kl]) =>
+        hslToRgb(h + dh, s * ks, l * kl)
+      );
+      for (let i = 0; i < N; i++) {
+        const f = (i / (N - 1)) * (stops.length - 1);
+        const j = Math.min(stops.length - 2, Math.floor(f));
+        const c = mixRgb(stops[j], stops[j + 1], f - j);
+        this.lut[i * 3] = c[0];
+        this.lut[i * 3 + 1] = c[1];
+        this.lut[i * 3 + 2] = c[2];
+      }
     }
     this.mxCached = -1;
   }
@@ -454,34 +438,18 @@ class Field {
   }
 
   paint(mx: number, glow: number, breath: number, seedFrame: number) {
-    const { w, h, tmap, lut, surf, img } = this;
+    const { w, h, tmap, lut, img, cardRgb } = this;
     if (!img) return;
     const d = img.data;
-    const rim = this.rimAdd;
-    const lift = (1 - glow) * 1.15;
+    const lift = (1 - glow) * 1.1;
     const tb = 1 + breath;
     let seed = (seedFrame * 2654435761) >>> 0;
-    if (this.colRight.length !== w) {
-      this.colRight = new Float32Array(w);
-      this.colRim = new Float32Array(w);
-      for (let x = 0; x < w; x++) {
-        const cx = ((x + 0.5) / w) * CW;
-        this.colRight[x] = SHEEN_RIGHT * Math.exp(-(CW - cx) / SHEEN_RIGHT_W);
-        this.colRim[x] = Math.exp(-cx / RIM_W);
-      }
-    }
-    const colRight = this.colRight,
-      colRim = this.colRim;
+    const s0 = cardRgb[0],
+      s1 = cardRgb[1],
+      s2 = cardRgb[2];
+
     for (let y = 0; y < h; y++) {
-      const sr = surf[y * 3],
-        sg = surf[y * 3 + 1],
-        sb = surf[y * 3 + 2];
-      const sh = this.sheen[y];
       for (let x = 0; x < w; x++) {
-        const right = colRight[x];
-        const s0 = sr + (255 - sr) * right,
-          s1 = sg + (255 - sg) * right,
-          s2 = sb + (255 - sb) * right;
         const px0 = (x / w) * CW,
           px1 = ((x + 1) / w) * CW;
         const cov = clamp01((mx - px0) / (px1 - px0));
@@ -491,40 +459,20 @@ class Field {
         if (cov > 0) {
           let t = tmap[y * w + x] * tb + lift;
           t = t < 0 ? 0 : t > 1 ? 1 : t;
-          let pr: number, pg: number, pb: number;
-          if (t < 0.9) {
-            const k = Math.round((t / 0.9) * 511) * 3;
-            pr = lut[k];
-            pg = lut[k + 1];
-            pb = lut[k + 2];
-            pr += (255 - pr) * sh;
-            pg += (255 - pg) * sh;
-            pb += (255 - pb) * sh;
-          } else {
-            const f = (t - 0.9) / 0.1;
-            const k = 511 * 3;
-            const sf = sh * (1 - f);
-            pr = lut[k] + (255 - lut[k]) * sf;
-            pg = lut[k + 1] + (255 - lut[k + 1]) * sf;
-            pb = lut[k + 2] + (255 - lut[k + 2]) * sf;
-            pr += (s0 - pr) * f;
-            pg += (s1 - pg) * f;
-            pb += (s2 - pb) * f;
-          }
-          const e = colRim[x] * glow;
-          pr += rim[0] * e;
-          pg += rim[1] * e;
-          pb += rim[2] * e;
+          const k = Math.round(t * 511) * 3;
+          const pr = lut[k];
+          const pg = lut[k + 1];
+          const pb = lut[k + 2];
           r = s0 + (pr - s0) * cov;
           g = s1 + (pg - s1) * cov;
           b = s2 + (pb - s2) * cov;
         }
         seed = (seed * 1664525 + 1013904223) >>> 0;
-        const n = (seed / 4294967296 - 0.5) * 1.2;
+        const n = (seed / 4294967296 - 0.5) * 0.8;
         const o = (y * w + x) * 4;
-        d[o] = r + n;
-        d[o + 1] = g + n;
-        d[o + 2] = b + n;
+        d[o] = clamp(r + n, 0, 255);
+        d[o + 1] = clamp(g + n, 0, 255);
+        d[o + 2] = clamp(b + n, 0, 255);
         d[o + 3] = 255;
       }
     }
@@ -610,7 +558,6 @@ class Roller {
   widths: Record<string, number> = {};
   measure: CanvasRenderingContext2D | null = null;
   currencyKern: number;
-  footed = false;
   kerns: Record<string, number> = {};
 
   constructor(root: HTMLElement, currencyKern = 0) {
@@ -625,13 +572,6 @@ class Roller {
       const m = this.measure;
       if (m) {
         m.font = this.font;
-        try {
-          (
-            m as CanvasRenderingContext2D & { fontKerning?: string }
-          ).fontKerning = "normal";
-        } catch {
-          /* ignore */
-        }
         this.widths[text] = m.measureText(text).width;
       } else this.widths[text] = this.size * 0.6 * text.length;
     }
@@ -639,10 +579,7 @@ class Roller {
   }
 
   private slot(ch: string, next: string | null) {
-    let w =
-      this.adv(ch) +
-      this.track +
-      (this.footed && ch === "1" ? ONE_FOOT.extra * this.size : 0);
+    let w = this.adv(ch) + this.track;
     if (next !== null) {
       const key = ch + next;
       if (this.kerns[key] === undefined)
@@ -657,16 +594,6 @@ class Roller {
   private rollW(lo: number, fr: number, next: string | null) {
     const a = this.slot(String(lo % 10), next);
     return fr > 0 ? a + (this.slot(String((lo + 1) % 10), next) - a) * fr : a;
-  }
-
-  setFoot(on: boolean) {
-    if (on === this.footed) return;
-    this.footed = on;
-    this.root.querySelectorAll<HTMLElement>("[data-foot]").forEach((f) => {
-      f.style.display = on ? "block" : "none";
-    });
-    this.widths = {};
-    this.layout(true);
   }
 
   setFont(font: string, size: number, track: number) {
@@ -741,25 +668,6 @@ class Roller {
         d.style.height = "1em";
         d.style.lineHeight = "1em";
         d.style.opacity = "0";
-        if (k % 10 === 1) {
-          const anchor = document.createElement("span");
-          anchor.style.display = "inline-block";
-          anchor.style.position = "relative";
-          anchor.style.width = "0";
-          anchor.style.height = "0";
-          anchor.style.verticalAlign = "baseline";
-          const foot = document.createElement("span");
-          foot.dataset.foot = "1";
-          foot.style.position = "absolute";
-          foot.style.left = `${ONE_FOOT.left}em`;
-          foot.style.bottom = "0";
-          foot.style.width = `${ONE_FOOT.width}em`;
-          foot.style.height = `${ONE_FOOT.height}em`;
-          foot.style.background = "currentColor";
-          foot.style.display = this.footed ? "block" : "none";
-          anchor.appendChild(foot);
-          d.appendChild(anchor);
-        }
         d.appendChild(document.createTextNode(String(k % 10)));
         cells.push(d);
         stack.appendChild(d);
@@ -1022,62 +930,36 @@ function fmtDelta(d: number) {
   return (r < 0 ? "-" : "+") + Math.abs(r).toFixed(1) + "%";
 }
 
-let grainUrl: string | null = null;
-function grain(): string {
-  if (grainUrl !== null) return grainUrl;
-  grainUrl = "";
-  try {
-    const c = document.createElement("canvas");
-    c.width = c.height = 160;
-    const g = c.getContext("2d");
-    if (g) {
-      const im = g.createImageData(160, 160);
-      let s = 1234567;
-      for (let i = 0; i < im.data.length; i += 4) {
-        s = (s * 1664525 + 1013904223) >>> 0;
-        const v = s >>> 24;
-        im.data[i] = im.data[i + 1] = im.data[i + 2] = v;
-        im.data[i + 3] = 255;
-      }
-      g.putImageData(im, 0, 0);
-      grainUrl = c.toDataURL();
-    }
-  } catch {
-    grainUrl = "";
-  }
-  return grainUrl;
-}
-
 export function MarketCard({
   data = DEFAULT_DATA,
-  value = "$12B",
+  value = "€1.332",
   format,
-  label = "Market Size",
-  deltaLabel,
+  label = "Poupança Anual",
+  deltaLabel = "de redução na fatura.",
+  deltaOverride,
   deltaMode = "previous",
-  deltaWords = { up: "de ganho", down: "de variação", flat: "estável" },
+  deltaWords = { up: "de poupança", down: "de variação", flat: "estável" },
   index,
   defaultIndex,
   onIndexChange,
   onHoverChange,
-  accent = "#008FD5",
-  cardColor = "#141A18",
-  textColor = "#ffffff",
-  lineColor = "#ffffff",
+  accent = "#D9F056",
+  cardColor = "#FFFFFF",
+  textColor = "#0F1412",
+  lineColor = "#2E4009",
   downColor = "#FF7A00",
   upColor = "#D9F056",
   background = "transparent",
-  grid = false,
+  theme = "light",
   fill = 1,
-  interactive = true,
+  interactive = false,
   revealed = true,
-  menu = false,
-  onMenu,
   font = DEFAULT_FONT,
   children,
   className,
   style,
 }: MarketCardProps) {
+  const isLight = theme === "light";
   const reduced = usePrefersReducedMotion();
   const series = React.useMemo(
     () =>
@@ -1087,14 +969,13 @@ export function MarketCard({
     [data]
   );
   const curve = React.useMemo(() => buildCurve(series), [series]);
-  const restDefault = defaultIndex ?? Math.round((series.length - 1) * 0.72);
+  const restDefault = defaultIndex ?? Math.round((series.length - 1) * 0.5);
   const [selfIndex, setSelfIndex] = React.useState(() =>
     clamp(Math.round(restDefault), curve.lo, curve.hi)
   );
-  const selected = clamp(Math.round(index ?? selfIndex), curve.lo, curve.hi);
-  const [shown, setShown] = React.useState(selected);
+  const selected = clamp(index ?? selfIndex, curve.lo, curve.hi);
+  const [shown, setShown] = React.useState(Math.round(selected));
   const [size, setSize] = React.useState({ w: 0, h: 0 });
-  const [focusVisible, setFocusVisible] = React.useState(false);
 
   const rootRef = React.useRef<HTMLDivElement>(null);
   const fieldRef = React.useRef<HTMLCanvasElement>(null);
@@ -1106,29 +987,27 @@ export function MarketCard({
   const capRef = React.useRef<HTMLDivElement>(null);
   const kickRef = React.useRef<() => void>(() => {});
 
-  const accentRgb = parseColor(accent, [0, 143, 213]);
-  const cardRgb = parseColor(cardColor, [20, 26, 24]);
-  const textRgb = parseColor(textColor, [255, 255, 255]);
-  const lineRgb = parseColor(lineColor, [255, 255, 255]);
+  const accentRgb = parseColor(accent, [217, 240, 86]);
+  const cardRgb = parseColor(cardColor, [255, 255, 255]);
+  const textRgb = parseColor(textColor, [15, 20, 18]);
+  const lineRgb = parseColor(lineColor, [46, 64, 9]);
   const downRgb = parseColor(downColor, [255, 122, 0]);
   const upRgb = parseColor(upColor, [217, 240, 86]);
 
-  const delta = deltaOf(series, shown, deltaMode);
-  const deltaText = fmtDelta(delta);
-  const negative = Math.round(delta * 10) < 0;
+  const delta = deltaOf(series, clamp(shown, 0, series.length - 1), deltaMode);
+  const deltaText = deltaOverride ?? fmtDelta(delta);
+  const negative = !deltaOverride && Math.round(delta * 10) < 0;
   const deltaRgb = negative ? downRgb : upRgb;
-  const figure = format ? format(series[shown]) : value;
-  const tail =
-    deltaLabel ??
-    (deltaMode === "first"
-      ? "desde o primeiro mês."
-      : "face ao mês anterior.");
-  const word =
-    Math.round(delta * 10) === 0
-      ? deltaWords.flat
-      : negative
-      ? deltaWords.down
-      : deltaWords.up;
+  const figure = format
+    ? format(series[clamp(shown, 0, series.length - 1)])
+    : value;
+  const word = deltaOverride
+    ? ""
+    : Math.round(delta * 10) === 0
+    ? deltaWords.flat
+    : negative
+    ? deltaWords.down
+    : deltaWords.up;
 
   const live = React.useRef({
     curve,
@@ -1145,10 +1024,9 @@ export function MarketCard({
     deltaRgb,
     figure,
     deltaText,
-    focusVisible,
     size,
     font,
-    menu,
+    isLight,
     onHoverChange,
   });
   live.current = {
@@ -1166,10 +1044,9 @@ export function MarketCard({
     deltaRgb,
     figure,
     deltaText,
-    focusVisible,
     size,
     font,
-    menu,
+    isLight,
     onHoverChange,
   };
 
@@ -1236,7 +1113,6 @@ export function MarketCard({
       raf: 0,
       visible: true,
       frame: 0,
-      cw: 0,
       lastShown: shownRef.current,
     };
 
@@ -1261,7 +1137,7 @@ export function MarketCard({
         st.idx = target;
         st.vel = 0;
       } else {
-        const k = 90,
+        const k = 120,
           damp = 2 * Math.sqrt(k) * 1.02;
         st.vel += (-(st.idx - target) * k - st.vel * damp) * dt;
         st.idx += st.vel * dt;
@@ -1304,30 +1180,20 @@ export function MarketCard({
         fieldCv.height = fh;
       }
       field.resize(fw, fh);
-      field.palette(L.accentRgb, L.cardRgb);
+      field.palette(L.accentRgb, L.cardRgb, L.isLight);
 
-      const glow = easeInOut(seg(rt, 0.12, 1.75));
-      const draw = easeInOut(seg(rt, 0.22, 1.62));
+      const glow = easeInOut(seg(rt, 0.08, 1.3));
+      const draw = easeInOut(seg(rt, 0.16, 1.35));
       const [mxu, myu] = curveAt(c, st.idx);
-      const markerArc = arcAt(c, st.idx) / (c.total || 1);
-      const drawArc = draw * 1.0;
-      const ringIn = reduced
-        ? 1
-        : backOut(
-            seg(
-              rt,
-              0.22 + 1.4 * markerArc * 0.92,
-              0.22 + 1.4 * markerArc * 0.92 + 0.4
-            )
-          );
-      const chipIn = reduced ? 1 : seg(rt, 1.42, 1.92);
-      const guideIn = reduced ? 1 : easeOut(seg(rt, 1.3, 1.9));
-      const textIn = seg(rt, 0.05, 0.75);
-      const capIn = seg(rt, 0.75, 1.4);
-      const figIn = seg(rt, 0.15, 1.75);
+      const ringIn = reduced ? 1 : backOut(seg(rt, 0.6, 1.15));
+      const chipIn = reduced ? 1 : seg(rt, 0.95, 1.45);
+      const guideIn = reduced ? 1 : easeOut(seg(rt, 0.9, 1.4));
+      const textIn = seg(rt, 0.05, 0.6);
+      const capIn = seg(rt, 0.55, 1.15);
+      const figIn = seg(rt, 0.1, 1.35);
       const breath = reduced
         ? 0
-        : 0.028 * Math.sin((time / BREATH_PERIOD) * Math.PI * 2) * glow;
+        : 0.025 * Math.sin((time / BREATH_PERIOD) * Math.PI * 2) * glow;
 
       field.layout(mxu);
       field.paint(mxu, glow, breath, reduced ? 1 : st.frame);
@@ -1337,7 +1203,7 @@ export function MarketCard({
       ctx.clearRect(0, 0, pw, ph);
       ctx.setTransform(dpr * s2, 0, 0, dpr * s2, 0, 0);
       const total = c.total;
-      const shownLen = total * drawArc;
+      const shownLen = total * draw;
       const pastLen = Math.min(shownLen, arcAt(c, st.idx));
       const tx2 = L.textRgb;
 
@@ -1353,40 +1219,21 @@ export function MarketCard({
           ctx.clip();
         };
 
-        const ux0 = UNDER_FROM * mxu;
-        const dark = mixRgb([0, 0, 0], L.accentRgb, 0.06);
+        // Soft accent under-fill below curve up to marker
         if (glow > 0.001) {
           ctx.save();
           pastClip();
-          ctx.beginPath();
-          ctx.rect(-10, -10, Math.min(mxu, 1e4) + 10, CH + 20);
-          ctx.clip();
           tracePath(ctx, c);
           const last = c.pts[c.pts.length - 1];
           ctx.lineTo(last.x, CH + 40);
           ctx.lineTo(c.pts[0].x, CH + 40);
           ctx.closePath();
-          const g = ctx.createLinearGradient(ux0, 0, mxu, 0);
-          for (let i = 0; i <= 8; i++) {
-            const t = i / 8;
-            g.addColorStop(
-              t,
-              css(
-                dark,
-                UNDER_MAX *
-                  t *
-                  t *
-                  (3 - 2 * t) *
-                  glow *
-                  clamp01(draw * 1.4 - 0.2)
-              )
-            );
-          }
-          ctx.fillStyle = g;
+          ctx.fillStyle = css(L.accentRgb, (L.isLight ? 0.28 : 0.2) * glow * draw);
           ctx.fill();
           ctx.restore();
         }
 
+        // Future line (quiet muted tint)
         ctx.save();
         futureClip();
         tracePath(ctx, c);
@@ -1394,10 +1241,11 @@ export function MarketCard({
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.setLineDash([shownLen, total + 10]);
-        ctx.strokeStyle = css(tx2, 0.1);
+        ctx.strokeStyle = css(tx2, L.isLight ? 0.13 : 0.1);
         ctx.stroke();
         ctx.restore();
 
+        // Past active line
         if (pastLen > 0.5) {
           ctx.save();
           pastClip();
@@ -1406,9 +1254,9 @@ export function MarketCard({
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
           ctx.setLineDash([pastLen, total + 10]);
-          ctx.shadowColor = css(mixRgb([0, 0, 0], L.accentRgb, 0.1), 0.95);
-          ctx.shadowBlur = 8 * s2 * dpr;
-          ctx.shadowOffsetY = 6 * s2 * dpr;
+          ctx.shadowColor = css(L.lineRgb, L.isLight ? 0.18 : 0.7);
+          ctx.shadowBlur = 7 * s2 * dpr;
+          ctx.shadowOffsetY = 4 * s2 * dpr;
           ctx.strokeStyle = css(L.lineRgb, 1);
           ctx.stroke();
           ctx.shadowColor = "rgba(0, 0, 0, 0)";
@@ -1417,17 +1265,15 @@ export function MarketCard({
         }
       }
 
+      // Dashed vertical guide line below marker
       if (guideIn > 0.001 && ringIn > 0.01) {
-        const y0 = myu + RING_R + RING_W / 2 + 3.4;
+        const y0 = myu + RING_R + RING_W / 2 + 4;
         const y1 = y0 + (CH - y0) * guideIn;
         if (y1 > y0) {
           ctx.save();
-          const g = ctx.createLinearGradient(0, y0, 0, CH);
-          g.addColorStop(0, css(tx2, 0.2));
-          g.addColorStop(1, css(tx2, 0.3));
-          ctx.strokeStyle = g;
-          ctx.lineWidth = 1.5;
-          ctx.setLineDash([5.6, 3.1]);
+          ctx.strokeStyle = css(tx2, L.isLight ? 0.22 : 0.28);
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([5, 3.2]);
           ctx.beginPath();
           ctx.moveTo(mxu, y0);
           ctx.lineTo(mxu, y1);
@@ -1436,6 +1282,7 @@ export function MarketCard({
         }
       }
 
+      // Marker ring + gentle pulse halo
       if (ringIn > 0.001) {
         const dc = L.deltaRgb;
         const sc = Math.max(0, ringIn);
@@ -1444,21 +1291,10 @@ export function MarketCard({
             (((time % HALO_PERIOD) + HALO_PERIOD) % HALO_PERIOD) / HALO_PERIOD;
           const a = ph < 0.62 ? Math.sin((ph / 0.62) * Math.PI) : 0;
           if (a > 0.001) {
-            const rr = RING_R + 2 + easeOut(ph / 0.62) * 11;
-            const g = ctx.createRadialGradient(
-              mxu,
-              myu,
-              RING_R,
-              mxu,
-              myu,
-              rr + 4
-            );
-            g.addColorStop(0, css(dc, 0));
-            g.addColorStop(0.7, css(dc, 0.22 * a));
-            g.addColorStop(1, css(dc, 0));
-            ctx.fillStyle = g;
+            const rr = RING_R + 3 + easeOut(ph / 0.62) * 11;
             ctx.beginPath();
-            ctx.arc(mxu, myu, rr + 4, 0, Math.PI * 2);
+            ctx.arc(mxu, myu, rr, 0, Math.PI * 2);
+            ctx.fillStyle = css(dc, (L.isLight ? 0.42 : 0.24) * a);
             ctx.fill();
           }
         }
@@ -1466,99 +1302,30 @@ export function MarketCard({
         ctx.translate(mxu, myu);
         ctx.scale(sc, sc);
         ctx.beginPath();
-        ctx.arc(0, 0, RING_R + RING_W / 2 + 0.6, 0, Math.PI * 2);
-        ctx.fillStyle = css(mixRgb([0, 0, 0], dc, 0.22), 0.85);
-        ctx.fill();
-        ctx.beginPath();
         ctx.arc(0, 0, RING_R, 0, Math.PI * 2);
-        ctx.fillStyle = css(mixRgb(L.cardRgb, dc, 0.06), 1);
+        ctx.fillStyle = css(L.cardRgb, 1);
         ctx.fill();
         ctx.lineWidth = RING_W;
-        ctx.strokeStyle = css(dc, 1);
+        ctx.strokeStyle = css(L.isLight ? L.lineRgb : dc, 1);
         ctx.stroke();
-        if (L.focusVisible) {
-          ctx.beginPath();
-          ctx.arc(0, 0, RING_R + RING_W / 2 + 4.5, 0, Math.PI * 2);
-          ctx.lineWidth = 1.6;
-          ctx.strokeStyle = css(
-            mixRgb(L.accentRgb, [255, 255, 255], 0.45),
-            0.95
-          );
-          ctx.stroke();
-        }
         ctx.restore();
       }
 
+      // Chip placement
       {
         const chipW = chipEl.offsetWidth,
           chipH = chipEl.offsetHeight;
-        const avoid: { l: number; t: number; r: number; b: number }[] = [];
-        const cardBox = mainCv.getBoundingClientRect();
-        const figBox = figEl.getBoundingClientRect();
-        if (figBox.width > 0)
-          avoid.push({
-            l: figBox.left - cardBox.left - 4,
-            t: figBox.top - cardBox.top,
-            r: figBox.right - cardBox.left + 6,
-            b: figBox.bottom - cardBox.top,
-          });
-        if (L.menu)
-          avoid.push({
-            l: (470.5 - 10) * s2,
-            t: 12 * s2,
-            r: (470.5 + 10) * s2,
-            b: 50 * s2,
-          });
-        const hits = (x: number, y: number) =>
-          avoid.some(
-            (a) => x < a.r && x + chipW > a.l && y < a.b && y + chipH > a.t
-          );
-        const cxFor = (dx: number) =>
-          clamp(mxu * s2 - chipW / 2 + dx, 6, cw2 - chipW - 6);
-        const reach = Math.max(0, chipW / 2 - 9);
-        let cx = cxFor(0);
+        const cx = clamp(mxu * s2 - chipW / 2, 8, cw2 - chipW - 8);
         let cy = (myu - CHIP_GAP) * s2 - chipH;
-        let below = cy < 4;
-        if (!below && hits(cx, cy)) {
-          let found = false;
-          for (let k = 1; k <= 8 && !found; k++) {
-            for (const sg of [1, -1]) {
-              const x = cxFor((sg * k * reach) / 8);
-              if (
-                Math.abs(x + chipW / 2 - mxu * s2) <= reach + 0.5 &&
-                !hits(x, cy)
-              ) {
-                cx = x;
-                found = true;
-                break;
-              }
-            }
-          }
-          if (!found) below = true;
-        }
-        if (below) {
-          cy = (myu + CHIP_GAP) * s2;
-          cx = cxFor(0);
-        }
+        const below = cy < 6;
+        if (below) cy = (myu + CHIP_GAP) * s2;
         const pop = reduced ? 1 : backOut(chipIn);
-        chipEl.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${(0.6 + 0.4 * pop).toFixed(4)})`;
+        chipEl.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${(0.72 + 0.28 * pop).toFixed(4)})`;
         chipEl.style.transformOrigin = `${(mxu * s2 - cx).toFixed(1)}px ${below ? 0 : chipH}px`;
         chipEl.style.opacity = String(clamp01(chipIn * 1.8));
-        const tailEl = chipEl.querySelector("svg");
-        if (tailEl) {
-          const th =
-            tailEl.getBoundingClientRect().height /
-            Math.max(0.001, 0.6 + 0.4 * pop);
-          tailEl.style.bottom = below ? "auto" : `${(-th + 1.5).toFixed(2)}px`;
-          tailEl.style.top = below ? `${(-th + 1.5).toFixed(2)}px` : "auto";
-          tailEl.style.transform = below
-            ? "translateX(-50%) rotate(180deg)"
-            : "translateX(-50%)";
-          const tx3 = clamp(mxu * s2 - cx, 8, chipW - 8);
-          tailEl.style.left = `${tx3.toFixed(2)}px`;
-        }
       }
 
+      // Text & Odometer updates
       const lab = labelRef.current,
         cap = capRef.current;
       if (lab) {
@@ -1570,17 +1337,17 @@ export function MarketCard({
         cap.style.transform = `translate3d(0, ${((1 - easeOut(capIn)) * 6 * s2).toFixed(2)}px, 0)`;
       }
       const figFont = `500 ${(FIG_SIZE * s2).toFixed(3)}px ${L.font}`;
-      fig.setFoot(false);
       fig.setFont(figFont, FIG_SIZE * s2, FIG_TRACK * FIG_SIZE * s2);
       fig.set(L.figure, reduced);
       fig.step(dt, reduced ? 1 : figIn, reduced);
       const chipPx2 = Math.max(11, CHIP_SIZE * s2);
-      chipRoll.setFont(`500 ${chipPx2.toFixed(3)}px ${L.font}`, chipPx2, 0);
+      chipRoll.setFont(`600 ${chipPx2.toFixed(3)}px ${L.font}`, chipPx2, 0);
       chipRoll.set(L.deltaText, reduced);
       chipRoll.step(dt, 1, reduced);
 
       if (st.visible && !document.hidden) st.raf = requestAnimationFrame(frame);
     };
+
     const kick = () => {
       if (!st.raf && st.visible && !document.hidden) {
         st.last = -1;
@@ -1624,78 +1391,10 @@ export function MarketCard({
     [index, onIndexChange]
   );
 
-  const hitLeft = (curve.pts[curve.lo].x - 16) * s;
-  const pointerToIndex = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const card = s > 0 ? (e.clientX - r.left + hitLeft) / s : 0;
-    const c = live.current.curve;
-    const n = c.pts.length;
-    const x0 = c.pts[0].x,
-      x1 = c.pts[n - 1].x;
-    const f3 = n > 1 ? ((card - x0) / (x1 - x0)) * (n - 1) : 0;
-    const base = Math.round(f3),
-      d = f3 - base;
-    const snapped =
-      base + (Math.sign(d) * Math.pow(Math.abs(d) * 2, 2.2)) / 2;
-    return clamp(snapped, c.lo, c.hi);
-  };
-  const dragging = React.useRef(false);
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!interactive) return;
-    if (e.pointerType === "mouse" || dragging.current) {
-      live.current.hover = pointerToIndex(e);
-      kickRef.current();
-    }
-  };
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!interactive) return;
-    dragging.current = true;
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
-    }
-    live.current.hover = pointerToIndex(e);
-    kickRef.current();
-  };
-  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!interactive) return;
-    if (dragging.current) {
-      dragging.current = false;
-      select(pointerToIndex(e));
-      if (e.pointerType !== "mouse") live.current.hover = null;
-    }
-    kickRef.current();
-  };
-  const onPointerLeave = () => {
-    if (dragging.current) return;
-    live.current.hover = null;
-    kickRef.current();
-  };
-  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!interactive) return;
-    const c = live.current.curve;
-    let j = selected;
-    if (e.key === "ArrowLeft" || e.key === "ArrowDown") j = selected - 1;
-    else if (e.key === "ArrowRight" || e.key === "ArrowUp") j = selected + 1;
-    else if (e.key === "PageDown") j = selected - 3;
-    else if (e.key === "PageUp") j = selected + 3;
-    else if (e.key === "Home") j = c.lo;
-    else if (e.key === "End") j = c.hi;
-    else return;
-    e.preventDefault();
-    live.current.hover = null;
-    select(j);
-  };
-
-  const fontStack = font;
   const tx = textRgb;
-  const chipBg = mixRgb([0, 0, 0], deltaRgb, 0.22);
-  const grainBg = typeof document !== "undefined" ? grain() : "";
   const labelTop = LABEL_BASE * s - BASE * labelPx;
   const figTop = FIG_BASE * s - BASE * figPx;
   const capTop = CAP_BASE * s - capLh / 2 - 0.3555 * capPx;
-  const valueText = `${label} ${figure}, ${deltaText} ${word} ${tail}`;
 
   return (
     <div
@@ -1708,13 +1407,12 @@ export function MarketCard({
         minHeight: 270,
         overflow: "hidden",
         background,
-        fontFamily: fontStack,
+        fontFamily: font,
         ...style,
       }}
     >
-      {grid && size.w > 0 ? null : null}
-
       <div
+        onClick={() => interactive && select(selected)}
         style={{
           position: "absolute",
           left,
@@ -1724,7 +1422,9 @@ export function MarketCard({
           borderRadius: RADIUS * s,
           overflow: "hidden",
           background: cardColor,
-          boxShadow: `0 0 0 1px rgba(15, 20, 18, 0.14), 0 ${20 * s}px ${52 * s}px rgba(15, 20, 18, 0.22)`,
+          boxShadow: isLight
+            ? `0 0 0 1px rgba(15, 20, 18, 0.08), 0 ${24 * s}px ${56 * s}px -${18 * s}px rgba(15, 20, 18, 0.14)`
+            : `0 0 0 1px rgba(0, 0, 0, 0.65), 0 ${18 * s}px ${48 * s}px rgba(0, 0, 0, 0.35)`,
           isolation: "isolate",
           visibility: cw > 0 ? "visible" : "hidden",
         }}
@@ -1740,20 +1440,6 @@ export function MarketCard({
             display: "block",
           }}
         />
-        {grainBg ? (
-          <div
-            aria-hidden
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage: `url(${grainBg})`,
-              backgroundSize: `${160 / 2}px`,
-              opacity: 0.045,
-              mixBlendMode: "overlay",
-              pointerEvents: "none",
-            }}
-          />
-        ) : null}
         <canvas
           ref={mainRef}
           aria-hidden
@@ -1774,9 +1460,9 @@ export function MarketCard({
             top: labelTop,
             fontSize: labelPx,
             lineHeight: "1em",
-            fontWeight: 420,
+            fontWeight: 500,
             letterSpacing: "-0.012em",
-            color: css(tx, 0.72),
+            color: css(tx, isLight ? 0.62 : 0.72),
             whiteSpace: "nowrap",
             pointerEvents: "none",
           }}
@@ -1788,7 +1474,7 @@ export function MarketCard({
           aria-hidden
           style={{
             position: "absolute",
-            left: PAD_X * s - 0.03 * figPx,
+            left: PAD_X * s - 0.025 * figPx,
             top: figTop,
             fontSize: figPx,
             lineHeight: "1em",
@@ -1812,58 +1498,22 @@ export function MarketCard({
             position: "absolute",
             left: PAD_X * s,
             top: capTop,
-            width: Math.max(165 * s, Math.min(capPx * 15, (235 - PAD_X) * s)),
+            width: Math.max(175 * s, Math.min(capPx * 17, (240 - PAD_X) * s)),
             fontSize: capPx,
             lineHeight: `${capLh}px`,
-            letterSpacing: "-0.02em",
-            color: css(tx, 0.62),
+            letterSpacing: "-0.015em",
+            color: css(tx, isLight ? 0.62 : 0.6),
             pointerEvents: "none",
           }}
         >
-          <span style={{ color: css(tx, 1), fontWeight: 540 }}>
-            {deltaText} {word}
+          <span style={{ color: css(tx, 1), fontWeight: 600 }}>
+            {deltaText}
+            {word ? ` ${word}` : ""}
           </span>{" "}
-          {tail}
+          {deltaLabel}
         </div>
 
-        {menu ? (
-          onMenu ? (
-            <button
-              type="button"
-              aria-label="Mais opções"
-              onClick={onMenu}
-              style={{
-                position: "absolute",
-                left: (470.5 - 12) * s,
-                top: (31.3 - 18) * s,
-                width: 24 * s,
-                height: 36 * s,
-                padding: 0,
-                border: 0,
-                background: "transparent",
-                cursor: "pointer",
-                borderRadius: 8 * s,
-              }}
-            >
-              <Dots s={s} color={css(tx, 1)} offsetX={12} offsetY={18} />
-            </button>
-          ) : (
-            <div
-              aria-hidden
-              style={{
-                position: "absolute",
-                left: (470.5 - 12) * s,
-                top: (31.3 - 18) * s,
-                width: 24 * s,
-                height: 36 * s,
-                pointerEvents: "none",
-              }}
-            >
-              <Dots s={s} color={css(tx, 1)} offsetX={12} offsetY={18} />
-            </div>
-          )
-        ) : null}
-
+        {/* Crisp #D9F056 Pill Chip on White Card */}
         <div
           ref={chipRef}
           aria-hidden
@@ -1872,16 +1522,17 @@ export function MarketCard({
             left: 0,
             top: 0,
             height: Math.max(CHIP_H * s, chipPx * 1.95),
-            padding: `0 ${Math.max(5.2 * s, chipPx * 0.5)}px`,
+            padding: `0 ${Math.max(7 * s, chipPx * 0.65)}px`,
             display: "flex",
             alignItems: "center",
-            borderRadius: 4.5 * s,
-            background: css(chipBg, 1),
-            boxShadow: `inset 0 0 0 1px ${css(mixRgb(deltaRgb, [255, 255, 255], 0.55), 0.25)}`,
-            color: css(deltaRgb, 1),
+            borderRadius: 999,
+            background: isLight ? "#D9F056" : css(deltaRgb, 0.2),
+            boxShadow: isLight
+              ? "inset 0 1px 0 rgba(255,255,255,0.7), 0 4px 12px -4px rgba(15,20,18,0.16)"
+              : `inset 0 0 0 1px ${css(deltaRgb, 0.35)}`,
+            color: isLight ? "#0F1412" : css(deltaRgb, 1),
             fontSize: chipPx,
-            fontWeight: 500,
-            letterSpacing: "0",
+            fontWeight: 600,
             pointerEvents: "none",
             opacity: 0,
             willChange: "transform",
@@ -1896,50 +1547,7 @@ export function MarketCard({
               lineHeight: "1em",
             }}
           />
-          <ChipTail
-            s={s}
-            bg={css(chipBg, 1)}
-            edge={css(mixRgb(deltaRgb, [255, 255, 255], 0.55), 0.25)}
-          />
         </div>
-
-        <div
-          role="slider"
-          tabIndex={interactive ? 0 : -1}
-          aria-label={`${label} gráfico interativo`}
-          aria-valuemin={curve.lo}
-          aria-valuemax={curve.hi}
-          aria-valuenow={selected}
-          aria-valuetext={valueText}
-          aria-disabled={interactive ? undefined : true}
-          onPointerMove={onPointerMove}
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerLeave}
-          onPointerLeave={onPointerLeave}
-          onKeyDown={onKeyDown}
-          onFocus={(e) => {
-            let v = true;
-            try {
-              v = e.currentTarget.matches(":focus-visible");
-            } catch {
-              /* ignore */
-            }
-            setFocusVisible(v);
-          }}
-          onBlur={() => setFocusVisible(false)}
-          style={{
-            position: "absolute",
-            left: hitLeft,
-            top: 0,
-            right: 0,
-            bottom: 0,
-            outline: "none",
-            cursor: interactive ? "crosshair" : "default",
-            touchAction: "pan-y",
-            WebkitTapHighlightColor: "transparent",
-          }}
-        />
 
         <span
           style={{
@@ -1954,87 +1562,9 @@ export function MarketCard({
           {figure}
         </span>
 
-        {children ? (
-          <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-            <div style={{ position: "absolute", inset: 0, pointerEvents: "auto" }}>
-              {children}
-            </div>
-          </div>
-        ) : null}
-
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: "inherit",
-            boxShadow: `inset 0 0 0 ${Math.max(1, 1.2 * s)}px rgba(255, 255, 255, 0.14)`,
-            pointerEvents: "none",
-          }}
-        />
+        {children}
       </div>
     </div>
-  );
-}
-
-function Dots({
-  s,
-  color,
-  offsetX,
-  offsetY,
-}: {
-  s: number;
-  color: string;
-  offsetX: number;
-  offsetY: number;
-}) {
-  const r = 2.3 * s;
-  return (
-    <svg
-      width={24 * s}
-      height={36 * s}
-      viewBox={`0 0 ${24 * s} ${36 * s}`}
-      style={{ display: "block" }}
-      aria-hidden
-    >
-      {[22.8, 31.3, 39.9].map((y) => (
-        <circle
-          key={y}
-          cx={offsetX * s}
-          cy={(y - 31.3 + offsetY) * s}
-          r={r}
-          fill={color}
-        />
-      ))}
-    </svg>
-  );
-}
-
-function ChipTail({ s, bg, edge }: { s: number; bg: string; edge: string }) {
-  const w = 7 * s,
-    h = 3.6 * s;
-  return (
-    <svg
-      width={w}
-      height={h + 1}
-      viewBox={`0 0 ${w} ${h + 1}`}
-      aria-hidden
-      style={{
-        position: "absolute",
-        left: "50%",
-        bottom: -h + 0.5,
-        transform: "translateX(-50%)",
-        overflow: "visible",
-      }}
-    >
-      <path d={`M0 0 L${w / 2} ${h} L${w} 0 Z`} fill={bg} />
-      <path
-        d={`M0 0 L${w / 2} ${h} L${w} 0`}
-        fill="none"
-        stroke={edge}
-        strokeWidth={1}
-      />
-    </svg>
   );
 }
 

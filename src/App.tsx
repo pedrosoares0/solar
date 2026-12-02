@@ -12,6 +12,7 @@ import {
 import { ProjectsBento } from './components/ProjectsBento';
 import { ProcessTimeline } from './components/ProcessTimeline';
 import { AboutAndTestimonials } from './components/AboutAndTestimonials';
+import { FaqSection } from './components/FaqSection';
 import { FaqAndContact } from './components/FaqAndContact';
 import { Footer } from './components/Footer';
 import GradualBlur from './components/ui/GradualBlur';
@@ -40,7 +41,6 @@ export default function App() {
     };
     rafId = requestAnimationFrame(raf);
 
-    // Smoothly handle in-page anchor links with Lenis
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]');
       if (!target) return;
@@ -78,7 +78,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FCF7F2] text-[#0E1A14]">
+      <div className="min-h-screen bg-[#FCF7F2] text-[#0F1412]">
         <Navbar onOpenContact={() => {}} />
 
         <main>
@@ -89,6 +89,7 @@ export default function App() {
           <ProjectsBento />
           <ProcessTimeline />
           <AboutAndTestimonials />
+          <FaqSection />
           <FaqAndContact
             selectedService={selectedService}
             simulation={simulation}
@@ -101,8 +102,8 @@ export default function App() {
         <GradualBlur
           target="page"
           position="bottom"
-          height="4.5rem"
-          strength={1.15}
+          height="3.25rem"
+          strength={0.65}
           layers={6}
           curve="ease-out"
           autoHide

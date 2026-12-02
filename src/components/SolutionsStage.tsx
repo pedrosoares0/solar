@@ -81,23 +81,26 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
   const active = BENEFIT_ITEMS[activeIndex] ?? BENEFIT_ITEMS[0];
 
   return (
-    <section id="solucoes" className="relative bg-[#FCF7F2] py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.06]">
+    <section
+      id="solucoes"
+      className="relative flex min-h-[92dvh] flex-col justify-center bg-[#FCF7F2] py-14 sm:py-16 lg:py-20"
+    >
+      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
+        <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="max-w-2xl text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
             Engenharia integrada para produzir e climatizar com eficiência.
           </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#4C5B53] sm:text-base max-w-[52ch]">
+          <p className="max-w-md text-[14.5px] leading-relaxed text-[#4C5B53]">
             Soluções completas de energia solar, armazenamento e climatização
             dimensionadas pela nossa equipa técnica em Viseu.
           </p>
         </Reveal>
 
-        {/* Solaris Benefits-inspired Split Architectural Showcase */}
-        <div className="mt-10 rounded-[28px] border border-[#E8E0D5] bg-[#F3EFE8] p-2.5 sm:p-3">
+        {/* Solaris Benefits-inspired Split Architectural Showcase fitted cleanly inside 1 viewport */}
+        <div className="mt-7 rounded-[28px] border border-[#E8E0D5] bg-[#F3EFE8] p-2.5 sm:p-3">
           <div className="grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-12 lg:gap-3">
             {/* Left Vertical Interactive Stack (6 cols) */}
-            <div className="flex flex-col gap-2.5 lg:col-span-6">
+            <div className="flex flex-col gap-2 lg:col-span-6">
               {BENEFIT_ITEMS.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 const Icon = item.icon;
@@ -112,9 +115,9 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       onSelectService(item.title);
                     }}
                     className={cn(
-                      'group w-full rounded-[18px] bg-white px-5 py-4 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5]',
+                      'group w-full rounded-[16px] bg-white px-5 py-3.5 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5]',
                       isActive
-                        ? 'shadow-[0_14px_34px_-24px_rgba(15,20,18,0.22)] ring-1 ring-[#0F1412]/8'
+                        ? 'shadow-[0_12px_28px_-20px_rgba(15,20,18,0.22)] ring-1 ring-[#0F1412]/8'
                         : 'hover:bg-[#FDFBF8]'
                     )}
                   >
@@ -124,13 +127,13 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                           className={cn(
                             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
                             isActive
-                              ? 'bg-[#D9F056] text-[#0F1412]'
+                              ? 'bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]'
                               : 'bg-transparent text-[#2B3730] group-hover:bg-[#F5EFE7]'
                           )}
                         >
                           <Icon weight="regular" className="h-[18px] w-[18px]" />
                         </span>
-                        <span className="font-display text-[16px] font-medium tracking-[-0.015em] text-[#0F1412] sm:text-[17px]">
+                        <span className="font-display text-[15.5px] font-medium tracking-[-0.015em] text-[#0F1412] sm:text-[16.5px]">
                           {item.title}
                         </span>
                       </div>
@@ -161,10 +164,10 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28, ease: SNAPPY_EASE }}
+                          transition={{ duration: 0.26, ease: SNAPPY_EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-2.5 pr-6 text-[14px] leading-relaxed text-[#55645C]">
+                          <p className="pt-2 pr-6 text-[13.5px] leading-relaxed text-[#55645C]">
                             {item.description}
                           </p>
                         </motion.div>
@@ -176,16 +179,16 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
             </div>
 
             {/* Right Clean Full-Height Architectural Photography (6 cols) */}
-            <div className="relative min-h-[300px] overflow-hidden rounded-[20px] bg-[#E8E0D5] sm:min-h-[380px] lg:col-span-6 lg:min-h-full">
+            <div className="relative min-h-[280px] overflow-hidden rounded-[20px] bg-[#E8E0D5] sm:min-h-[360px] lg:col-span-6 lg:min-h-full">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={active.image}
                   src={active.image}
                   alt={active.title}
-                  initial={{ opacity: 0, scale: 1.035 }}
+                  initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.99 }}
-                  transition={{ duration: 0.45, ease: SNAPPY_EASE }}
+                  transition={{ duration: 0.42, ease: SNAPPY_EASE }}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </AnimatePresence>

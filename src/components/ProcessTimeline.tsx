@@ -84,9 +84,9 @@ export function ProcessTimeline() {
   return (
     <section
       id="processo"
-      className="relative border-b border-[#E6DACB] bg-[#F6F1EA] py-20 sm:py-28"
+      className="relative border-y border-[#E6DACB] bg-[#F6F1EA] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* Left Sticky Editorial Visual Stage (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">

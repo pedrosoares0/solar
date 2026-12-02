@@ -51,7 +51,7 @@ export function ImpactRibbon() {
         className="h-[2px] w-full origin-left bg-[#D9F056]"
       />
 
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:py-16">
+      <div className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10 lg:px-12 lg:py-12">
         <div className="grid grid-cols-2 gap-y-8 gap-x-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#E6DACB]">
           {IMPACT_METRICS.map((metric, idx) => (
             <motion.div
