@@ -168,11 +168,11 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
       {/* Lightweight GPU-Composited Scroll-Dealt 3D Project Deck */}
       <div
         ref={deckRef}
-        className="relative mt-4 h-[215svh] w-full sm:mt-8 sm:h-[255svh]"
+        className="relative mt-0 h-[210svh] w-full sm:mt-8 sm:h-[255svh]"
       >
         <div
           ref={stageRef}
-          className="sticky top-[74px] grid h-[calc(100svh-74px)] content-start justify-items-center overflow-hidden px-4 pt-2 sm:top-0 sm:h-[100svh] sm:place-items-center sm:px-10 sm:pt-0 lg:px-14"
+          className="sticky top-[74px] grid h-[calc(100svh-74px)] place-items-center overflow-hidden px-4 pb-6 sm:top-0 sm:h-[100svh] sm:px-10 sm:pb-0 lg:px-14"
         >
           {PROJECTS.map((project, index) => (
             <article
@@ -191,13 +191,13 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                 className="relative overflow-hidden rounded-[24px] shadow-[0_20px_42px_-24px_rgba(15,20,18,0.28)] sm:rounded-[26px]"
                 style={{ background: GROUND }}
               >
-                {/* Full-bleed architectural project photography (fills mobile stage cleanly, 16:9 on desktop) */}
+                {/* Full-bleed architectural project photography (centered medium-tall on mobile, 16:9 on desktop) */}
                 <img
                   src={project.image}
                   alt={project.title}
                   loading={index < 2 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="block h-[calc(100svh-116px)] max-h-[640px] min-h-[480px] w-full object-cover object-center sm:aspect-[16/9] sm:h-auto sm:max-h-none sm:min-h-0"
+                  className="block h-[64svh] max-h-[510px] min-h-[400px] w-full object-cover object-center sm:aspect-[16/9] sm:h-auto sm:max-h-none sm:min-h-0"
                 />
 
                 {/* Mobile-only subtle legibility vignette so pure white text pops without any box */}
