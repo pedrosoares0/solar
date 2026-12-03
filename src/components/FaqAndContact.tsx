@@ -11,7 +11,6 @@ import {
   MapPin,
   Phone,
   ShieldCheck,
-  Sparkle,
   Sun,
   Thermometer,
   Wind,
@@ -177,12 +176,7 @@ export function FaqAndContact({
           {/* Left Direct Consultation Column (5 cols) */}
           <div className="lg:col-span-5">
             <Reveal>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EBF990]/80 bg-[#D9F056] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),inset_0_-1.5px_0_rgba(15,20,18,0.14)]">
-                <Sparkle weight="fill" className="h-3.5 w-3.5" />
-                Resposta técnica em 24h úteis
-              </span>
-
-              <h2 className="mt-4 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.05]">
+              <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.05]">
                 Peça o seu estudo solar gratuito em Viseu.
               </h2>
 
