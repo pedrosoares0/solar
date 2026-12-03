@@ -132,47 +132,30 @@ export function ProcessTimeline() {
                   );
                 })}
 
-                {/* Compact Ivory Frosted Caption Bar */}
-                <div className="absolute inset-x-2.5 bottom-2.5 rounded-xl border border-white/80 bg-[#FCF7F2]/94 px-3.5 py-2.5 backdrop-blur-md shadow-[0_8px_20px_-10px_rgba(15,20,18,0.2)]">
+                {/* Frosted Translucent Glass Caption Bar */}
+                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/55 bg-white/48 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_30px_-14px_rgba(15,20,18,0.28),inset_0_1px_0_rgba(255,255,255,0.65)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[#D9F056] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#0F1412]">
+                    <span className="inline-flex items-center rounded-full bg-[#D9F056] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#0F1412]">
                       Fase {currentStep.step}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[#4C5B53]">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#0F1412]/80">
                       <Clock weight="regular" className="h-3 w-3" />
                       {currentStep.duration}
                     </span>
                   </div>
-                  <p className="mt-1 text-[12.5px] font-medium text-[#0F1412] line-clamp-1">
+                  <p className="mt-1.5 text-[13px] font-medium text-[#0F1412] line-clamp-1">
                     {currentVisual.caption}
                   </p>
                 </div>
               </div>
 
-              {/* Continuous Progress Bar + Compact Step Selectors */}
+              {/* Minimal Continuous Progress Bar */}
               <div className="mt-2.5 px-1 pb-0.5">
                 <div className="h-1 w-full overflow-hidden rounded-full bg-[#0F1412]/10">
                   <motion.div
                     style={{ scaleX: smoothProgress }}
                     className="h-full w-full origin-left rounded-full bg-[#0F1412]"
                   />
-                </div>
-                <div className="mt-2 grid grid-cols-4 gap-1.5">
-                  {PROCESS_STEPS.map((s, i) => (
-                    <button
-                      key={s.step}
-                      type="button"
-                      onClick={() => scrollToStep(i)}
-                      className={cn(
-                        'rounded-lg py-1 font-mono text-[11px] font-semibold transition-colors',
-                        i === activeIndex
-                          ? 'bg-[#0F1412] text-[#D9F056]'
-                          : 'text-[#0F1412]/55 hover:bg-[#0F1412]/8 hover:text-[#0F1412]'
-                      )}
-                    >
-                      {s.step}
-                    </button>
-                  ))}
                 </div>
               </div>
             </div>
