@@ -24,7 +24,7 @@ export function Footer() {
       {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental GeoSolar Logo */}
       <div
         ref={bannerRef}
-        className="relative flex min-h-[260px] w-full items-center justify-center overflow-hidden sm:min-h-[310px] lg:min-h-[350px]"
+        className="relative flex min-h-[245px] w-full items-center justify-center overflow-hidden sm:min-h-[310px] lg:min-h-[350px]"
       >
         <motion.div
           style={{ y: skyY }}
@@ -46,7 +46,7 @@ export function Footer() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.9, ease: SNAPPY_EASE }}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 z-10 w-[33%] max-w-[430px] min-w-[130px] select-none"
+          className="pointer-events-none absolute bottom-0 left-0 z-10 w-[27%] min-w-[96px] max-w-[430px] select-none sm:w-[33%] sm:min-w-[130px]"
         >
           <img
             src="/images/placa-footer.webp"
@@ -62,7 +62,7 @@ export function Footer() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.9, delay: 0.08, ease: SNAPPY_EASE }}
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 z-10 w-[33%] max-w-[430px] min-w-[130px] select-none"
+          className="pointer-events-none absolute right-0 bottom-0 z-10 w-[27%] min-w-[96px] max-w-[430px] select-none sm:w-[33%] sm:min-w-[130px]"
         >
           <img
             src="/images/placa-footer.webp"
@@ -72,7 +72,7 @@ export function Footer() {
         </motion.div>
 
         {/* Centered Brand Stack: Monumental GeoSolar Logo + Legal Info + Dev Credit */}
-        <div className="relative z-20 mx-auto flex w-full max-w-[920px] flex-col items-center px-6 py-8 text-center sm:py-10">
+        <div className="relative z-20 mx-auto flex w-full max-w-[920px] flex-col items-center px-5 pt-7 pb-12 text-center sm:px-6 sm:py-10">
           <motion.a
             href="#topo"
             aria-label="GeoSolar — Voltar ao topo"
@@ -80,7 +80,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-            className="block w-[86%] max-w-[780px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015]"
+            className="block w-[72%] max-w-[270px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015] sm:w-[86%] sm:max-w-[780px]"
           >
             <span className="relative block w-full">
               <img
@@ -111,12 +111,12 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.26, ease: SNAPPY_EASE }}
-            className="mt-4 space-y-0.5 text-[11px] leading-relaxed font-medium text-[#121715]/80 sm:text-xs"
+            className="mt-3 space-y-0.5 text-[10.5px] leading-relaxed font-medium text-[#121715]/80 sm:mt-4 sm:text-xs"
           >
             <p>
               © {new Date().getFullYear()} {COMPANY.legalName}
             </p>
-            <p className="font-mono text-[10.5px] text-[#121715]/75 tabular-nums sm:text-[11px]">
+            <p className="font-mono text-[10px] text-[#121715]/75 tabular-nums sm:text-[11px]">
               NIF {COMPANY.nif} · CAE 43222 · Viseu
             </p>
           </motion.div>
@@ -131,14 +131,14 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.34, ease: SNAPPY_EASE }}
-            className="group mt-2.5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium text-[#121715]/80 transition-opacity duration-200 hover:text-[#121715]"
+            className="group mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-medium text-[#121715]/80 transition-opacity duration-200 hover:text-[#121715] sm:mt-2.5 sm:gap-2 sm:text-[11px]"
           >
             <span>Desenvolvido por</span>
-            <span className="relative inline-block h-[18px] w-auto">
+            <span className="relative inline-block h-[15px] w-auto sm:h-[18px]">
               <img
                 src="/images/logo-pedro.webp"
                 alt="Pedro Soares"
-                className="h-[18px] w-auto opacity-0 select-none"
+                className="h-[15px] w-auto opacity-0 select-none sm:h-[18px]"
               />
               <span
                 aria-hidden="true"
@@ -161,48 +161,50 @@ export function Footer() {
 
       {/* 2. Ultra-Clean Essential Contact Strip Below the Sky Banner */}
       <div className="border-t border-[#E5DDD2] bg-[#FCF7F2]">
-        <div className="mx-auto max-w-[1440px] px-6 py-6 sm:px-10 lg:px-12">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-[#25312B]">
-              <span className="inline-flex items-center gap-2">
+        <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-7 sm:px-10 sm:py-6 lg:px-12">
+          <div className="flex flex-col gap-3.5 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-2 text-[12.5px] text-[#25312B] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2 sm:text-[13.5px]">
+              <span className="inline-flex items-start gap-2 sm:items-center">
                 <MapPin
                   weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4A5E12] sm:mt-0"
                 />
                 <span>
                   {COMPANY.address}, {COMPANY.postal}
                 </span>
               </span>
 
-              <a
-                href={COMPANY.phoneHref}
-                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#0F1412]"
-              >
-                <Phone
-                  weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
-                />
-                <span>{COMPANY.phone}</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 sm:contents">
+                <a
+                  href={COMPANY.phoneHref}
+                  className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#0F1412]"
+                >
+                  <Phone
+                    weight="fill"
+                    className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
+                  />
+                  <span>{COMPANY.phone}</span>
+                </a>
 
-              <a
-                href={COMPANY.emailHref}
-                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#0F1412]"
-              >
-                <EnvelopeSimple
-                  weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#FF7A00]"
-                />
-                <span>{COMPANY.email}</span>
-              </a>
+                <a
+                  href={COMPANY.emailHref}
+                  className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#0F1412]"
+                >
+                  <EnvelopeSimple
+                    weight="fill"
+                    className="h-3.5 w-3.5 shrink-0 text-[#FF7A00]"
+                  />
+                  <span>{COMPANY.email}</span>
+                </a>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 pr-14 sm:pr-0">
               <a
                 href={COMPANY.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#0F1412]/25 active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#0F1412]/25 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
                 <MapPin weight="fill" className="h-3.5 w-3.5 text-[#4A5E12]" />
                 <span>Google Maps</span>
@@ -212,7 +214,7 @@ export function Footer() {
                 href={COMPANY.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#008FD5]/50 active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#008FD5]/50 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
                 <LinkedinLogo
                   weight="fill"
