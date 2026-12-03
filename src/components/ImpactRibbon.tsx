@@ -56,10 +56,10 @@ export function ImpactRibbon() {
               <div className="text-3xl font-semibold tracking-tight text-[#0E1A14] sm:text-4xl">
                 <AnimatedCounter value={metric.value} suffix={metric.suffix} />
               </div>
-              <div className="mt-1.5 text-sm font-semibold text-[#1B3126]">
+              <div className="mt-1 text-[13.5px] font-semibold text-[#1B3126] sm:mt-1.5 sm:text-sm">
                 {metric.label}
               </div>
-              <p className="mt-1 text-[13px] leading-snug text-[#65766C]">
+              <p className="mt-1 hidden text-[13px] leading-snug text-[#65766C] sm:block">
                 {metric.detail}
               </p>
             </motion.div>

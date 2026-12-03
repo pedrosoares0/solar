@@ -23,7 +23,7 @@ export function FaqSection() {
           <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
             Perguntas frequentes
           </h2>
-          <p className="mx-auto mt-3 max-w-[52ch] text-[14.5px] leading-relaxed text-[#4C5B53] sm:text-[15.5px]">
+          <p className="mx-auto mt-3 hidden max-w-[52ch] text-[14.5px] leading-relaxed text-[#4C5B53] sm:block sm:text-[15.5px]">
             Esclarecimentos diretos sobre licenciamento DGEG, baterias, retorno
             do investimento e assistência técnica em Viseu.
           </p>

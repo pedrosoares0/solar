@@ -88,7 +88,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
           <h2 className="max-w-2xl text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
             Engenharia integrada para produzir e climatizar com eficiência.
           </h2>
-          <p className="max-w-md text-[14.5px] leading-relaxed text-[#4C5B53]">
+          <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#4C5B53] sm:block">
             Soluções completas de energia solar, armazenamento e climatização
             dimensionadas pela nossa equipa técnica em Viseu.
           </p>

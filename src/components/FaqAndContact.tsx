@@ -187,10 +187,15 @@ export function FaqAndContact({
                 Peça o seu estudo solar gratuito em Viseu.
               </h2>
 
-              <p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.65] text-[#4C5B53]">
-                Avaliamos o seu perfil de consumo e enviamos uma proposta
-                técnica e financeira clara — desenhada pela nossa equipa em
-                Viseu, sem compromisso.
+              <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.6] text-[#4C5B53] sm:mt-4 sm:text-[15.5px] sm:leading-[1.65]">
+                <span className="sm:hidden">
+                  Proposta técnica e financeira clara, sem compromisso.
+                </span>
+                <span className="hidden sm:inline">
+                  Avaliamos o seu perfil de consumo e enviamos uma proposta
+                  técnica e financeira clara — desenhada pela nossa equipa em
+                  Viseu, sem compromisso.
+                </span>
               </p>
             </Reveal>
 
@@ -301,8 +306,8 @@ export function FaqAndContact({
               </a>
             </div>
 
-            {/* Quiet Trust Reassurance Row */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[12.5px] font-medium text-[#526259]">
+            {/* Quiet Trust Reassurance Row (desktop) */}
+            <div className="mt-5 hidden flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[12.5px] font-medium text-[#526259] sm:flex">
               <span className="inline-flex items-center gap-1.5">
                 <Check weight="bold" className="h-3.5 w-3.5 text-[#4A5E12]" />
                 Auditoria gratuita

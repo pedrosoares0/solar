@@ -104,7 +104,7 @@ export function ProcessTimeline() {
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.35rem] leading-[1.06]">
                 Do primeiro estudo ao sistema ligado.
               </h2>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#0F1412]/75 max-w-[42ch]">
+              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#0F1412]/75 sm:block">
                 Um percurso técnico claro e acompanhado de perto pela nossa
                 equipa residente em Viseu.
               </p>
@@ -204,14 +204,14 @@ export function ProcessTimeline() {
                         {item.title}
                       </h3>
 
-                      <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.6] text-[#2F3D35]">
+                      <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.55] text-[#2F3D35] sm:mt-2.5 sm:text-[15px] sm:leading-[1.6]">
                         {item.description}
                       </p>
                     </div>
 
                     <ul
                       className={cn(
-                        'mt-5 space-y-2 border-t border-[#0F1412]/10 pt-4 transition-opacity duration-500',
+                        'mt-5 hidden space-y-2 border-t border-[#0F1412]/10 pt-4 transition-opacity duration-500 sm:block',
                         isActive ? 'opacity-100' : 'opacity-65'
                       )}
                     >
@@ -229,7 +229,7 @@ export function ProcessTimeline() {
                     </ul>
 
                     {/* Mobile-only inline photo below each chapter with smooth scroll-focus de-blur */}
-                    <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#E8E0D5] lg:hidden">
+                    <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#E8E0D5] lg:hidden">
                       <img
                         src={visual.image}
                         alt={item.title}
@@ -242,11 +242,6 @@ export function ProcessTimeline() {
                             : 'scale-[1.08] opacity-75 blur-[6px]'
                         )}
                       />
-                      <div className="absolute inset-x-2.5 bottom-2.5 rounded-xl border border-white/55 bg-white/52 px-3 py-2 backdrop-blur-md shadow-[0_8px_20px_-10px_rgba(15,20,18,0.22)]">
-                        <p className="text-[12px] font-medium leading-snug text-[#0F1412]">
-                          {visual.caption}
-                        </p>
-                      </div>
                     </div>
                   </div>
                 );

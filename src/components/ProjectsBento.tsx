@@ -156,7 +156,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
             </h2>
           </Reveal>
 
-          <Reveal delay={0.08} className="max-w-md md:text-right">
+          <Reveal delay={0.08} className="hidden max-w-md sm:block md:text-right">
             <p className="text-[14px] leading-relaxed text-[#4C5B53] sm:text-[14.5px]">
               Desça a página para explorar instalações reais em contexto
               empresarial, residencial e de climatização integrada.

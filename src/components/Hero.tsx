@@ -142,7 +142,7 @@ export function Hero({ onOpenContact }: HeroProps) {
           <br />o futuro da sua casa
         </motion.h1>
 
-        {/* 3. Understated Inter Subtext */}
+        {/* 3. Understated Inter Subtext (1 crisp sentence on mobile, full copy on desktop) */}
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -150,7 +150,10 @@ export function Hero({ onOpenContact }: HeroProps) {
           className="mt-4 max-w-[500px] text-[14.5px] leading-[1.6] text-[#17211C]/75 sm:text-[15.5px]"
         >
           Soluções fotovoltaicas, baterias e climatização à medida em Viseu.
-          Reduza custos energéticos com autonomia real.
+          <span className="hidden sm:inline">
+            {' '}
+            Reduza custos energéticos com autonomia real.
+          </span>
         </motion.p>
 
         {/* 4. Single Focused Primary CTA */}

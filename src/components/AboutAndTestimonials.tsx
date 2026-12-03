@@ -53,14 +53,20 @@ export function AboutAndTestimonials() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
-            <p className="text-[15.5px] leading-[1.68] text-[#4C5B53] sm:text-[16.5px]">
-              Fundada em fevereiro de 2008, a{' '}
-              <strong className="font-semibold text-[#0F1412]">
-                {COMPANY.legalName}
-              </strong>{' '}
-              nasceu com um propósito claro: tornar a transição energética
-              previsível, duradoura e dimensionada para o clima real da Beira
-              Alta — dos verões intensos aos invernos rigorosos.
+            <p className="text-[14.5px] leading-[1.6] text-[#4C5B53] sm:text-[16.5px] sm:leading-[1.68]">
+              <span className="sm:hidden">
+                Desde 2008 em Viseu, desenhamos sistemas solares e de
+                climatização para o clima real da Beira Alta.
+              </span>
+              <span className="hidden sm:inline">
+                Fundada em fevereiro de 2008, a{' '}
+                <strong className="font-semibold text-[#0F1412]">
+                  {COMPANY.legalName}
+                </strong>{' '}
+                nasceu com um propósito claro: tornar a transição energética
+                previsível, duradoura e dimensionada para o clima real da Beira
+                Alta — dos verões intensos aos invernos rigorosos.
+              </span>
             </p>
           </Reveal>
         </div>
@@ -97,7 +103,7 @@ export function AboutAndTestimonials() {
                       {pillar.title}
                     </h3>
 
-                    <p className="mt-2 text-[14.5px] leading-[1.58] text-[#5B6961]">
+                    <p className="mt-2 line-clamp-2 text-[14px] leading-[1.55] text-[#5B6961] sm:line-clamp-none sm:text-[14.5px] sm:leading-[1.58]">
                       {pillar.detail}
                     </p>
                   </div>
