@@ -20,9 +20,9 @@ const ACCENT_BY_CATEGORY: Record<
   ProjectCase['category'],
   { bg: string; icon: string }
 > = {
-  Empresarial: { bg: '#0F1412', icon: '#D9F056' },
-  Residencial: { bg: '#2B4212', icon: '#D9F056' },
-  Climatização: { bg: '#0C5278', icon: '#FCF7F2' },
+  Empresarial: { bg: '#D9F056', icon: '#0F1412' },
+  Residencial: { bg: '#D9F056', icon: '#0F1412' },
+  Climatização: { bg: '#D9F056', icon: '#0F1412' },
 };
 
 interface ProjectsBentoProps {
