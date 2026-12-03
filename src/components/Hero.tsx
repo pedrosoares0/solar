@@ -116,7 +116,7 @@ export function Hero({ onOpenContact }: HeroProps) {
       {/* Clean Minimalist Sky Stage — calibrated so the solar roofline & upper facade peek inside 100dvh */}
       <motion.div
         style={{ y: copyY, opacity: copyOpacity }}
-        className="relative z-10 mx-auto flex min-h-[56dvh] w-full max-w-[780px] flex-col items-center justify-center px-5 pt-24 pb-6 text-center sm:min-h-[68dvh] sm:pt-32 sm:pb-12 md:min-h-[70dvh]"
+        className="relative z-10 mx-auto flex min-h-[65dvh] w-full max-w-[780px] flex-col items-center justify-center px-5 pt-28 pb-10 text-center sm:min-h-[68dvh] sm:pt-32 sm:pb-12 md:min-h-[70dvh]"
       >
         {/* 1. Compact Solaris-style Dual-Tone Pill */}
         <motion.div
@@ -173,17 +173,17 @@ export function Hero({ onOpenContact }: HeroProps) {
         </motion.div>
       </motion.div>
 
-      {/* Full-Width Architectural Villa (casa.webp) — larger heroic presence on mobile, edge-to-edge on desktop */}
+      {/* Full-Width Architectural Villa (casa.webp) — edge-to-edge 100% width anchored flush to bottom */}
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.85, delay: 0.18, ease: SNAPPY_EASE }}
-        className="relative z-10 mt-auto w-full overflow-hidden leading-none"
+        className="relative z-10 mt-auto w-full leading-none"
       >
         <img
           src="/images/casa.webp"
           alt="Moradia contemporânea equipada com painéis solares fotovoltaicos GeoSolar"
-          className="block w-[185%] max-w-none -translate-x-[23%] select-none object-cover object-bottom sm:w-full sm:translate-x-0"
+          className="block w-full min-w-[130%] -translate-x-[11.5%] select-none object-cover object-bottom sm:min-w-full sm:translate-x-0"
         />
       </motion.div>
     </section>
