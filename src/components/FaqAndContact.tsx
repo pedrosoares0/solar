@@ -1,11 +1,21 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  ArrowUpRight,
+  Buildings,
+  Check,
   CheckCircle,
+  Clock,
+  Copy,
   EnvelopeSimple,
   MapPin,
   Phone,
+  ShieldCheck,
   Sparkle,
+  Sun,
+  Thermometer,
+  Wind,
+  Wrench,
   X,
 } from '@phosphor-icons/react';
 import { COMPANY } from '../data/geosolar';
@@ -23,11 +33,58 @@ interface FormValues {
   name: string;
   phone: string;
   email: string;
+  location: string;
   service: string;
   message: string;
 }
 
 type FormStatus = 'idle' | 'submitting' | 'success';
+
+const SOLUTION_OPTIONS = [
+  {
+    id: 'Autoconsumo Solar 24h',
+    label: 'Solar & Baterias',
+    icon: Sun,
+  },
+  {
+    id: 'Aerotermia, Geotermia & Solar Térmico',
+    label: 'Aerotermia & Térmico',
+    icon: Thermometer,
+  },
+  {
+    id: 'Climatização Silenciosa Integrada',
+    label: 'Climatização / AC',
+    icon: Wind,
+  },
+  {
+    id: 'Projeto Empresarial / Industrial',
+    label: 'Empresas',
+    icon: Buildings,
+  },
+  {
+    id: 'Chave na Mão & Assistência em Viseu',
+    label: 'Assistência',
+    icon: Wrench,
+  },
+] as const;
+
+function resolveSolutionId(incoming: string | null): string {
+  if (!incoming) return 'Autoconsumo Solar 24h';
+  const lower = incoming.toLowerCase();
+  if (lower.includes('empresar') || lower.includes('indústr') || lower.includes('agro')) {
+    return 'Projeto Empresarial / Industrial';
+  }
+  if (lower.includes('aeroterm') || lower.includes('geoterm') || lower.includes('térmic')) {
+    return 'Aerotermia, Geotermia & Solar Térmico';
+  }
+  if (lower.includes('climatiza') || lower.includes('condicionado') || lower.includes('ar ')) {
+    return 'Climatização Silenciosa Integrada';
+  }
+  if (lower.includes('assistência') || lower.includes('manutenção')) {
+    return 'Chave na Mão & Assistência em Viseu';
+  }
+  return 'Autoconsumo Solar 24h';
+}
 
 export function FaqAndContact({
   selectedService,
@@ -35,6 +92,7 @@ export function FaqAndContact({
   onClearContext,
 }: FaqAndContactProps) {
   const [status, setStatus] = useState<FormStatus>('idle');
+  const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>(
     {}
   );
@@ -42,11 +100,30 @@ export function FaqAndContact({
     name: '',
     phone: '',
     email: '',
+    location: '',
     service: 'Autoconsumo Solar 24h',
     message: '',
   });
 
-  const activeServiceValue = selectedService ?? values.service;
+  // Sync interactive solution chip whenever user arrives from Solutions, Simulator, or Projects
+  useEffect(() => {
+    if (selectedService) {
+      setValues((prev) => ({
+        ...prev,
+        service: resolveSolutionId(selectedService),
+      }));
+    }
+  }, [selectedService]);
+
+  const handleCopy = (field: 'phone' | 'email', text: string) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    setCopiedField(field);
+    window.setTimeout(() => {
+      setCopiedField((curr) => (curr === field ? null : curr));
+    }, 1800);
+  };
 
   const validate = (): boolean => {
     const nextErrors: Partial<Record<keyof FormValues, string>> = {};
@@ -69,7 +146,7 @@ export function FaqAndContact({
     setStatus('submitting');
     window.setTimeout(() => {
       setStatus('success');
-    }, 800);
+    }, 700);
   };
 
   const resetForm = () => {
@@ -77,6 +154,7 @@ export function FaqAndContact({
       name: '',
       phone: '',
       email: '',
+      location: '',
       service: 'Autoconsumo Solar 24h',
       message: '',
     });
@@ -85,306 +163,467 @@ export function FaqAndContact({
     onClearContext();
   };
 
+  const selectedSolutionLabel =
+    SOLUTION_OPTIONS.find((opt) => opt.id === values.service)?.label ??
+    values.service;
+
   return (
     <section
       id="contacto"
-      className="flex min-h-[84dvh] flex-col justify-center border-t border-[#E5DDD2] bg-[#FCF7F2] py-14 sm:py-16 lg:py-20"
+      className="flex min-h-[86dvh] flex-col justify-center border-t border-[#E5DDD2] bg-[#FCF7F2] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Direct Consultation Context (5 cols) */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          {/* Left Direct Consultation Column (5 cols) */}
           <div className="lg:col-span-5">
             <Reveal>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D9F056] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EBF990]/80 bg-[#D9F056] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),inset_0_-1.5px_0_rgba(15,20,18,0.14)]">
                 <Sparkle weight="fill" className="h-3.5 w-3.5" />
                 Resposta técnica em 24h úteis
               </span>
-              <h2 className="mt-4 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.06]">
+
+              <h2 className="mt-4 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.05]">
                 Peça o seu estudo solar gratuito em Viseu.
               </h2>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-[#4C5B53] max-w-[46ch]">
+
+              <p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.65] text-[#4C5B53]">
                 Avaliamos o seu perfil de consumo e enviamos uma proposta
-                técnica e financeira clara, sem compromisso.
+                técnica e financeira clara — desenhada pela nossa equipa em
+                Viseu, sem compromisso.
               </p>
             </Reveal>
 
-            <div className="mt-8 space-y-3">
-              <a
-                href={COMPANY.phoneHref}
-                className="flex items-center gap-4 rounded-2xl border border-[#E5DDD2] bg-white p-4 transition-colors hover:border-[#0F1412]/25"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]">
-                  <Phone weight="fill" className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <div className="text-xs text-[#65766C]">Linha direta Viseu</div>
-                  <div className="font-mono text-[15px] font-semibold text-[#0F1412] tabular-nums">
-                    {COMPANY.phone}
+            {/* Framed Architectural Contact Channels Tray */}
+            <div className="mt-8 rounded-[24px] border border-[#E9E1D6] bg-[#F3ECE3]/85 p-2 space-y-2">
+              {/* Direct Phone */}
+              <div className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(15,20,18,0.12)] transition-colors hover:border-[#D3C8BA]">
+                <a
+                  href={COMPANY.phoneHref}
+                  className="flex min-w-0 flex-1 items-center gap-3.5"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),inset_0_-1.5px_0_rgba(15,20,18,0.14)]">
+                    <Phone weight="fill" className="h-[18px] w-[18px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11.5px] font-medium text-[#65766C]">
+                      Linha direta Viseu
+                    </div>
+                    <div className="font-mono text-[15px] font-semibold text-[#0F1412] tabular-nums">
+                      {COMPANY.phone}
+                    </div>
                   </div>
-                </div>
-              </a>
+                </a>
 
-              <a
-                href={COMPANY.emailHref}
-                className="flex items-center gap-4 rounded-2xl border border-[#E5DDD2] bg-white p-4 transition-colors hover:border-[#0F1412]/25"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5EFE7] text-[#FF7A00]">
-                  <EnvelopeSimple weight="fill" className="h-4.5 w-4.5" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-xs text-[#65766C]">E-mail técnico</div>
-                  <div className="truncate text-[15px] font-semibold text-[#0F1412]">
-                    {COMPANY.email}
-                  </div>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-4 rounded-2xl border border-[#E5DDD2] bg-white/75 p-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5EFE7] text-[#4A5E12]">
-                  <MapPin weight="fill" className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <div className="text-xs text-[#65766C]">
-                    Atendimento presencial
-                  </div>
-                  <div className="text-sm font-medium text-[#0F1412]">
-                    {COMPANY.address}, {COMPANY.postal}
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('phone', COMPANY.phone)}
+                  aria-label="Copiar número de telefone"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#EAE2D8] bg-[#FCF7F2] px-2.5 py-1.5 text-[11.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#0F1412]/25 hover:text-[#0F1412]"
+                >
+                  {copiedField === 'phone' ? (
+                    <>
+                      <Check weight="bold" className="h-3.5 w-3.5 text-[#3B5E0E]" />
+                      <span className="text-[#263C08]">Copiado</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy weight="regular" className="h-3.5 w-3.5" />
+                      <span>Copiar</span>
+                    </>
+                  )}
+                </button>
               </div>
+
+              {/* Technical Email */}
+              <div className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(15,20,18,0.12)] transition-colors hover:border-[#D3C8BA]">
+                <a
+                  href={COMPANY.emailHref}
+                  className="flex min-w-0 flex-1 items-center gap-3.5"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4ECE2] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                    <EnvelopeSimple weight="fill" className="h-[18px] w-[18px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11.5px] font-medium text-[#65766C]">
+                      E-mail técnico
+                    </div>
+                    <div className="truncate text-[14.5px] font-semibold text-[#0F1412]">
+                      {COMPANY.email}
+                    </div>
+                  </div>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => handleCopy('email', COMPANY.email)}
+                  aria-label="Copiar endereço de e-mail"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#EAE2D8] bg-[#FCF7F2] px-2.5 py-1.5 text-[11.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#0F1412]/25 hover:text-[#0F1412]"
+                >
+                  {copiedField === 'email' ? (
+                    <>
+                      <Check weight="bold" className="h-3.5 w-3.5 text-[#3B5E0E]" />
+                      <span className="text-[#263C08]">Copiado</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy weight="regular" className="h-3.5 w-3.5" />
+                      <span>Copiar</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Viseu Office / Google Maps */}
+              <a
+                href={COMPANY.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(15,20,18,0.12)] transition-colors hover:border-[#D3C8BA]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4ECE2] text-[#4A5E12] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                    <MapPin weight="fill" className="h-[18px] w-[18px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11.5px] font-medium text-[#65766C]">
+                      Atendimento presencial · Viseu
+                    </div>
+                    <div className="text-[13.5px] font-medium leading-snug text-[#0F1412]">
+                      {COMPANY.address}, {COMPANY.postal}
+                    </div>
+                  </div>
+                </div>
+
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EAE2D8] bg-[#FCF7F2] text-[#4C5B53] transition-transform duration-200 group-hover:rotate-45 group-hover:border-[#0F1412]/25 group-hover:text-[#0F1412]">
+                  <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            </div>
+
+            {/* Quiet Trust Reassurance Row */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[12.5px] font-medium text-[#526259]">
+              <span className="inline-flex items-center gap-1.5">
+                <Check weight="bold" className="h-3.5 w-3.5 text-[#4A5E12]" />
+                Auditoria gratuita
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check weight="bold" className="h-3.5 w-3.5 text-[#4A5E12]" />
+                Sem compromisso
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock weight="bold" className="h-3.5 w-3.5 text-[#4A5E12]" />
+                Seg–Sex · 09h–18h
+              </span>
             </div>
           </div>
 
-          {/* Right Elevated Form Card (7 cols) */}
+          {/* Right Framed Elevated Consultation Form (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[28px] border border-[#E5DDD2] bg-white p-6 shadow-[0_24px_60px_-36px_rgba(15,20,18,0.16)] sm:p-9">
-              <AnimatePresence>
-                {(simulation || selectedService) && status !== 'success' && (
+            <div className="rounded-[30px] border border-[#E9E1D6] bg-[#F3ECE3]/85 p-2.5 sm:p-3">
+              <div className="overflow-hidden rounded-[24px] border border-[#EAE2D8]/90 bg-white p-6 shadow-[0_24px_60px_-38px_rgba(15,20,18,0.16)] sm:p-8 lg:p-9">
+                {/* Attached Simulator / Project Context Pill */}
+                <AnimatePresence>
+                  {(simulation || selectedService) && status !== 'success' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      className="mb-6 flex items-start justify-between gap-3 rounded-2xl border border-[#D9F056] bg-[#D9F056]/25 px-4 py-3 text-xs text-[#1E2907]"
+                    >
+                      <div>
+                        <div className="font-semibold">
+                          Contexto anexado ao pedido:
+                        </div>
+                        <div className="mt-0.5 font-mono text-[11.5px]">
+                          {simulation
+                            ? `${simulation.profile} · €${simulation.monthlyBill}/mês · ~${simulation.recommendedKwp.toFixed(1).replace('.', ',')} kWp ${simulation.withBattery ? '+ Bateria' : ''} (poupança ~€${simulation.annualSavings}/ano)`
+                            : selectedService}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={onClearContext}
+                        aria-label="Remover contexto anexado"
+                        className="rounded-full p-1 text-[#1E2907] transition-colors hover:bg-[#0F1412]/10"
+                      >
+                        <X weight="bold" className="h-3.5 w-3.5" />
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {status === 'success' ? (
                   <motion.div
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    className="mb-6 flex items-start justify-between gap-3 rounded-2xl border border-[#D9F056] bg-[#D9F056]/25 px-4 py-3 text-xs text-[#1E2907]"
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.4, ease: SNAPPY_EASE }}
+                    className="rounded-[20px] border border-[#D9F056] bg-[#FAFDF0] p-7 text-center sm:p-9"
                   >
-                    <div>
-                      <div className="font-semibold">
-                        Configuração anexada ao pedido:
-                      </div>
-                      <div className="mt-0.5 font-mono text-[11px]">
-                        {simulation
-                          ? `${simulation.profile} · €${simulation.monthlyBill}/mês · ~${simulation.recommendedKwp.toFixed(1).replace('.', ',')} kWp ${simulation.withBattery ? '+ Bateria' : ''} (poupança ~€${simulation.annualSavings}/ano)`
-                          : selectedService}
-                      </div>
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.7),0_10px_22px_-10px_rgba(15,20,18,0.22)]">
+                      <CheckCircle weight="fill" className="h-7 w-7" />
                     </div>
-                    <button
-                      type="button"
-                      onClick={onClearContext}
-                      aria-label="Remover configuração anexada"
-                      className="rounded-full p-1 text-[#1E2907] hover:bg-[#0F1412]/10"
-                    >
-                      <X weight="bold" className="h-3.5 w-3.5" />
-                    </button>
+
+                    <h3 className="mt-5 font-display text-2xl font-medium tracking-tight text-[#0F1412]">
+                      Pedido recebido com sucesso
+                    </h3>
+
+                    <p className="mx-auto mt-2.5 max-w-[44ch] text-[14.5px] leading-relaxed text-[#4C5B53]">
+                      Obrigado,{' '}
+                      <strong className="font-semibold text-[#0F1412]">
+                        {values.name}
+                      </strong>
+                      . A equipa técnica da GeoSolar em Viseu vai analisar o seu
+                      pedido de{' '}
+                      <strong className="font-semibold text-[#0F1412]">
+                        {selectedSolutionLabel}
+                      </strong>{' '}
+                      e entrar em contacto dentro de 24h úteis.
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={resetForm}
+                        className="rounded-[11px] border border-[#0F1412]/15 bg-white px-5 py-2.5 text-xs font-semibold text-[#0F1412] shadow-xs transition-colors hover:bg-[#F5EFE7]"
+                      >
+                        Enviar outro pedido
+                      </button>
+                      <a
+                        href={COMPANY.phoneHref}
+                        className="inline-flex items-center gap-1.5 rounded-[11px] bg-[#0F1412] px-5 py-2.5 text-xs font-semibold text-[#D9F056] transition-opacity hover:opacity-90"
+                      >
+                        <Phone weight="fill" className="h-3.5 w-3.5" />
+                        Ligar agora ({COMPANY.phone})
+                      </a>
+                    </div>
                   </motion.div>
-                )}
-              </AnimatePresence>
-
-              {status === 'success' ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, ease: SNAPPY_EASE }}
-                  className="rounded-2xl border border-[#D9F056] bg-[#FAFDF0] p-8 text-center"
-                >
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#D9F056] text-[#0F1412]">
-                    <CheckCircle weight="fill" className="h-6 w-6" />
-                  </div>
-                  <h4 className="mt-4 text-xl font-medium text-[#0F1412]">
-                    Pedido recebido com sucesso
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4C5B53]">
-                    Obrigado, <strong>{values.name}</strong>. A equipa técnica
-                    da GeoSolar em Viseu vai analisar os seus dados e entrar em
-                    contacto brevemente.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={resetForm}
-                    className="mt-5 rounded-full border border-[#0F1412]/15 bg-white px-5 py-2 text-xs font-semibold text-[#0F1412] transition-colors hover:bg-[#F5EFE7]"
+                ) : (
+                  <form
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-5"
                   >
-                    Enviar outro pedido
-                  </button>
-                </motion.div>
-              ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="space-y-4"
-                >
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="flex flex-col gap-1.5">
-                      <label
-                        htmlFor="contact-name"
-                        className="text-sm font-medium text-[#0F1412]"
-                      >
-                        Nome completo
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        autoComplete="name"
-                        value={values.name}
-                        onChange={(e) => {
-                          setValues({ ...values, name: e.target.value });
-                          if (errors.name)
-                            setErrors({ ...errors, name: undefined });
-                        }}
-                        placeholder="Ex.: Rui Carvalho"
-                        className={cn(
-                          'w-full rounded-2xl border bg-[#FCF7F2]/60 px-4 py-3 text-sm text-[#0F1412] placeholder:text-[#74837A] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#008FD5]',
-                          errors.name ? 'border-[#C93B2B]' : 'border-[#DFD5C8]'
-                        )}
-                      />
-                      {errors.name && (
-                        <p className="text-xs font-medium text-[#B92E1F]">
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <label
-                        htmlFor="contact-phone"
-                        className="text-sm font-medium text-[#0F1412]"
-                      >
-                        Telemóvel ou telefone
-                      </label>
-                      <input
-                        id="contact-phone"
-                        type="tel"
-                        autoComplete="tel"
-                        value={values.phone}
-                        onChange={(e) => {
-                          setValues({ ...values, phone: e.target.value });
-                          if (errors.phone)
-                            setErrors({ ...errors, phone: undefined });
-                        }}
-                        placeholder="+351 9XX XXX XXX"
-                        className={cn(
-                          'w-full rounded-2xl border bg-[#FCF7F2]/60 px-4 py-3 text-sm text-[#0F1412] placeholder:text-[#74837A] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#008FD5]',
-                          errors.phone ? 'border-[#C93B2B]' : 'border-[#DFD5C8]'
-                        )}
-                      />
-                      {errors.phone && (
-                        <p className="text-xs font-medium text-[#B92E1F]">
-                          {errors.phone}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="flex flex-col gap-1.5">
-                      <label
-                        htmlFor="contact-email"
-                        className="text-sm font-medium text-[#0F1412]"
-                      >
-                        E-mail
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        autoComplete="email"
-                        value={values.email}
-                        onChange={(e) => {
-                          setValues({ ...values, email: e.target.value });
-                          if (errors.email)
-                            setErrors({ ...errors, email: undefined });
-                        }}
-                        placeholder="nome@exemplo.pt"
-                        className={cn(
-                          'w-full rounded-2xl border bg-[#FCF7F2]/60 px-4 py-3 text-sm text-[#0F1412] placeholder:text-[#74837A] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#008FD5]',
-                          errors.email ? 'border-[#C93B2B]' : 'border-[#DFD5C8]'
-                        )}
-                      />
-                      {errors.email && (
-                        <p className="text-xs font-medium text-[#B92E1F]">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <label
-                        htmlFor="contact-service"
-                        className="text-sm font-medium text-[#0F1412]"
-                      >
-                        Solução pretendida
-                      </label>
-                      <select
-                        id="contact-service"
-                        value={activeServiceValue}
-                        onChange={(e) =>
-                          setValues({ ...values, service: e.target.value })
-                        }
-                        className="w-full rounded-2xl border border-[#DFD5C8] bg-[#FCF7F2]/60 px-4 py-3 text-sm text-[#0F1412] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#008FD5]"
-                      >
-                        <option value="Autoconsumo Solar 24h">
-                          Energia Solar Fotovoltaica &amp; Baterias
-                        </option>
-                        <option value="Aerotermia, Geotermia & Solar Térmico">
-                          Aerotermia, Geotermia &amp; Solar Térmico
-                        </option>
-                        <option value="Climatização Silenciosa Integrada">
-                          Climatização &amp; Ar Condicionado
-                        </option>
-                        <option value="Projeto Empresarial / Industrial">
-                          Projeto Empresarial / Microgeração
-                        </option>
-                        <option value="Chave na Mão & Assistência em Viseu">
-                          Manutenção &amp; Assistência Técnica
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-message"
-                      className="text-sm font-medium text-[#0F1412]"
-                    >
-                      Detalhes do imóvel ou localidade{' '}
-                      <span className="font-normal text-[#65766C]">
-                        (opcional)
+                    {/* Step 1: 1-Click Tactile Solution Selector Chips (replaces native <select>) */}
+                    <div>
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62]">
+                        1. Qual a solução que procura?
                       </span>
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={3}
-                      value={values.message}
-                      onChange={(e) =>
-                        setValues({ ...values, message: e.target.value })
-                      }
-                      placeholder="Indique a freguesia, tipo de cobertura ou objetivo energético."
-                      className="w-full resize-none rounded-2xl border border-[#DFD5C8] bg-[#FCF7F2]/60 px-4 py-3 text-sm text-[#0F1412] placeholder:text-[#74837A] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#008FD5]"
-                    />
-                  </div>
+                      <div
+                        role="radiogroup"
+                        aria-label="Solução pretendida"
+                        className="mt-2.5 flex flex-wrap gap-2"
+                      >
+                        {SOLUTION_OPTIONS.map((option) => {
+                          const Icon = option.icon;
+                          const active = values.service === option.id;
+                          return (
+                            <button
+                              key={option.id}
+                              type="button"
+                              role="radio"
+                              aria-checked={active}
+                              onClick={() =>
+                                setValues({ ...values, service: option.id })
+                              }
+                              className={cn(
+                                'inline-flex items-center gap-2 rounded-[11px] px-3.5 py-2 text-[13px] font-medium transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.97]',
+                                active
+                                  ? 'border border-[#D9F056] bg-[#D9F056] font-semibold text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.7),inset_0_-1.5px_0_rgba(15,20,18,0.14),0_6px_14px_-8px_rgba(15,20,18,0.22)]'
+                                  : 'border border-[#E5DDD2] bg-[#FCF7F2] text-[#3F4E46] hover:border-[#CFC4B6] hover:bg-white hover:text-[#0F1412]'
+                              )}
+                            >
+                              <Icon
+                                weight={active ? 'fill' : 'regular'}
+                                className="h-4 w-4 shrink-0"
+                              />
+                              <span>{option.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-                  <div className="pt-2">
-                    <PrimaryCta
-                      type="submit"
-                      label={
-                        status === 'submitting'
-                          ? 'A enviar pedido...'
-                          : COMPANY.ctaPrimary
-                      }
-                      variant="dark"
-                      size="lg"
-                      disabled={status === 'submitting'}
-                      className="w-full"
-                    />
-                  </div>
-                </form>
-              )}
+                    <div className="border-t border-[#F0E9DF] pt-5">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62]">
+                        2. Os seus dados de contacto
+                      </span>
+
+                      <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="contact-name"
+                            className="text-[13px] font-medium text-[#0F1412]"
+                          >
+                            Nome completo{' '}
+                            <span className="text-[#4A5E12]">*</span>
+                          </label>
+                          <input
+                            id="contact-name"
+                            type="text"
+                            autoComplete="name"
+                            value={values.name}
+                            onChange={(e) => {
+                              setValues({ ...values, name: e.target.value });
+                              if (errors.name)
+                                setErrors({ ...errors, name: undefined });
+                            }}
+                            placeholder="Ex.: Rui Carvalho"
+                            className={cn(
+                              'w-full rounded-[14px] border bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45',
+                              errors.name
+                                ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
+                                : 'border-[#E2D9CC]'
+                            )}
+                          />
+                          {errors.name && (
+                            <p className="text-xs font-medium text-[#B92E1F]">
+                              {errors.name}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="contact-phone"
+                            className="text-[13px] font-medium text-[#0F1412]"
+                          >
+                            Telemóvel ou telefone{' '}
+                            <span className="text-[#4A5E12]">*</span>
+                          </label>
+                          <input
+                            id="contact-phone"
+                            type="tel"
+                            autoComplete="tel"
+                            value={values.phone}
+                            onChange={(e) => {
+                              setValues({ ...values, phone: e.target.value });
+                              if (errors.phone)
+                                setErrors({ ...errors, phone: undefined });
+                            }}
+                            placeholder="+351 9XX XXX XXX"
+                            className={cn(
+                              'w-full rounded-[14px] border bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45',
+                              errors.phone
+                                ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
+                                : 'border-[#E2D9CC]'
+                            )}
+                          />
+                          {errors.phone && (
+                            <p className="text-xs font-medium text-[#B92E1F]">
+                              {errors.phone}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="contact-email"
+                            className="text-[13px] font-medium text-[#0F1412]"
+                          >
+                            E-mail <span className="text-[#4A5E12]">*</span>
+                          </label>
+                          <input
+                            id="contact-email"
+                            type="email"
+                            autoComplete="email"
+                            value={values.email}
+                            onChange={(e) => {
+                              setValues({ ...values, email: e.target.value });
+                              if (errors.email)
+                                setErrors({ ...errors, email: undefined });
+                            }}
+                            placeholder="nome@exemplo.pt"
+                            className={cn(
+                              'w-full rounded-[14px] border bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45',
+                              errors.email
+                                ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
+                                : 'border-[#E2D9CC]'
+                            )}
+                          />
+                          {errors.email && (
+                            <p className="text-xs font-medium text-[#B92E1F]">
+                              {errors.email}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="contact-location"
+                            className="text-[13px] font-medium text-[#0F1412]"
+                          >
+                            Freguesia / Localidade{' '}
+                            <span className="font-normal text-[#6B7A71]">
+                              (opcional)
+                            </span>
+                          </label>
+                          <input
+                            id="contact-location"
+                            type="text"
+                            autoComplete="address-level2"
+                            value={values.location}
+                            onChange={(e) =>
+                              setValues({ ...values, location: e.target.value })
+                            }
+                            placeholder="Ex.: Repeses, Abraveses, Viseu"
+                            className="w-full rounded-[14px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex flex-col gap-1.5">
+                        <label
+                          htmlFor="contact-message"
+                          className="text-[13px] font-medium text-[#0F1412]"
+                        >
+                          Notas adicionais sobre o imóvel{' '}
+                          <span className="font-normal text-[#6B7A71]">
+                            (opcional)
+                          </span>
+                        </label>
+                        <textarea
+                          id="contact-message"
+                          rows={3}
+                          value={values.message}
+                          onChange={(e) =>
+                            setValues({ ...values, message: e.target.value })
+                          }
+                          placeholder="Tipo de cobertura, fatura média ou objetivo energético."
+                          className="w-full resize-none rounded-[14px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="pt-1">
+                      <PrimaryCta
+                        type="submit"
+                        label={
+                          status === 'submitting'
+                            ? 'A enviar pedido...'
+                            : COMPANY.ctaPrimary
+                        }
+                        variant="dark"
+                        size="lg"
+                        disabled={status === 'submitting'}
+                        className="w-full"
+                      />
+
+                      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[12px] text-[#65766C]">
+                        <ShieldCheck
+                          weight="fill"
+                          className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
+                        />
+                        <span>
+                          Os seus dados são usados apenas para preparar o estudo
+                          técnico — zero spam.
+                        </span>
+                      </p>
+                    </div>
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         </div>
