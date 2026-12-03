@@ -172,7 +172,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
           {/* 2. Poupança Anual MarketCard — RIGHT ABOVE slider on mobile, top-right on desktop */}
           <div className="order-2 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-end">
-            <div className="w-full aspect-[499/238] min-h-[164px] sm:aspect-[499/206] sm:min-h-[270px] lg:min-h-[325px]">
+            <div className="w-full aspect-[499/212] sm:aspect-[499/206] sm:min-h-[270px] lg:min-h-[325px]">
               <MarketCard
                 theme="light"
                 data={calc.series}

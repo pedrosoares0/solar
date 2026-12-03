@@ -52,41 +52,46 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             : 'lg:border-transparent lg:bg-transparent lg:shadow-none'
         )}
       >
-        {/* Brand Logo: Bare in top-left corner on mobile; crisp black in Hero -> full-color on scroll */}
+        {/* Brand Logo: compact floating glass island on mobile scroll (no full-width bar); bare in Hero & desktop */}
         <a
           href="#topo"
-          className="pointer-events-auto relative flex h-7 shrink-0 items-center rounded-lg pl-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5] lg:pl-1"
+          className={cn(
+            'pointer-events-auto relative flex h-10 shrink-0 items-center rounded-[13px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5] lg:h-7 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
+            scrolled
+              ? 'border border-white/90 bg-[#FCF7F2]/88 px-3 shadow-[0_8px_22px_-8px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl'
+              : 'border border-transparent bg-transparent px-0.5'
+          )}
           aria-label="GeoSolar — Página inicial"
         >
-          {/* Full-color logo (determines exact aspect width + appears on scroll) */}
-          <img
-            src="/images/logo-geo.png"
-            alt="GeoSolar"
-            className={cn(
-              'h-[26px] w-auto object-contain transition-opacity duration-400 sm:h-[28px]',
-              scrolled
-                ? 'opacity-100 drop-shadow-[0_1px_8px_rgba(252,247,242,0.9)] lg:drop-shadow-none'
-                : 'opacity-0'
-            )}
-          />
-          {/* Masked crisp black logo over Hero sky */}
-          <span
-            aria-hidden="true"
-            className={cn(
-              'pointer-events-none absolute inset-0 left-0.5 bg-[#0F1412] transition-opacity duration-400 lg:left-1',
-              scrolled ? 'opacity-0' : 'opacity-100'
-            )}
-            style={{
-              maskImage: "url('/images/logo-geo.png')",
-              WebkitMaskImage: "url('/images/logo-geo.png')",
-              maskSize: 'contain',
-              WebkitMaskSize: 'contain',
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
-              maskPosition: 'left center',
-              WebkitMaskPosition: 'left center',
-            }}
-          />
+          <span className="relative flex h-[21px] items-center sm:h-[26px] lg:h-[28px]">
+            {/* Full-color logo (determines exact aspect width + appears on scroll) */}
+            <img
+              src="/images/logo-geo.png"
+              alt="GeoSolar"
+              className={cn(
+                'h-full w-auto object-contain transition-opacity duration-400',
+                scrolled ? 'opacity-100' : 'opacity-0'
+              )}
+            />
+            {/* Masked crisp black logo over Hero sky */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                'pointer-events-none absolute inset-0 bg-[#0F1412] transition-opacity duration-400',
+                scrolled ? 'opacity-0' : 'opacity-100'
+              )}
+              style={{
+                maskImage: "url('/images/logo-geo.png')",
+                WebkitMaskImage: "url('/images/logo-geo.png')",
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'left center',
+                WebkitMaskPosition: 'left center',
+              }}
+            />
+          </span>
         </a>
 
         {/* Clean Centered Desktop Links */}
@@ -126,9 +131,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
             className={cn(
-              'inline-flex h-10 w-10 items-center justify-center rounded-[12px] border text-[#0F1412] transition-all active:scale-95 lg:hidden',
+              'inline-flex h-10 w-10 items-center justify-center rounded-[13px] border text-[#0F1412] transition-all active:scale-95 lg:hidden',
               scrolled
-                ? 'border-white/90 bg-[#FCF7F2]/85 shadow-[0_8px_20px_-8px_rgba(15,20,18,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl'
+                ? 'border-white/90 bg-[#FCF7F2]/88 shadow-[0_8px_22px_-8px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl'
                 : 'border-white/65 bg-white/45 backdrop-blur-md'
             )}
           >
