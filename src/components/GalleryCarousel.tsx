@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ArrowsHorizontal } from '@phosphor-icons/react';
 import FlexCarousel, { type FlexCarouselItem } from './ui/FlexCarousel';
 import { Reveal } from './ui/Primitives';
@@ -54,14 +55,28 @@ const GALLERY_ITEMS: FlexCarouselItem[] = [
 ];
 
 export function GalleryCarousel() {
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 639px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   return (
     <section
       aria-label="Galeria de instalações e região de Viseu"
-      className="relative overflow-hidden bg-[#FCF7F2] py-10 sm:py-14 lg:py-16"
+      className="relative overflow-hidden bg-[#FCF7F2] py-8 sm:py-14 lg:py-16"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-6 sm:flex-row sm:items-end sm:justify-between sm:px-10 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-10 lg:px-12">
         <Reveal>
-          <h2 className="text-2xl font-medium tracking-tight text-[#0F1412] sm:text-3xl">
+          <h2 className="text-[1.6rem] font-medium tracking-tight text-[#0F1412] leading-[1.1] sm:text-3xl">
             No terreno, entre Viseu e cada instalação.
           </h2>
         </Reveal>
@@ -72,17 +87,20 @@ export function GalleryCarousel() {
         </div>
       </div>
 
-      {/* Full-Bleed WebGL2 Liquid FlexCarousel (8 curated photos) */}
-      <div className="relative mt-4 h-[460px] w-full sm:h-[540px] lg:h-[580px]">
+      {/* Full-Bleed WebGL2 Liquid FlexCarousel — portrait & gentler bend on mobile, unchanged on desktop */}
+      <div className="relative -mt-2 h-[440px] w-full sm:mt-4 sm:h-[540px] lg:h-[580px]">
         <FlexCarousel
           items={GALLERY_ITEMS}
           preset="liquid"
           intro="rise"
-          fit="landscape"
-          cardHeight={0.56}
-          gap={18}
-          radius={18}
-          squeeze={0.2}
+          fit={isMobile ? 'portrait' : 'landscape'}
+          cardHeight={isMobile ? 0.64 : 0.56}
+          gap={isMobile ? 14 : 18}
+          radius={isMobile ? 16 : 18}
+          bend={isMobile ? 0.13 : undefined}
+          reach={isMobile ? 0.5 : undefined}
+          dispersion={isMobile ? 0.14 : undefined}
+          squeeze={isMobile ? 0.12 : 0.2}
           focusOnClick
           captions
           autoplay
