@@ -76,7 +76,7 @@ input[type="range"].solar-slider::-webkit-slider-thumb {
   width: 22px;
   border-radius: 9999px;
   background: #0F1412;
-  border: 3px solid #D9F056;
+  border: 3px solid #9DF241;
   box-shadow: 0 4px 12px rgba(15, 20, 18, 0.22);
   margin-top: -8px;
   transition: transform 160ms var(--ease-snappy);
@@ -97,7 +97,7 @@ input[type="range"].solar-slider::-moz-range-thumb {
   width: 22px;
   border-radius: 9999px;
   background: #0F1412;
-  border: 3px solid #D9F056;
+  border: 3px solid #9DF241;
   box-shadow: 0 4px 12px rgba(15, 20, 18, 0.22);
   transition: transform 160ms var(--ease-snappy);
 }

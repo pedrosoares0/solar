@@ -1513,7 +1513,7 @@ export function MarketCard({
           {deltaLabel}
         </div>
 
-        {/* Crisp #D9F056 Pill Chip on White Card */}
+        {/* Crisp Pill Chip on Light Card (follows upColor/downColor) */}
         <div
           ref={chipRef}
           aria-hidden
@@ -1526,9 +1526,9 @@ export function MarketCard({
             display: "flex",
             alignItems: "center",
             borderRadius: 999,
-            background: isLight ? "#D9F056" : css(deltaRgb, 0.2),
+            background: isLight ? css(deltaRgb, 1) : css(deltaRgb, 0.2),
             boxShadow: isLight
-              ? "inset 0 1px 0 rgba(255,255,255,0.7), 0 4px 12px -4px rgba(15,20,18,0.16)"
+              ? "inset 0 1px 0 rgba(255,255,255,0.65), 0 4px 12px -4px rgba(15,20,18,0.16)"
               : `inset 0 0 0 1px ${css(deltaRgb, 0.35)}`,
             color: isLight ? "#0F1412" : css(deltaRgb, 1),
             fontSize: chipPx,

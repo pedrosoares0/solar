@@ -1,6 +1,12 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { BatteryCharging, Buildings, HouseLine } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  BatteryCharging,
+  Buildings,
+  HouseLine,
+  Sun,
+} from '@phosphor-icons/react';
 import { COMPANY } from '../data/geosolar';
 import { PrimaryCta, Reveal } from './ui/Primitives';
 import MarketCard from './ui/MarketCard';
@@ -18,11 +24,11 @@ interface SavingsSimulatorProps {
   onApplySimulation: (summary: SimulationSummary) => void;
 }
 
-const STEPS = 12; // 13 inner points (indices 1..13) + lead-in (0) & lead-out (14)
+const STEPS = 12;
 
 export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
   const [profile, setProfile] = useState<'Habitação' | 'Empresa'>('Habitação');
-  const [billStep, setBillStep] = useState<number>(4); // Controlled 0..STEPS
+  const [billStep, setBillStep] = useState<number>(4);
   const [withBattery, setWithBattery] = useState<boolean>(true);
 
   const minBill = profile === 'Habitação' ? 60 : 250;
@@ -39,20 +45,13 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
   };
 
   const calc = useMemo(() => {
-    const coverageRatio =
-      profile === 'Habitação'
-        ? withBattery
-          ? 0.74
-          : 0.48
-        : withBattery
-        ? 0.72
-        : 0.56;
+    const noBatteryRatio = profile === 'Habitação' ? 0.48 : 0.56;
+    const withBatteryRatio = profile === 'Habitação' ? 0.74 : 0.72;
+    const coverageRatio = withBattery ? withBatteryRatio : noBatteryRatio;
 
     const savingsForBill = (bill: number) =>
       Math.round(bill * 12 * coverageRatio);
 
-    // Build curve directly mapped to the Monthly Bill Slider steps (0..STEPS)
-    // so dragging the slider glides the MarketCard marker, green glow & odometer 1:1
     const series: number[] = [];
     const leadInBill = Math.max(30, minBill - (maxBill - minBill) / STEPS);
     series.push(savingsForBill(leadInBill));
@@ -64,19 +63,23 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
     series.push(savingsForBill(leadOutBill));
 
     const annualSavings = savingsForBill(monthlyBill);
+    const estimatedNewMonthlyBill = Math.max(
+      12,
+      Math.round(monthlyBill * (1 - coverageRatio))
+    );
     const annualKwhOffset = annualSavings / 0.22;
     const recommendedKwp = Math.max(
       2.2,
       Math.round((annualKwhOffset / 1480) * 2) / 2
     );
     const panelsCount = Math.max(4, Math.ceil((recommendedKwp * 1000) / 550));
-    const batteryKwh = withBattery
-      ? profile === 'Habitação'
+    const suggestedBatteryKwh =
+      profile === 'Habitação'
         ? recommendedKwp > 5
           ? 10
           : 5
-        : Math.round(recommendedKwp * 1.2)
-      : 0;
+        : Math.round(recommendedKwp * 1.2);
+    const batteryKwh = withBattery ? suggestedBatteryKwh : 0;
 
     const estimatedCost =
       recommendedKwp * (profile === 'Habitação' ? 1150 : 920) +
@@ -89,9 +92,13 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
     return {
       coveragePercent: Math.round(coverageRatio * 100),
+      noBatteryPercent: Math.round(noBatteryRatio * 100),
+      withBatteryPercent: Math.round(withBatteryRatio * 100),
       annualSavings,
+      estimatedNewMonthlyBill,
       recommendedKwp,
       panelsCount,
+      suggestedBatteryKwh,
       batteryKwh,
       paybackYears,
       co2Tons,
@@ -104,28 +111,27 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
   return (
     <section
       id="simulador"
-      className="flex min-h-[88dvh] flex-col justify-center border-y border-[#E6DACB] bg-[#FCF7F2] py-14 sm:py-16 lg:py-20"
+      className="flex min-h-[90dvh] flex-col justify-center border-y border-[#E6DACB] bg-[#FCF7F2] py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Unified Interactive Controls (5 cols) */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Guided Controls (5 cols — clear 3-step flow anyone understands instantly) */}
           <div className="lg:col-span-5">
             <Reveal>
-              <span className="inline-flex items-center rounded-full bg-[#D9F056] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
+              <span className="inline-flex items-center rounded-full bg-[#9DF241] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
                 Simulador · Viseu
               </span>
-              <h2 className="mt-4 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.75rem] leading-[1.06]">
-                Veja a sua poupança anual acompanhar a sua fatura.
+              <h2 className="mt-3.5 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
+                Calcule em 10 segundos quanto pode poupar por ano.
               </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#4C5B53] max-w-[44ch]">
-                Deslize a barra de fatura mensal e observe em tempo real o
-                retorno estimado para a exposição solar de Viseu.
-              </p>
             </Reveal>
 
-            {/* Profile Toggle + Battery Pill in one clean row */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <div className="inline-flex rounded-full border border-[#E5DDD2] bg-[#F5EFE7] p-1">
+            {/* Step 1: Property Profile */}
+            <div className="mt-6">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62]">
+                1. Tipo de consumo
+              </div>
+              <div className="mt-2 inline-flex rounded-full border border-[#E5DDD2] bg-[#F4ECE2] p-1">
                 {(['Habitação', 'Empresa'] as const).map((item) => {
                   const active = profile === item;
                   const Icon = item === 'Habitação' ? HouseLine : Buildings;
@@ -149,7 +155,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                             duration: 0.45,
                             bounce: 0.16,
                           }}
-                          className="absolute inset-0 rounded-full bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_3px_10px_-3px_rgba(15,20,18,0.16)]"
+                          className="absolute inset-0 rounded-full bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_3px_10px_-3px_rgba(15,20,18,0.14)]"
                         />
                       )}
                       <Icon weight="fill" className="relative z-10 h-4 w-4" />
@@ -158,34 +164,23 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                   );
                 })}
               </div>
-
-              <button
-                type="button"
-                role="switch"
-                aria-checked={withBattery}
-                onClick={() => setWithBattery((prev) => !prev)}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-medium transition-[background-color,border-color,transform,box-shadow] duration-200 active:scale-[0.98]',
-                  withBattery
-                    ? 'border-[#0F1412]/12 bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.65),inset_0_-1.5px_0_rgba(15,20,18,0.14)]'
-                    : 'border-[#E5DDD2] bg-white text-[#4C5B53] hover:text-[#0F1412]'
-                )}
-              >
-                <BatteryCharging weight="fill" className="h-4 w-4" />
-                <span>Com Bateria ({calc.batteryKwh || 5} kWh)</span>
-              </button>
             </div>
 
-            {/* Primary Interactive Driver: Monthly Bill Slider */}
-            <div className="mt-7 rounded-[22px] border border-[#E5DDD2] bg-white p-5 shadow-[0_14px_34px_-24px_rgba(15,20,18,0.14)]">
-              <div className="flex items-baseline justify-between">
-                <label
-                  htmlFor="monthly-bill-slider"
-                  className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5B6B62]"
-                >
-                  Fatura mensal média
-                </label>
-                <span className="font-mono text-3xl font-semibold text-[#0F1412] tabular-nums">
+            {/* Step 2: Monthly Electricity Bill Slider */}
+            <div className="mt-5 rounded-[20px] border border-[#E5DDD2] bg-white p-5 shadow-[0_14px_34px_-26px_rgba(15,20,18,0.14)]">
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <label
+                    htmlFor="monthly-bill-slider"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62]"
+                  >
+                    2. Fatura mensal atual
+                  </label>
+                  <p className="mt-0.5 text-xs text-[#6B7A71]">
+                    Arraste para o valor médio que paga hoje à comercializadora
+                  </p>
+                </div>
+                <span className="shrink-0 font-mono text-2xl font-semibold text-[#0F1412] tabular-nums sm:text-3xl">
                   €{monthlyBill}
                   <span className="text-xs font-normal text-[#6B7A71]">
                     /mês
@@ -195,7 +190,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
               <div className="relative mt-4">
                 <div
-                  className="pointer-events-none absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full bg-[#D9F056]"
+                  className="pointer-events-none absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full bg-[#9DF241]"
                   style={{ width: `${sliderProgress}%` }}
                 />
                 <input
@@ -217,59 +212,99 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
               </div>
             </div>
 
-            {/* Clean Hairline Specs */}
-            <div className="mt-6 grid grid-cols-3 gap-4 border-t border-[#E5DDD2] pt-5">
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-[#6D7D74]">
-                  Potência
+            {/* Step 3: Clear, Self-Explanatory Lithium Battery Card */}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={withBattery}
+              onClick={() => setWithBattery((prev) => !prev)}
+              className={cn(
+                'mt-4 w-full rounded-[20px] border p-4.5 text-left transition-[background-color,border-color,box-shadow] duration-200',
+                withBattery
+                  ? 'border-[#0F1412]/16 bg-white shadow-[0_14px_34px_-24px_rgba(15,20,18,0.16)]'
+                  : 'border-[#E5DDD2] bg-[#F4ECE2]/70 hover:bg-white'
+              )}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <span
+                    className={cn(
+                      'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors',
+                      withBattery
+                        ? 'bg-[#9DF241] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
+                        : 'bg-[#E8DFD3] text-[#4C5B53]'
+                    )}
+                  >
+                    {withBattery ? (
+                      <BatteryCharging weight="fill" className="h-5 w-5" />
+                    ) : (
+                      <Sun weight="fill" className="h-5 w-5" />
+                    )}
+                  </span>
+
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62]">
+                        3. Bateria de Lítio ({calc.suggestedBatteryKwh} kWh)
+                      </span>
+                      <span
+                        className={cn(
+                          'rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold',
+                          withBattery
+                            ? 'bg-[#9DF241] text-[#0F1412]'
+                            : 'bg-[#E8DFD3] text-[#4C5B53]'
+                        )}
+                      >
+                        {withBattery ? 'Dia + Noite' : 'Apenas Dia'}
+                      </span>
+                    </div>
+
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#3F4E46]">
+                      {withBattery
+                        ? `Armazena a energia solar que sobra durante o dia para alimentar a casa à noite — aumenta a poupança de ${calc.noBatteryPercent}% para ${calc.withBatteryPercent}%.`
+                        : `Sem bateria aproveita energia solar apenas nas horas de sol (~${calc.noBatteryPercent}%). Ative para guardar o excedente e poupar também à noite (${calc.withBatteryPercent}%).`}
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-1 font-mono text-base font-semibold text-[#0F1412] tabular-nums">
-                  {calc.recommendedKwp.toFixed(1).replace('.', ',')} kWp
-                </div>
-                <div className="text-[11px] text-[#7D8C83]">
-                  ~{calc.panelsCount} painéis
-                </div>
+
+                {/* Tactile Toggle Switch */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'mt-1 flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200',
+                    withBattery ? 'bg-[#9DF241]' : 'bg-[#D6CDC1]'
+                  )}
+                >
+                  <motion.span
+                    layout
+                    transition={{ type: 'spring', stiffness: 500, damping: 32 }}
+                    className={cn(
+                      'h-5 w-5 rounded-full bg-[#0F1412]',
+                      withBattery ? 'ml-auto' : 'ml-0'
+                    )}
+                  />
+                </span>
               </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-[#6D7D74]">
-                  Retorno
-                </div>
-                <div className="mt-1 font-mono text-base font-semibold text-[#0F1412] tabular-nums">
-                  ~{calc.paybackYears.toFixed(1).replace('.', ',')} anos
-                </div>
-                <div className="text-[11px] text-[#7D8C83]">
-                  25 anos garantia
-                </div>
-              </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-[#6D7D74]">
-                  CO₂ evitado
-                </div>
-                <div className="mt-1 font-mono text-base font-semibold text-[#0F1412] tabular-nums">
-                  {calc.co2Tons.toFixed(1).replace('.', ',')} t/ano
-                </div>
-                <div className="text-[11px] text-[#7D8C83]">Energia limpa</div>
-              </div>
-            </div>
+            </button>
           </div>
 
-          {/* Right White & #D9F056 Green MarketCard — 100% Synced to the Bill Slider (7 cols) */}
+          {/* Right Beige (#F4ECE2) & #9DF241 Green MarketCard + Intuitive Before/After Summary (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="w-full aspect-[499/210] min-h-[260px] sm:min-h-[340px]">
+            <div className="w-full aspect-[499/206] min-h-[250px] sm:min-h-[325px]">
               <MarketCard
                 theme="light"
                 data={calc.series}
                 index={billStep + 1}
                 interactive={false}
                 format={(v) => `€${Math.round(v).toLocaleString('pt-PT')}`}
-                label={`Poupança Anual · Fatura €${monthlyBill}/mês`}
+                label={`Poupança Anual Estimada · Fatura €${monthlyBill}/mês`}
                 deltaOverride={`-${calc.coveragePercent}%`}
-                deltaLabel="na fatura anual estimada."
-                accent="#D9F056"
-                cardColor="#FFFFFF"
+                deltaLabel="na fatura anual de eletricidade."
+                accent="#9DF241"
+                cardColor="#F4ECE2"
                 textColor="#0F1412"
-                lineColor="#2E4009"
-                upColor="#D9F056"
+                lineColor="#23390B"
+                upColor="#9DF241"
                 downColor="#FF7A00"
                 background="transparent"
                 fill={1}
@@ -277,10 +312,57 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
               />
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
+            {/* Crystal-Clear Before/After & System Breakdown Bar */}
+            <div className="mt-4 grid grid-cols-1 gap-3 rounded-[20px] border border-[#E5DDD2] bg-white p-4 sm:grid-cols-3 sm:divide-x sm:divide-[#EFE7DC] sm:p-5">
+              <div className="sm:pr-4">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#65766C]">
+                  Fatura mensal estimada
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 font-mono text-base font-semibold tabular-nums">
+                  <span className="text-[#87948C] line-through">
+                    €{monthlyBill}
+                  </span>
+                  <ArrowRight weight="bold" className="h-3.5 w-3.5 text-[#3B5E0E]" />
+                  <span className="rounded-md bg-[#9DF241]/55 px-2 py-0.5 text-[#0F1412]">
+                    ~€{calc.estimatedNewMonthlyBill}/mês
+                  </span>
+                </div>
+              </div>
+
+              <div className="border-t border-[#EFE7DC] pt-3 sm:border-t-0 sm:px-4 sm:pt-0">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#65766C]">
+                  Sistema sugerido
+                </div>
+                <div className="mt-1.5 font-mono text-[15px] font-semibold text-[#0F1412] tabular-nums">
+                  {calc.recommendedKwp.toFixed(1).replace('.', ',')} kWp{' '}
+                  <span className="text-xs font-normal text-[#5B6B62]">
+                    (~{calc.panelsCount} painéis)
+                  </span>
+                </div>
+                <div className="mt-0.5 text-xs text-[#65766C]">
+                  {withBattery
+                    ? `+ Bateria ${calc.batteryKwh} kWh incluída`
+                    : 'Inversor preparado para bateria futura'}
+                </div>
+              </div>
+
+              <div className="border-t border-[#EFE7DC] pt-3 sm:border-t-0 sm:pl-4 sm:pt-0">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#65766C]">
+                  Retorno &amp; Impacto
+                </div>
+                <div className="mt-1.5 font-mono text-[15px] font-semibold text-[#0F1412] tabular-nums">
+                  ~{calc.paybackYears.toFixed(1).replace('.', ',')} anos
+                </div>
+                <div className="mt-0.5 text-xs text-[#65766C]">
+                  {calc.co2Tons.toFixed(1).replace('.', ',')} t CO₂ evitadas/ano
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-[#65766C]">
-                Estimativa indicativa para o distrito de Viseu — sujeita a
-                auditoria técnica no local.
+                Valores indicativos para a irradiação de Viseu — confirmados em
+                auditoria técnica gratuita.
               </p>
 
               <PrimaryCta
