@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -10,7 +9,7 @@ import {
   Wind,
   Wrench,
 } from '@phosphor-icons/react';
-import { Reveal, SNAPPY_EASE } from './ui/Primitives';
+import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
 interface SolutionsStageProps {
@@ -77,8 +76,7 @@ const BENEFIT_ITEMS: BenefitSolutionItem[] = [
 ];
 
 export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
-  const [activeIndex, setActiveIndex] = useState<number>(2);
-  const active = BENEFIT_ITEMS[activeIndex] ?? BENEFIT_ITEMS[0];
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
   return (
     <section
@@ -96,7 +94,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
           </p>
         </Reveal>
 
-        {/* Solaris Benefits-inspired Split Architectural Showcase fitted cleanly inside 1 viewport */}
+        {/* Solaris Benefits-inspired Split Architectural Showcase */}
         <div className="mt-7 rounded-[28px] border border-[#E8E0D5] bg-[#F3EFE8] p-2.5 sm:p-3">
           <div className="grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-12 lg:gap-3">
             {/* Left Vertical Interactive Stack (6 cols) */}
@@ -158,40 +156,43 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       </span>
                     </div>
 
-                    <AnimatePresence initial={false}>
-                      {isActive && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.26, ease: SNAPPY_EASE }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pt-2 pr-6 text-[13.5px] leading-relaxed text-[#55645C]">
-                            {item.description}
-                          </p>
-                        </motion.div>
+                    {/* Smooth pure-CSS grid-row accordion expansion matching FAQ */}
+                    <div
+                      className={cn(
+                        'grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                        isActive ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                       )}
-                    </AnimatePresence>
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <p className="pt-2 pr-6 text-[13.5px] leading-relaxed text-[#55645C]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
                   </button>
                 );
               })}
             </div>
 
-            {/* Right Clean Full-Height Architectural Photography (6 cols) */}
+            {/* Right Clean Full-Height Architectural Photography — Identical FAQ de-blur crossfade */}
             <div className="relative min-h-[280px] overflow-hidden rounded-[20px] bg-[#E8E0D5] sm:min-h-[360px] lg:col-span-6 lg:min-h-full">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={active.image}
-                  src={active.image}
-                  alt={active.title}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.99 }}
-                  transition={{ duration: 0.42, ease: SNAPPY_EASE }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </AnimatePresence>
+              {BENEFIT_ITEMS.map((item, idx) => {
+                const isCurrent = idx === activeIndex;
+                return (
+                  <img
+                    key={item.id}
+                    src={item.image}
+                    alt={item.title}
+                    draggable={false}
+                    className={cn(
+                      'absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                      isCurrent
+                        ? 'scale-[1.02] opacity-100 blur-0'
+                        : 'scale-[1.12] opacity-0 blur-[14px]'
+                    )}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
