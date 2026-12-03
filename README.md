@@ -1,6 +1,6 @@
-# GeoSolar — Energias Renováveis & Climatização (Viseu)
+# SpeedSun — Energias Renováveis (Castelo Branco)
 
-Landing page institucional e simulador de poupança energética para a **Géosolar – Energias Renováveis e Climatização, Lda.** (Viseu, Portugal).
+Landing page institucional e simulador de poupança energética para a **Speedsun – Energias Renováveis, Lda.** (Castelo Branco, Portugal).
 
 ## Stack
 
@@ -14,14 +14,13 @@ Landing page institucional e simulador de poupança energética para a **Géosol
 
 ```text
 ├── public/
-│   ├── favicon.png
-│   ├── opengraph-geosolar.png
-│   └── images/               # Fotografias, ilustrações e logos usados na página
+│   ├── logo-speedsun.webp        # Favicon e ícone da marca
+│   └── images/                   # Logo horizontal, fotografias e ilustrações
 ├── src/
-│   ├── components/           # Secções da landing page
-│   │   └── ui/               # Primitivos reutilizáveis (MarketCard, FlexCarousel, BackToTopButton...)
-│   ├── data/geosolar.ts      # Dados institucionais, soluções, projetos, etapas e FAQs
-│   ├── lib/cn.ts             # Utilitário de classes Tailwind
+│   ├── components/               # Secções da landing page
+│   │   └── ui/                   # Primitivos reutilizáveis (MarketCard, FlexCarousel, BackToTopButton...)
+│   ├── data/speedsun.ts          # Dados institucionais, projetos, etapas e FAQs
+│   ├── lib/cn.ts                 # Utilitário de classes Tailwind
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx

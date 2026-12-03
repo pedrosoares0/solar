@@ -43,17 +43,17 @@ const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   },
   {
     id: 'aerotermia',
-    title: 'Aerotermia, Geotermia & Solar Térmico',
+    title: 'Solar Térmico & Aerotermia',
     description:
-      'Aquecimento central hidráulico, piso radiante e águas quentes sanitárias com eficiência sazonal A+++.',
+      'Sistemas de termossifão, circulação forçada e bombas de calor para águas quentes sanitárias e aquecimento eficiente.',
     image: '/images/service-aerotermia.jpg',
     icon: ThermometerHot,
   },
   {
     id: 'climatizacao',
-    title: 'Climatização Silenciosa Integrada',
+    title: 'Minigeração & Sistemas Off-Grid',
     description:
-      'Sistemas inverter e condutas ocultas desenhadas para o conforto térmico invisível em moradias e empresas.',
+      'Unidades de pequena produção (UPP), sistemas isolados da rede e bombagem solar desenhados para empresas e agricultura.',
     image: '/images/service-climatizacao.jpg',
     icon: Wind,
   },
@@ -67,9 +67,9 @@ const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   },
   {
     id: 'manutencao',
-    title: 'Chave na Mão & Assistência em Viseu',
+    title: 'Chave na Mão & Assistência Técnica',
     description:
-      'Projeto técnico, licenciamento DGEG e manutenção preventiva assegurados pela nossa equipa residente desde 2008.',
+      'Projeto técnico, licenciamento DGEG e manutenção preventiva assegurados pela nossa equipa desde 2011.',
     image: '/images/about-engineering.jpg',
     icon: Wrench,
   },
@@ -86,11 +86,12 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="max-w-2xl text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
-            Engenharia integrada para produzir e climatizar com eficiência.
+            Engenharia solar para produzir e poupar com eficiência.
           </h2>
           <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#4C5B53] sm:block">
-            Soluções completas de energia solar, armazenamento e climatização
-            dimensionadas pela nossa equipa técnica em Viseu.
+            Soluções completas de energia solar fotovoltaica, baterias,
+            minigeração e solar térmico dimensionadas pela SpeedSun em Castelo
+            Branco.
           </p>
         </Reveal>
 
@@ -113,7 +114,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       onSelectService(item.title);
                     }}
                     className={cn(
-                      'group w-full rounded-[16px] bg-white px-5 py-3.5 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5]',
+                      'group w-full rounded-[16px] bg-white px-5 py-3.5 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F57A23]',
                       isActive
                         ? 'shadow-[0_12px_28px_-20px_rgba(15,20,18,0.22)] ring-1 ring-[#0F1412]/8'
                         : 'hover:bg-[#FDFBF8]'
@@ -125,7 +126,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                           className={cn(
                             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
                             isActive
-                              ? 'bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]'
+                              ? 'bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
                               : 'bg-transparent text-[#2B3730] group-hover:bg-[#F5EFE7]'
                           )}
                         >

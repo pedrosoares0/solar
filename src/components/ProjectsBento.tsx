@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
-import { PROJECTS, type ProjectCase } from '../data/geosolar';
+import { PROJECTS, type ProjectCase } from '../data/speedsun';
 import { Reveal } from './ui/Primitives';
 
 const GROUND = '#FCF7F2';
@@ -20,9 +20,9 @@ const ACCENT_BY_CATEGORY: Record<
   ProjectCase['category'],
   { bg: string; icon: string }
 > = {
-  Empresarial: { bg: '#D9F056', icon: '#0F1412' },
-  Residencial: { bg: '#D9F056', icon: '#0F1412' },
-  Climatização: { bg: '#D9F056', icon: '#0F1412' },
+  Empresarial: { bg: '#F57A23', icon: '#FFFFFF' },
+  Residencial: { bg: '#F57A23', icon: '#FFFFFF' },
+  'Solar Térmico': { bg: '#F57A23', icon: '#FFFFFF' },
 };
 
 interface ProjectsBentoProps {
@@ -141,25 +141,25 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
     <section
       id="projetos"
       className="relative bg-[#FCF7F2] pt-12 pb-6 sm:pt-24 sm:pb-8"
-      aria-label="Projetos desenhados para o clima real de Viseu"
+      aria-label="Projetos desenhados para o clima da Beira Interior"
     >
       {/* Clean Editorial Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
         <div className="flex flex-col gap-3.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#F4ECE2] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4C5B53] sm:text-[11px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4A5E12]" />
-              Portfólio · Distrito de Viseu
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F7401B]" />
+              Portfólio · Castelo Branco &amp; Beira Interior
             </span>
             <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:mt-4 sm:text-[2.75rem] sm:leading-[1.06]">
-              Projetos desenhados para o clima real de Viseu.
+              Projetos desenhados para o sol da Beira Interior.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="hidden max-w-md sm:block md:text-right">
             <p className="text-[14px] leading-relaxed text-[#4C5B53] sm:text-[14.5px]">
-              Desça a página para explorar instalações reais em contexto
-              empresarial, residencial e de climatização integrada.
+              Desça a página para explorar instalações reais em contexto de
+              minigeração empresarial, autoconsumo residencial e solar térmico.
             </p>
           </Reveal>
         </div>
@@ -217,13 +217,13 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   <span className="rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1 text-[11.5px] font-semibold tracking-tight text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:px-3.5 sm:py-1.5 sm:text-[12px]">
                     {project.category}
                   </span>
-                  <span className="rounded-full border border-[#EBF990]/80 bg-[#D9F056] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#0F1412] tabular-nums shadow-[inset_0_1.5px_0_rgba(255,255,255,0.72),inset_0_-2px_0_rgba(15,20,18,0.18),0_8px_16px_-6px_rgba(15,20,18,0.26),0_2px_4px_rgba(15,20,18,0.12)] sm:py-1.5 sm:text-[11px]">
+                  <span className="rounded-full border border-[#FFA361]/80 bg-[#F57A23] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-white tabular-nums shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45),inset_0_-2px_0_rgba(15,20,18,0.18),0_8px_16px_-6px_rgba(247,64,27,0.32),0_2px_4px_rgba(15,20,18,0.12)] sm:py-1.5 sm:text-[11px]">
                     {project.year}
                   </span>
                   <span className="hidden items-center gap-1.5 rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:inline-flex">
                     <MapPin
                       weight="fill"
-                      className="h-3.5 w-3.5 text-[#4A5E12]"
+                      className="h-3.5 w-3.5 text-[#F7401B]"
                     />
                     {project.location}
                   </span>
@@ -234,7 +234,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] sm:hidden">
                     <MapPin
                       weight="fill"
-                      className="h-3.5 w-3.5 text-[#D9F056]"
+                      className="h-3.5 w-3.5 text-[#F57A23]"
                     />
                     <span>{project.location}</span>
                   </div>
@@ -251,7 +251,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                     <span className="rounded-full border border-[#E5DDD2] bg-white px-3 py-1 font-mono text-[11.5px] font-medium text-[#0F1412]">
                       {project.capacity}
                     </span>
-                    <span className="rounded-full bg-[#D9F056] px-3 py-1 font-mono text-[11.5px] font-semibold text-[#162004]">
+                    <span className="rounded-full bg-[#F57A23] px-3 py-1 font-mono text-[11.5px] font-semibold text-white">
                       {project.saving}
                     </span>
                   </div>

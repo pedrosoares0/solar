@@ -7,7 +7,7 @@ import {
   HouseLine,
   Sun,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/geosolar';
+import { COMPANY } from '../data/speedsun';
 import { PrimaryCta, Reveal } from './ui/Primitives';
 import MarketCard from './ui/MarketCard';
 import { cn } from '../lib/cn';
@@ -122,8 +122,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
           {/* 1. Header + Profile Selector */}
           <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <Reveal>
-              <span className="inline-flex items-center rounded-full bg-[#D9F056] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0F1412] sm:text-[11px]">
-                Simulador · Viseu
+              <span className="inline-flex items-center rounded-full bg-[#F57A23] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white sm:text-[11px]">
+                Simulador · Castelo Branco
               </span>
               <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:text-[2.55rem]">
                 Calcule em 10 segundos quanto pode poupar por ano.
@@ -182,12 +182,12 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 label={`Poupança Anual Estimada · Fatura €${monthlyBill}/mês`}
                 deltaOverride={`-${calc.coveragePercent}%`}
                 deltaLabel="na fatura anual de eletricidade."
-                accent="#9DF241"
+                accent="#F57A23"
                 cardColor="#F4ECE2"
                 textColor="#0F1412"
-                lineColor="#23390B"
-                upColor="#9DF241"
-                downColor="#FF7A00"
+                lineColor="#F7401B"
+                upColor="#F57A23"
+                downColor="#F7401B"
                 background="transparent"
                 fill={1}
                 font='"Host Grotesk Variable", "Inter Variable", system-ui, sans-serif'
@@ -218,9 +218,9 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
             <div className="relative mt-3.5 flex h-7 items-center sm:mt-4">
               {/* Soft-3D Recessed Groove Track */}
               <div className="pointer-events-none absolute inset-x-0 top-1/2 h-3.5 -translate-y-1/2 overflow-hidden rounded-full border border-[#DDD2C4] bg-[#EAE0D4] shadow-[inset_0_2px_4px_rgba(15,20,18,0.16),inset_0_-1px_0_rgba(255,255,255,0.92),0_1px_0_rgba(255,255,255,0.85)]">
-                {/* Beveled #D9F056 Active 3D Fill */}
+                {/* Beveled #F57A23 Active 3D Fill */}
                 <div
-                  className="h-full rounded-full bg-[#D9F056] shadow-[inset_0_2px_0_rgba(255,255,255,0.72),inset_0_-2px_0_rgba(15,20,18,0.16)]"
+                  className="h-full rounded-full bg-[#F57A23] shadow-[inset_0_2px_0_rgba(255,255,255,0.45),inset_0_-2px_0_rgba(15,20,18,0.18)]"
                   style={{ width: `${sliderProgress}%` }}
                 />
               </div>
@@ -262,7 +262,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                   className={cn(
                     'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors',
                     withBattery
-                      ? 'bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
+                      ? 'bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
                       : 'bg-[#E8DFD3] text-[#4C5B53]'
                   )}
                 >
@@ -282,7 +282,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                       className={cn(
                         'rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold',
                         withBattery
-                          ? 'bg-[#D9F056] text-[#0F1412]'
+                          ? 'bg-[#F57A23] text-white'
                           : 'bg-[#E8DFD3] text-[#4C5B53]'
                       )}
                     >
@@ -302,7 +302,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 aria-hidden="true"
                 className={cn(
                   'flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 shadow-[inset_0_1.5px_2px_rgba(15,20,18,0.16)] transition-colors duration-200',
-                  withBattery ? 'bg-[#D9F056]' : 'bg-[#D6CDC1]'
+                  withBattery ? 'bg-[#F57A23]' : 'bg-[#D6CDC1]'
                 )}
               >
                 <motion.span
@@ -331,9 +331,9 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                   </span>
                   <ArrowRight
                     weight="bold"
-                    className="h-3.5 w-3.5 text-[#3B5E0E]"
+                    className="h-3.5 w-3.5 text-[#F7401B]"
                   />
-                  <span className="rounded-md bg-[#D9F056] px-2 py-0.5 text-[#0F1412]">
+                  <span className="rounded-md bg-[#F57A23] px-2 py-0.5 text-white">
                     ~€{calc.estimatedNewMonthlyBill}/mês
                   </span>
                 </div>
@@ -371,8 +371,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
             <div className="mt-3.5 flex flex-col gap-3 px-0.5 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:px-1">
               <p className="text-[11.5px] text-[#65766C] sm:text-xs">
-                Valores indicativos para a irradiação de Viseu — confirmados em
-                auditoria técnica gratuita.
+                Valores indicativos para a irradiação de Castelo Branco —
+                confirmados em auditoria técnica gratuita.
               </p>
 
               <PrimaryCta

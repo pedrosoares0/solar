@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FAQ_ITEMS } from '../data/geosolar';
+import { FAQ_ITEMS } from '../data/speedsun';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -67,7 +67,7 @@ export function FaqSection() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggleMobile(i)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#D9F056] focus-visible:ring-inset"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#F57A23] focus-visible:ring-inset"
                 >
                   <span className="font-display text-[15.5px] font-medium leading-snug tracking-[-0.015em] text-[#0F1412]">
                     {item.question}
@@ -78,7 +78,7 @@ export function FaqSection() {
                     className={cn(
                       'relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-200',
                       isOpen
-                        ? 'bg-[#D9F056] text-[#0F1412]'
+                        ? 'bg-[#F57A23] text-white'
                         : 'bg-[#F4ECE2] text-[#0F1412]'
                     )}
                   >
@@ -121,7 +121,7 @@ export function FaqSection() {
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1412]">
                 Perguntas Frequentes
               </span>
-              <span className="rounded-full bg-[#D9F056] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums">
+              <span className="rounded-full bg-[#F57A23] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white tabular-nums">
                 {String((lastImg ?? 0) + 1).padStart(2, '0')} /{' '}
                 {String(FAQ_ITEMS.length).padStart(2, '0')}
               </span>

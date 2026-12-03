@@ -1484,7 +1484,7 @@ export default function FlexCarousel({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Galeria GeoSolar em Viseu"
+      aria-label="Galeria SpeedSun em Castelo Branco"
       tabIndex={0}
     >
       {captions && current && revealed && (

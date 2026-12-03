@@ -1,6 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios — adapted with light white & green surface support for GeoSolar.
+// Market Card by Louis Studios — adapted with warm beige & orange surface support for SpeedSun.
 
 import * as React from "react";
 
@@ -943,12 +943,12 @@ export function MarketCard({
   defaultIndex,
   onIndexChange,
   onHoverChange,
-  accent = "#D9F056",
-  cardColor = "#FFFFFF",
+  accent = "#F57A23",
+  cardColor = "#F4ECE2",
   textColor = "#0F1412",
-  lineColor = "#2E4009",
-  downColor = "#FF7A00",
-  upColor = "#D9F056",
+  lineColor = "#F7401B",
+  downColor = "#F7401B",
+  upColor = "#F57A23",
   background = "transparent",
   theme = "light",
   fill = 1,
@@ -987,12 +987,12 @@ export function MarketCard({
   const capRef = React.useRef<HTMLDivElement>(null);
   const kickRef = React.useRef<() => void>(() => {});
 
-  const accentRgb = parseColor(accent, [217, 240, 86]);
-  const cardRgb = parseColor(cardColor, [255, 255, 255]);
+  const accentRgb = parseColor(accent, [245, 122, 35]);
+  const cardRgb = parseColor(cardColor, [244, 236, 226]);
   const textRgb = parseColor(textColor, [15, 20, 18]);
-  const lineRgb = parseColor(lineColor, [46, 64, 9]);
-  const downRgb = parseColor(downColor, [255, 122, 0]);
-  const upRgb = parseColor(upColor, [217, 240, 86]);
+  const lineRgb = parseColor(lineColor, [247, 64, 27]);
+  const downRgb = parseColor(downColor, [247, 64, 27]);
+  const upRgb = parseColor(upColor, [245, 122, 35]);
 
   const delta = deltaOf(series, clamp(shown, 0, series.length - 1), deltaMode);
   const deltaText = deltaOverride ?? fmtDelta(delta);
@@ -1530,7 +1530,7 @@ export function MarketCard({
             boxShadow: isLight
               ? "inset 0 1px 0 rgba(255,255,255,0.65), 0 4px 12px -4px rgba(15,20,18,0.16)"
               : `inset 0 0 0 1px ${css(deltaRgb, 0.35)}`,
-            color: isLight ? "#0F1412" : css(deltaRgb, 1),
+            color: isLight ? "#FFFFFF" : css(deltaRgb, 1),
             fontSize: chipPx,
             fontWeight: 600,
             pointerEvents: "none",

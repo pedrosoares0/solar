@@ -5,10 +5,10 @@ import { Reveal } from './ui/Primitives';
 
 const GALLERY_ITEMS: FlexCarouselItem[] = [
   {
-    src: '/images/gallery-viseu-city.jpg',
-    alt: 'Vista panorâmica sobre a cidade de Viseu e a Beira Alta',
-    title: 'Viseu & Beira Alta',
-    subtitle: 'Mais de 2.500 horas de sol por ano na nossa região',
+    src: '/images/gallery-beira-region.jpg',
+    alt: 'Vista panorâmica sobre a Beira Interior e região de Castelo Branco',
+    title: 'Castelo Branco & Beira Interior',
+    subtitle: 'Mais de 2.700 horas de sol por ano na nossa região',
   },
   {
     src: '/images/service-fotovoltaico.jpg',
@@ -18,9 +18,9 @@ const GALLERY_ITEMS: FlexCarouselItem[] = [
   },
   {
     src: '/images/project-industria.jpg',
-    alt: 'Cobertura solar empresarial numa adega da região do Dão',
-    title: 'Unidade Agroindustrial no Dão',
-    subtitle: '48 kWp para autoconsumo empresarial',
+    alt: 'Cobertura solar empresarial de minigeração SpeedSun',
+    title: 'Minigeração Aves e Reis',
+    subtitle: 'Produção solar empresarial & venda à rede',
   },
   {
     src: '/images/gallery-solar-detail.jpg',
@@ -37,20 +37,20 @@ const GALLERY_ITEMS: FlexCarouselItem[] = [
   {
     src: '/images/service-aerotermia.jpg',
     alt: 'Unidade exterior de bomba de calor aerotérmica em nicho arquitetónico',
-    title: 'Aerotermia & Solar Térmico',
-    subtitle: 'Águas quentes e piso radiante classe A+++',
+    title: 'Solar Térmico & Aerotermia',
+    subtitle: 'Águas quentes e conforto térmico classe A+++',
   },
   {
     src: '/images/service-climatizacao.jpg',
-    alt: 'Sala contemporânea com climatização oculta silenciosa',
-    title: 'Climatização Silenciosa',
-    subtitle: 'Conforto invisível integrado na arquitetura',
+    alt: 'Espaço contemporâneo com soluções térmicas integradas',
+    title: 'Sistemas Isolados & Eficiência',
+    subtitle: 'Energia autónoma para habitações e quintas',
   },
   {
     src: '/images/about-engineering.jpg',
-    alt: 'Técnico da GeoSolar a acompanhar desempenho de instalação em Viseu',
+    alt: 'Técnico da SpeedSun a acompanhar desempenho de instalação em Castelo Branco',
     title: 'Acompanhamento Técnico',
-    subtitle: 'Equipa certificada residente em Viseu desde 2008',
+    subtitle: 'Equipa especializada em energias renováveis desde 2011',
   },
 ];
 
@@ -71,13 +71,13 @@ export function GalleryCarousel() {
 
   return (
     <section
-      aria-label="Galeria de instalações e região de Viseu"
+      aria-label="Galeria de instalações e região de Castelo Branco"
       className="relative overflow-hidden bg-[#FCF7F2] py-8 sm:py-14 lg:py-16"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-10 lg:px-12">
         <Reveal>
           <h2 className="text-[1.6rem] font-medium tracking-tight text-[#0F1412] leading-[1.1] sm:text-3xl">
-            No terreno, entre Viseu e cada instalação.
+            No terreno, entre Castelo Branco e cada instalação.
           </h2>
         </Reveal>
 

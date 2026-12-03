@@ -6,7 +6,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { Check, Clock } from '@phosphor-icons/react';
-import { PROCESS_STEPS } from '../data/geosolar';
+import { PROCESS_STEPS } from '../data/speedsun';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -19,7 +19,7 @@ interface StepVisualMeta {
 const STEP_VISUALS: StepVisualMeta[] = [
   {
     image: '/images/about-engineering.jpg',
-    caption: 'Levantamento solar, inclinação e sombreamento em Viseu',
+    caption: 'Levantamento solar, inclinação e sombreamento em Castelo Branco',
     deliverables: [
       'Análise do diagrama de cargas e fatura atual',
       'Inspeção estrutural e elétrica no local',
@@ -29,13 +29,13 @@ const STEP_VISUALS: StepVisualMeta[] = [
     image: '/images/service-fotovoltaico.jpg',
     caption: 'Modelação de produção mensal e estudo financeiro rigoroso',
     deliverables: [
-      'Simulação de produção horária para a Beira Alta',
+      'Simulação de produção horária para a Beira Interior',
       'Proposta transparente com equipamentos Tier-1',
     ],
   },
   {
     image: '/images/project-moradia.jpg',
-    caption: 'Montagem limpa e certificada por equipa técnica residente',
+    caption: 'Montagem rápida e certificada pela equipa técnica SpeedSun',
     deliverables: [
       'Fixação estanque e cablagem oculta arquitetónica',
       'Ensaios elétricos, proteções e comissionamento',
@@ -45,7 +45,7 @@ const STEP_VISUALS: StepVisualMeta[] = [
     image: '/images/service-climatizacao.jpg',
     caption: 'Monitorização em tempo real e registo oficial na DGEG',
     deliverables: [
-      'Comunicação prévia UPAC e articulação E-REDES',
+      'Registo UPAC/UPP e articulação com a E-REDES',
       'App configurada + plano de manutenção preventiva',
     ],
   },
@@ -91,7 +91,7 @@ export function ProcessTimeline() {
     <section
       id="processo"
       ref={sectionRef}
-      className="relative border-y border-[#0F1412]/10 bg-[#D9F056] py-16 text-[#0F1412] sm:py-20 lg:py-24"
+      className="relative border-y border-[#0F1412]/10 bg-[#F57A23] py-16 text-[#0F1412] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
@@ -99,14 +99,14 @@ export function ProcessTimeline() {
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-[#0F1412]/12 bg-[#FCF7F2] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
-                Método GeoSolar · 0{activeIndex + 1} / 0{PROCESS_STEPS.length}
+                Método SpeedSun · 0{activeIndex + 1} / 0{PROCESS_STEPS.length}
               </span>
-              <h2 className="mt-3 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.35rem] leading-[1.06]">
+              <h2 className="mt-3 text-3xl font-medium tracking-tight text-white sm:text-[2.35rem] leading-[1.06]">
                 Do primeiro estudo ao sistema ligado.
               </h2>
-              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#0F1412]/75 sm:block">
-                Um percurso técnico claro e acompanhado de perto pela nossa
-                equipa residente em Viseu.
+              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-white/88 sm:block">
+                Um percurso técnico claro, rápido e acompanhado de perto pela
+                nossa equipa em Castelo Branco.
               </p>
             </Reveal>
 
@@ -135,7 +135,7 @@ export function ProcessTimeline() {
                 {/* Frosted Translucent Glass Caption Bar */}
                 <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/55 bg-white/48 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_30px_-14px_rgba(15,20,18,0.28),inset_0_1px_0_rgba(255,255,255,0.65)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[#D9F056] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#0F1412]">
+                    <span className="inline-flex items-center rounded-full bg-[#F57A23] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-white">
                       Fase {currentStep.step}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#0F1412]/80">
@@ -188,7 +188,7 @@ export function ProcessTimeline() {
                           className={cn(
                             'inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 font-mono text-xs font-semibold transition-colors duration-300',
                             isActive
-                              ? 'bg-[#0F1412] text-[#D9F056]'
+                              ? 'bg-[#0F1412] text-[#F57A23]'
                               : 'bg-[#0F1412]/10 text-[#0F1412]'
                           )}
                         >
@@ -220,7 +220,7 @@ export function ProcessTimeline() {
                           key={d}
                           className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#18221D]"
                         >
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D9F056] text-[#0F1412]">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F57A23] text-white">
                             <Check weight="bold" className="h-3 w-3" />
                           </span>
                           <span>{d}</span>
