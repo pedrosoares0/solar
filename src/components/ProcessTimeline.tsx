@@ -94,7 +94,7 @@ export function ProcessTimeline() {
       className="relative border-y border-[#0F1412]/10 bg-[#D9F056] py-16 text-[#0F1412] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Column — compact vertical proportions so 100% fits cleanly above bottom edge */}
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
@@ -110,8 +110,8 @@ export function ProcessTimeline() {
               </p>
             </Reveal>
 
-            {/* Compact 16:10 Visual Frame with FAQ-matching de-blur crossfade */}
-            <div className="mt-5 overflow-hidden rounded-[22px] border border-[#0F1412]/12 bg-[#FCF7F2] p-2 shadow-[0_24px_54px_-32px_rgba(15,20,18,0.26)]">
+            {/* Desktop-only Sticky Visual Frame (each chapter has its own inline photo below on mobile) */}
+            <div className="mt-5 hidden overflow-hidden rounded-[22px] border border-[#0F1412]/12 bg-[#FCF7F2] p-2 shadow-[0_24px_54px_-32px_rgba(15,20,18,0.26)] lg:block">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#E8E0D5]">
                 {STEP_VISUALS.map((visual, i) => {
                   const isCurrent = i === activeIndex;
@@ -227,6 +227,27 @@ export function ProcessTimeline() {
                         </li>
                       ))}
                     </ul>
+
+                    {/* Mobile-only inline photo below each chapter with smooth scroll-focus de-blur */}
+                    <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#E8E0D5] lg:hidden">
+                      <img
+                        src={visual.image}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                        className={cn(
+                          'h-full w-full object-cover transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                          isActive
+                            ? 'scale-[1.01] opacity-100 blur-0'
+                            : 'scale-[1.08] opacity-75 blur-[6px]'
+                        )}
+                      />
+                      <div className="absolute inset-x-2.5 bottom-2.5 rounded-xl border border-white/55 bg-white/52 px-3 py-2 backdrop-blur-md shadow-[0_8px_20px_-10px_rgba(15,20,18,0.22)]">
+                        <p className="text-[12px] font-medium leading-snug text-[#0F1412]">
+                          {visual.caption}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
