@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
@@ -17,11 +17,13 @@ import { FaqSection } from './components/FaqSection';
 import { FaqAndContact } from './components/FaqAndContact';
 import { Footer } from './components/Footer';
 import GradualBlur from './components/ui/GradualBlur';
+import { BackToTopButton } from './components/ui/BackToTopButton';
 import { SectionReveal } from './components/ui/Primitives';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<string | null>(null);
   const [simulation, setSimulation] = useState<SimulationSummary | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Smooth inertial scroll via Lenis (disabled automatically if prefers-reduced-motion)
   useEffect(() => {
@@ -36,6 +38,7 @@ export default function App() {
       touchMultiplier: 1.4,
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -61,8 +64,17 @@ export default function App() {
       cancelAnimationFrame(rafId);
       document.removeEventListener('click', handleAnchorClick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  const handleScrollTop = () => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { duration: 1.1 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const handleSelectService = (serviceTitle: string) => {
     setSelectedService(serviceTitle);
@@ -131,6 +143,8 @@ export default function App() {
         <SectionReveal>
           <Footer />
         </SectionReveal>
+
+        <BackToTopButton onScrollTop={handleScrollTop} />
 
         <GradualBlur
           target="page"
