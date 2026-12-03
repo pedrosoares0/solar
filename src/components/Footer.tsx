@@ -24,7 +24,7 @@ export function Footer() {
       {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental GeoSolar Logo */}
       <div
         ref={bannerRef}
-        className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden sm:min-h-[460px] lg:min-h-[540px]"
+        className="relative flex min-h-[260px] w-full items-center justify-center overflow-hidden sm:min-h-[310px] lg:min-h-[350px]"
       >
         <motion.div
           style={{ y: skyY }}
@@ -72,7 +72,7 @@ export function Footer() {
         </motion.div>
 
         {/* Centered Brand Stack: Monumental GeoSolar Logo + Legal Info + Dev Credit */}
-        <div className="relative z-20 mx-auto flex w-full max-w-[920px] flex-col items-center px-6 py-14 text-center">
+        <div className="relative z-20 mx-auto flex w-full max-w-[920px] flex-col items-center px-6 py-8 text-center sm:py-10">
           <motion.a
             href="#topo"
             aria-label="GeoSolar — Voltar ao topo"
@@ -80,7 +80,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-            className="block w-[86%] max-w-[820px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015]"
+            className="block w-[86%] max-w-[780px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015]"
           >
             <span className="relative block w-full">
               <img
@@ -111,7 +111,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.26, ease: SNAPPY_EASE }}
-            className="mt-6 space-y-0.5 text-[11px] leading-relaxed font-medium text-[#121715]/80 sm:text-xs"
+            className="mt-4 space-y-0.5 text-[11px] leading-relaxed font-medium text-[#121715]/80 sm:text-xs"
           >
             <p>
               © {new Date().getFullYear()} {COMPANY.legalName}
@@ -131,7 +131,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.34, ease: SNAPPY_EASE }}
-            className="group mt-3.5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium text-[#121715]/80 transition-opacity duration-200 hover:text-[#121715]"
+            className="group mt-2.5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium text-[#121715]/80 transition-opacity duration-200 hover:text-[#121715]"
           >
             <span>Desenvolvido por</span>
             <span className="relative inline-block h-[18px] w-auto">
