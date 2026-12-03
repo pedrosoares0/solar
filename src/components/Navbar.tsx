@@ -46,10 +46,10 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: SNAPPY_EASE }}
         className={cn(
-          'pointer-events-none mx-auto flex h-[54px] max-w-[1040px] items-center justify-between rounded-[16px] border border-transparent bg-transparent px-0.5 shadow-none transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:pointer-events-auto lg:px-4',
+          'pointer-events-none mx-auto flex h-[54px] max-w-[1040px] items-center justify-between rounded-[16px] border border-transparent bg-transparent px-0.5 shadow-none transition-[max-width,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:pointer-events-auto lg:px-4',
           scrolled
-            ? 'lg:border-white/85 lg:bg-[#FCF7F2]/82 lg:shadow-[0_12px_34px_-14px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] lg:backdrop-blur-2xl'
-            : 'lg:border-transparent lg:bg-transparent lg:shadow-none'
+            ? 'lg:max-w-[1040px] lg:justify-between lg:border-white/85 lg:bg-[#FCF7F2]/82 lg:shadow-[0_12px_34px_-14px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] lg:backdrop-blur-2xl'
+            : 'lg:max-w-[760px] lg:justify-center lg:border-transparent lg:bg-transparent lg:shadow-none'
         )}
       >
         {/* Brand Logo: compact floating glass island on mobile scroll (no full-width bar); bare in Hero & desktop */}
@@ -95,7 +95,12 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         </a>
 
         {/* Clean Centered Desktop Links */}
-        <ul className="hidden lg:flex items-center gap-1">
+        <ul
+          className={cn(
+            'hidden items-center gap-1 transition-[margin] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:flex',
+            scrolled ? 'lg:ml-0' : 'lg:ml-10'
+          )}
+        >
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
@@ -113,15 +118,20 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           ))}
         </ul>
 
-        {/* Compact Soft-3D Action — hidden while inside Hero, smoothly revealed on scroll */}
-        <div className="pointer-events-auto flex items-center gap-2">
+        {/* Compact Soft-3D Action — collapsed while inside Hero so logo + links stay optically centered */}
+        <div
+          className={cn(
+            'pointer-events-auto flex items-center gap-2 transition-[max-width,opacity,transform] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]',
+            scrolled
+              ? 'lg:max-w-[260px] lg:opacity-100'
+              : 'lg:pointer-events-none lg:max-w-0 lg:overflow-hidden lg:opacity-0'
+          )}
+        >
           <div
             aria-hidden={!scrolled}
             className={cn(
-              'hidden transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.23,1,0.32,1)] lg:block',
-              scrolled
-                ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
-                : 'pointer-events-none -translate-y-1 scale-95 opacity-0'
+              'hidden transition-transform duration-400 ease-[cubic-bezier(0.23,1,0.32,1)] lg:block',
+              scrolled ? 'scale-100' : 'scale-95'
             )}
           >
             <PrimaryCta
