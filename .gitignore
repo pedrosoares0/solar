@@ -3,6 +3,8 @@ dist/
 dist-ssr/
 *.local
 *.log
+*.tmp
+~*
 .DS_Store
 .env
 .env.*
