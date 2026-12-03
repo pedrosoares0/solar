@@ -122,7 +122,7 @@ export function PrimaryCta({
     variant === 'light' &&
       'border border-[#E5DDD2] bg-[#FCF7F2] text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.08),0_10px_24px_-12px_rgba(15,20,18,0.18)] hover:bg-white',
     variant === 'solar' &&
-      'bg-[#F57A23] text-[#0F1412] border border-[#0F1412]/10 font-semibold shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45),inset_0_-2px_0_rgba(15,20,18,0.18),0_10px_22px_-10px_rgba(247,64,27,0.28)] hover:brightness-[1.03]',
+      'bg-[#F57A23] text-white border border-[#FFA35C]/55 font-semibold shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45),inset_0_-2px_0_rgba(150,30,8,0.32),0_14px_28px_-10px_rgba(247,64,27,0.48),0_2px_6px_rgba(15,20,18,0.14)] hover:bg-[#F7401B]',
     className
   );
 

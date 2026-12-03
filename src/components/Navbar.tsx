@@ -113,9 +113,17 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           ))}
         </ul>
 
-        {/* Compact Soft-3D Action */}
+        {/* Compact Soft-3D Action — hidden while inside Hero, smoothly revealed on scroll */}
         <div className="pointer-events-auto flex items-center gap-2">
-          <div className="hidden lg:block">
+          <div
+            aria-hidden={!scrolled}
+            className={cn(
+              'hidden transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.23,1,0.32,1)] lg:block',
+              scrolled
+                ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
+                : 'pointer-events-none -translate-y-1 scale-95 opacity-0'
+            )}
+          >
             <PrimaryCta
               label={COMPANY.ctaPrimary}
               href="#contacto"

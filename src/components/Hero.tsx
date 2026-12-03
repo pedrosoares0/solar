@@ -168,7 +168,7 @@ export function Hero({ onOpenContact }: HeroProps) {
             label={COMPANY.ctaPrimary}
             href="#contacto"
             onClick={onOpenContact}
-            variant="dark"
+            variant="solar"
             size="lg"
           />
         </motion.div>
