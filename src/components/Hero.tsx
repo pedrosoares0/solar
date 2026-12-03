@@ -136,10 +136,17 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
-          className="mt-6 text-[2.5rem] font-medium leading-[1.05] tracking-[-0.035em] text-[#0F1412] sm:text-[3.5rem] md:text-[4.25rem]"
+          className="mt-6 text-[2.5rem] font-medium leading-[1.06] tracking-[-0.035em] text-[#0F1412] sm:text-[3.5rem] md:text-[4.25rem]"
         >
-          Energia solar que move
-          <br />o futuro da sua casa
+          Energia solar{' '}
+          <span className="inline-block bg-gradient-to-r from-[#F7401B] to-[#F57A23] bg-clip-text pb-[0.04em] text-transparent">
+            que move
+          </span>
+          <br />
+          <span className="inline-block bg-gradient-to-r from-[#F7401B] to-[#F57A23] bg-clip-text pb-[0.04em] text-transparent">
+            o futuro
+          </span>{' '}
+          da sua casa
         </motion.h1>
 
         {/* 3. Understated Inter Subtext (1 crisp sentence on mobile, full copy on desktop) */}
