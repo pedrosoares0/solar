@@ -199,26 +199,20 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   className="block aspect-[16/9] w-full object-cover object-center max-sm:aspect-[4/5]"
                 />
 
-                {/* Top Floating Architectural Metadata (solid crisp ivory — zero backdrop-filter cost) */}
-                <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-2 sm:inset-x-6 sm:top-6">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#E5DDD2] bg-[#FCF7F2] px-3.5 py-1.5 text-[12px] font-semibold tracking-tight text-[#0F1412]">
-                      {project.category}
-                    </span>
-                    <span className="rounded-full bg-[#D9F056] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums">
-                      {project.year}
-                    </span>
-                    <span className="hidden items-center gap-1.5 rounded-full border border-[#E5DDD2] bg-[#FCF7F2] px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] sm:inline-flex">
-                      <MapPin
-                        weight="fill"
-                        className="h-3.5 w-3.5 text-[#4A5E12]"
-                      />
-                      {project.location}
-                    </span>
-                  </div>
-
-                  <span className="rounded-full border border-[#E5DDD2] bg-[#FCF7F2] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums">
-                    0{index + 1} / 0{count}
+                {/* Top Floating Architectural Metadata (tactile soft-3D pills, zero backdrop-filter cost) */}
+                <div className="pointer-events-none absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2 sm:top-6 sm:left-6">
+                  <span className="rounded-full border border-white/95 bg-[#FCF7F2] px-3.5 py-1.5 text-[12px] font-semibold tracking-tight text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)]">
+                    {project.category}
+                  </span>
+                  <span className="rounded-full border border-[#EBF990]/80 bg-[#D9F056] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums shadow-[inset_0_1.5px_0_rgba(255,255,255,0.72),inset_0_-2px_0_rgba(15,20,18,0.18),0_8px_16px_-6px_rgba(15,20,18,0.26),0_2px_4px_rgba(15,20,18,0.12)]">
+                    {project.year}
+                  </span>
+                  <span className="hidden items-center gap-1.5 rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:inline-flex">
+                    <MapPin
+                      weight="fill"
+                      className="h-3.5 w-3.5 text-[#4A5E12]"
+                    />
+                    {project.location}
                   </span>
                 </div>
 
