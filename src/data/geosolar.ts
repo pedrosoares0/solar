@@ -252,28 +252,28 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'A GeoSolar trata de todo o licenciamento e registo na DGEG?',
+    question: 'Tratam do licenciamento e registo na DGEG?',
     answer:
-      'Sim. O nosso serviço é totalmente chave na mão: desde o dimensionamento técnico e instalação certificada até à comunicação prévia ou registo da Unidade de Produção para Autoconsumo (UPAC) junto da DGEG e articulação com a E-REDES.',
+      'Sim. Entregamos tudo chave na mão: projeto, instalação certificada, registo UPAC na DGEG e articulação com a E-REDES.',
   },
   {
-    question: 'Vale a pena instalar bateria logo de início ou posso adicionar mais tarde?',
+    question: 'Posso instalar a bateria apenas mais tarde?',
     answer:
-      'Depende do seu perfil de consumo. Se a maior parte do consumo ocorre ao final da tarde e à noite, a bateria aumenta drasticamente o autoconsumo. Caso prefira fasear o investimento, instalamos um inversor híbrido preparado para receber bateria no futuro sem substituir equipamentos.',
+      'Sim. Instalamos um inversor híbrido preparado para receber bateria de lítio no futuro, sem precisar de substituir equipamentos.',
   },
   {
-    question: 'Em quanto tempo se recupera o investimento num sistema solar em Viseu?',
+    question: 'Qual o tempo de retorno do investimento em Viseu?',
     answer:
-      'Com a excelente exposição solar do distrito de Viseu, uma instalação residencial bem dimensionada recupera o investimento tipicamente entre 4 e 6 anos, e projetos empresariais com consumo diurno podem atingir retorno em 3 a 4 anos, para uma vida útil superior a 25 anos.',
+      'Em média 4 a 6 anos em habitações e 3 a 4 anos em empresas, para sistemas com vida útil superior a 25 anos.',
   },
   {
-    question: 'Também asseguram assistência técnica e manutenção de equipamentos existentes?',
+    question: 'Fazem assistência e manutenção de sistemas existentes?',
     answer:
-      'Sim. Para além de novas instalações, realizamos manutenção preventiva, higienização, recarga e reparação de sistemas solares térmicos, fotovoltaicos, bombas de calor e ar condicionado na região de Viseu.',
+      'Sim. A nossa equipa residente em Viseu realiza manutenção preventiva, higienização e reparação de solar, bombas de calor e ar condicionado.',
   },
   {
-    question: 'É possível combinar energia solar fotovoltaica com aerotermia e ar condicionado?',
+    question: 'Posso combinar solar com aerotermia e AC?',
     answer:
-      'Essa é precisamente a combinação mais inteligente. Ao acoplar bombas de calor ou climatização inverter à produção fotovoltaica própria, transforma a energia gratuita do sol em aquecimento, arrefecimento e águas quentes sanitárias com custo quase nulo.',
+      'Sim — é a combinação mais eficiente. Usa a eletricidade gratuita do sol para aquecimento, arrefecimento e águas quentes com custo mínimo.',
   },
 ];
