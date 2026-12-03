@@ -49,10 +49,12 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
     let rafId = 0;
     let lastV = -1;
     let stageH = stage.clientHeight || window.innerHeight;
+    let stickyTop = 0;
     let scrollableH = Math.max(1, deck.offsetHeight - stageH);
 
     const measure = () => {
       stageH = stage.clientHeight || window.innerHeight;
+      stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
       scrollableH = Math.max(1, deck.offsetHeight - stageH);
       lastV = -1;
     };
@@ -63,7 +65,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
       // Skip DOM writes completely when section is far offscreen
       if (rect.bottom < -stageH || rect.top > stageH * 1.5) return;
 
-      const v = clamp01(-rect.top / scrollableH);
+      const v = clamp01((stickyTop - rect.top) / scrollableH);
       if (Math.abs(v - lastV) < 0.0002) return;
       lastV = v;
 
@@ -138,24 +140,24 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
   return (
     <section
       id="projetos"
-      className="relative bg-[#FCF7F2] pt-16 sm:pt-24 pb-8"
+      className="relative bg-[#FCF7F2] pt-12 pb-6 sm:pt-24 sm:pb-8"
       aria-label="Projetos desenhados para o clima real de Viseu"
     >
       {/* Clean Editorial Header */}
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
+        <div className="flex flex-col gap-3.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#F4ECE2] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4C5B53]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#F4ECE2] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4C5B53] sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#4A5E12]" />
               Portfólio · Distrito de Viseu
             </span>
-            <h2 className="mt-4 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.75rem] leading-[1.06]">
+            <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:mt-4 sm:text-[2.75rem] sm:leading-[1.06]">
               Projetos desenhados para o clima real de Viseu.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="max-w-md md:text-right">
-            <p className="text-[14.5px] leading-relaxed text-[#4C5B53]">
+            <p className="text-[14px] leading-relaxed text-[#4C5B53] sm:text-[14.5px]">
               Desça a página para explorar instalações reais em contexto
               empresarial, residencial e de climatização integrada.
             </p>
@@ -166,12 +168,12 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
       {/* Lightweight GPU-Composited Scroll-Dealt 3D Project Deck */}
       <div
         ref={deckRef}
-        className="relative mt-6 w-full sm:mt-8"
+        className="relative mt-4 w-full sm:mt-8"
         style={{ height: `${Math.max(1, count) * 85}svh` }}
       >
         <div
           ref={stageRef}
-          className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-4 sm:px-10 lg:px-14"
+          className="sticky top-[74px] grid h-[calc(100svh-74px)] content-start justify-items-center overflow-hidden px-4 pt-2 sm:top-0 sm:h-[100svh] sm:place-items-center sm:px-10 sm:pt-0 lg:px-14"
         >
           {PROJECTS.map((project, index) => (
             <article
@@ -180,14 +182,14 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                 cardRefs.current[index] = el;
               }}
               aria-label={`${project.category}: ${project.title}`}
-              className="col-start-1 row-start-1 mt-[5.5svh] w-[min(100%,calc(78svh*16/9),1360px)] origin-[50%_25%] will-change-transform [backface-visibility:hidden] [contain:layout_paint_style] max-sm:mt-[4svh] max-sm:w-full"
+              className="col-start-1 row-start-1 mt-0 w-full origin-[50%_25%] will-change-transform [backface-visibility:hidden] [contain:layout_paint_style] sm:mt-[5.5svh] sm:w-[min(100%,calc(78svh*16/9),1360px)]"
               style={{
                 zIndex: index + 1,
                 visibility: index === 0 ? 'visible' : 'hidden',
               }}
             >
               <div
-                className="relative overflow-hidden rounded-[26px] shadow-[0_20px_42px_-24px_rgba(15,20,18,0.28)]"
+                className="relative overflow-hidden rounded-[24px] shadow-[0_20px_42px_-24px_rgba(15,20,18,0.28)] sm:rounded-[26px]"
                 style={{ background: GROUND }}
               >
                 {/* Full-bleed architectural project photography (cached as one flat GPU texture) */}
@@ -196,15 +198,15 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   alt={project.title}
                   loading={index < 2 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="block aspect-[16/9] w-full object-cover object-center max-sm:aspect-[4/5]"
+                  className="block aspect-[4/5] min-h-[430px] w-full object-cover object-center sm:aspect-[16/9] sm:min-h-0"
                 />
 
                 {/* Top Floating Architectural Metadata (tactile soft-3D pills, zero backdrop-filter cost) */}
-                <div className="pointer-events-none absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2 sm:top-6 sm:left-6">
-                  <span className="rounded-full border border-white/95 bg-[#FCF7F2] px-3.5 py-1.5 text-[12px] font-semibold tracking-tight text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)]">
+                <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-2 sm:top-6 sm:left-6">
+                  <span className="rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1 text-[11.5px] font-semibold tracking-tight text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:px-3.5 sm:py-1.5 sm:text-[12px]">
                     {project.category}
                   </span>
-                  <span className="rounded-full border border-[#EBF990]/80 bg-[#D9F056] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums shadow-[inset_0_1.5px_0_rgba(255,255,255,0.72),inset_0_-2px_0_rgba(15,20,18,0.18),0_8px_16px_-6px_rgba(15,20,18,0.26),0_2px_4px_rgba(15,20,18,0.12)]">
+                  <span className="rounded-full border border-[#EBF990]/80 bg-[#D9F056] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#0F1412] tabular-nums shadow-[inset_0_1.5px_0_rgba(255,255,255,0.72),inset_0_-2px_0_rgba(15,20,18,0.18),0_8px_16px_-6px_rgba(15,20,18,0.26),0_2px_4px_rgba(15,20,18,0.12)] sm:py-1.5 sm:text-[11px]">
                     {project.year}
                   </span>
                   <span className="hidden items-center gap-1.5 rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:inline-flex">
@@ -216,29 +218,29 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   </span>
                 </div>
 
-                {/* Bottom-Left Editorial Copy Card (crisp ivory, zero backdrop-blur repaints) */}
-                <div className="absolute right-3.5 bottom-[88px] left-3.5 z-10 rounded-[20px] border border-[#E8E0D6] bg-[#FCF7F2]/96 p-4 shadow-[0_12px_28px_-18px_rgba(15,20,18,0.22)] sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:p-6 lg:max-w-[46%]">
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#526259] sm:hidden">
+                {/* Bottom-Left Editorial Copy Card (compact & translucent on mobile, full editorial on desktop) */}
+                <div className="absolute right-3 bottom-[82px] left-3 z-10 rounded-[16px] border border-white/75 bg-[#FCF7F2]/76 p-3.5 shadow-[0_10px_24px_-16px_rgba(15,20,18,0.22)] sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:rounded-[20px] sm:border-[#E8E0D6] sm:bg-[#FCF7F2]/96 sm:p-6 lg:max-w-[46%]">
+                  <div className="flex items-center gap-1 text-[11px] font-medium text-[#35443C] sm:hidden">
                     <MapPin
                       weight="fill"
-                      className="h-3.5 w-3.5 text-[#4A5E12]"
+                      className="h-3 w-3 text-[#4A5E12]"
                     />
                     <span>{project.location}</span>
                   </div>
 
-                  <h3 className="mt-1 font-display text-[18px] font-medium tracking-tight text-[#0F1412] leading-[1.15] sm:mt-0 sm:text-[23px] lg:text-[26px]">
+                  <h3 className="mt-1 font-display text-[15.5px] font-medium tracking-tight text-[#0F1412] leading-[1.18] sm:mt-0 sm:text-[23px] sm:leading-[1.15] lg:text-[26px]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#3E4C44] sm:line-clamp-none sm:text-[14.5px]">
+                  <p className="mt-2 hidden text-[14.5px] leading-relaxed text-[#3E4C44] sm:block">
                     {project.summary}
                   </p>
 
-                  <div className="mt-3.5 flex flex-wrap items-center gap-2 sm:mt-4">
-                    <span className="rounded-full border border-[#E5DDD2] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#0F1412] sm:text-[11.5px]">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 sm:mt-4 sm:gap-2">
+                    <span className="rounded-full border border-white/80 bg-white/88 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#0F1412] sm:border-[#E5DDD2] sm:bg-white sm:px-3 sm:py-1 sm:text-[11.5px]">
                       {project.capacity}
                     </span>
-                    <span className="rounded-full bg-[#D9F056] px-3 py-1 font-mono text-[11px] font-semibold text-[#162004] sm:text-[11.5px]">
+                    <span className="rounded-full bg-[#D9F056] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#162004] sm:px-3 sm:py-1 sm:text-[11.5px]">
                       {project.saving}
                     </span>
                   </div>
