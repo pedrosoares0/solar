@@ -161,45 +161,33 @@ export function Footer() {
 
       {/* 2. Ultra-Clean Essential Contact Strip Below the Sky Banner */}
       <div className="border-t border-[#E5DDD2] bg-[#FCF7F2]">
-        <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-7 sm:px-10 sm:py-6 lg:px-12">
-          <div className="flex flex-col gap-3.5 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-col gap-2 text-[12.5px] text-[#25312B] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2 sm:text-[13.5px]">
-              <span className="inline-flex items-start gap-2 sm:items-center">
-                <MapPin
+        <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-6 sm:px-10 sm:py-5 lg:px-12">
+          <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[#25312B] sm:gap-x-6 sm:text-[13.5px]">
+              <a
+                href={COMPANY.phoneHref}
+                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#0F1412]"
+              >
+                <Phone
                   weight="fill"
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4A5E12] sm:mt-0"
+                  className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
                 />
-                <span>
-                  {COMPANY.address}, {COMPANY.postal}
-                </span>
-              </span>
+                <span>{COMPANY.phone}</span>
+              </a>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 sm:contents">
-                <a
-                  href={COMPANY.phoneHref}
-                  className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#0F1412]"
-                >
-                  <Phone
-                    weight="fill"
-                    className="h-3.5 w-3.5 shrink-0 text-[#4A5E12]"
-                  />
-                  <span>{COMPANY.phone}</span>
-                </a>
-
-                <a
-                  href={COMPANY.emailHref}
-                  className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#0F1412]"
-                >
-                  <EnvelopeSimple
-                    weight="fill"
-                    className="h-3.5 w-3.5 shrink-0 text-[#FF7A00]"
-                  />
-                  <span>{COMPANY.email}</span>
-                </a>
-              </div>
+              <a
+                href={COMPANY.emailHref}
+                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#0F1412]"
+              >
+                <EnvelopeSimple
+                  weight="fill"
+                  className="h-3.5 w-3.5 shrink-0 text-[#FF7A00]"
+                />
+                <span>{COMPANY.email}</span>
+              </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pr-14 sm:pr-0">
+            <div className="flex flex-wrap items-center gap-2 pr-12 sm:pr-0">
               <a
                 href={COMPANY.mapsUrl}
                 target="_blank"

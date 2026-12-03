@@ -31,11 +31,11 @@ export function BackToTopButton({ onScrollTop }: BackToTopButtonProps) {
       aria-label="Voltar ao topo"
       title="Voltar ao topo"
       className={cn(
-        'group fixed right-5 bottom-5 z-50 flex h-12 w-12 items-center justify-center rounded-full text-[#0F1412] outline-none transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] sm:right-7 sm:bottom-7',
+        'group fixed right-4 bottom-4 z-50 flex h-9 w-9 items-center justify-center rounded-full text-[#0F1412] outline-none transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] sm:right-6 sm:bottom-6 sm:h-10 sm:w-10',
         'border border-[#B6CF38]/80',
-        'shadow-[0_14px_26px_-8px_rgba(15,20,18,0.28),0_4px_10px_-2px_rgba(15,20,18,0.14),inset_0_2px_2.5px_rgba(255,255,255,0.78),inset_0_-4px_7px_rgba(42,60,8,0.28)]',
-        'hover:-translate-y-0.5 hover:scale-[1.05] hover:shadow-[0_18px_30px_-8px_rgba(15,20,18,0.32),0_6px_12px_-2px_rgba(15,20,18,0.16),inset_0_2px_3px_rgba(255,255,255,0.88),inset_0_-4px_7px_rgba(42,60,8,0.25)]',
-        'active:translate-y-[1px] active:scale-[0.94] active:shadow-[0_6px_14px_-4px_rgba(15,20,18,0.26),inset_0_2px_5px_rgba(42,60,8,0.32)]',
+        'shadow-[0_12px_22px_-6px_rgba(15,20,18,0.28),0_3px_8px_-2px_rgba(15,20,18,0.14),inset_0_1.5px_2px_rgba(255,255,255,0.78),inset_0_-3px_6px_rgba(42,60,8,0.28)]',
+        'hover:-translate-y-0.5 hover:scale-[1.06] hover:shadow-[0_16px_26px_-6px_rgba(15,20,18,0.32),0_5px_10px_-2px_rgba(15,20,18,0.16),inset_0_2px_2.5px_rgba(255,255,255,0.88),inset_0_-3px_6px_rgba(42,60,8,0.25)]',
+        'active:translate-y-[1px] active:scale-[0.94] active:shadow-[0_5px_12px_-4px_rgba(15,20,18,0.26),inset_0_2px_4px_rgba(42,60,8,0.32)]',
         'focus-visible:ring-2 focus-visible:ring-[#0F1412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCF7F2]',
         visible
           ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
@@ -59,7 +59,7 @@ export function BackToTopButton({ onScrollTop }: BackToTopButtonProps) {
 
       <ArrowUp
         weight="bold"
-        className="relative z-10 h-5 w-5 text-[#0F1412] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-0.5"
+        className="relative z-10 h-4 w-4 text-[#0F1412] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-0.5"
       />
     </button>
   );
