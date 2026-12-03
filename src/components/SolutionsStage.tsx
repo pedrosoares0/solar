@@ -164,9 +164,26 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       )}
                     >
                       <div className="min-h-0 overflow-hidden">
-                        <p className="pt-2 pr-6 text-[13.5px] leading-relaxed text-[#55645C]">
+                        <p className="pt-2 pr-4 text-[13.5px] leading-relaxed text-[#55645C] lg:pr-6">
                           {item.description}
                         </p>
+
+                        {/* Mobile-only inline photo right below its respective solution */}
+                        <div className="mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#E8E0D5] lg:hidden">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            loading="lazy"
+                            decoding="async"
+                            draggable={false}
+                            className={cn(
+                              'h-full w-full object-cover transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                              isActive
+                                ? 'scale-100 opacity-100 blur-0'
+                                : 'scale-[1.06] opacity-0 blur-[6px]'
+                            )}
+                          />
+                        </div>
                       </div>
                     </div>
                   </button>
@@ -174,8 +191,8 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
               })}
             </div>
 
-            {/* Right Clean Full-Height Architectural Photography — Identical FAQ de-blur crossfade */}
-            <div className="relative min-h-[280px] overflow-hidden rounded-[20px] bg-[#E8E0D5] sm:min-h-[360px] lg:col-span-6 lg:min-h-full">
+            {/* Right Clean Full-Height Architectural Photography — Desktop only (inline per item on mobile) */}
+            <div className="relative hidden overflow-hidden rounded-[20px] bg-[#E8E0D5] lg:col-span-6 lg:block lg:min-h-full">
               {BENEFIT_ITEMS.map((item, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (
