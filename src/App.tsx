@@ -137,7 +137,7 @@ export default function App() {
           position="bottom"
           height="3.25rem"
           strength={0.65}
-          layers={4}
+          layers={2}
           curve="ease-out"
           autoHide
         />

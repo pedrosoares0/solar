@@ -1,23 +1,15 @@
-import { useRef } from 'react';
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
 import { PROJECTS, type ProjectCase } from '../data/geosolar';
 import { Reveal } from './ui/Primitives';
 
 const GROUND = '#FCF7F2';
-const ENTER = 0.72;
+const ENTER = 0.74;
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const easeOutCubic = (t: number) => 1 - (1 - t) * (1 - t) * (1 - t);
 
-/** How far card `j` has arrived (0 below the viewport, 1 landed in place) at deck progress `v`. */
+/** How far card `j` has arrived (0 below viewport, 1 settled) at normalized progress `v`. */
 function arrived(j: number, v: number, count: number) {
   if (j <= 0) return 1;
   const span = Math.max(1, count - 1);
@@ -39,20 +31,109 @@ interface ProjectsBentoProps {
 
 export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
   const deckRef = useRef<HTMLDivElement | null>(null);
-  const reduce = useReducedMotion() ?? false;
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Array<HTMLElement | null>>([]);
+  const dimRefs = useRef<Array<HTMLDivElement | null>>([]);
+
   const count = PROJECTS.length;
 
-  const { scrollYProgress } = useScroll({
-    target: deckRef,
-    offset: ['start start', 'end end'],
-  });
+  useEffect(() => {
+    const deck = deckRef.current;
+    const stage = stageRef.current;
+    if (!deck || !stage) return;
 
-  // Critically damped spring: follows Lenis & wheel input smoothly without overshoot
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 360,
-    damping: 46,
-    mass: 0.35,
-  });
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    let rafId = 0;
+    let lastV = -1;
+    let stageH = stage.clientHeight || window.innerHeight;
+    let scrollableH = Math.max(1, deck.offsetHeight - stageH);
+
+    const measure = () => {
+      stageH = stage.clientHeight || window.innerHeight;
+      scrollableH = Math.max(1, deck.offsetHeight - stageH);
+      lastV = -1;
+    };
+
+    const update = () => {
+      rafId = 0;
+      const rect = deck.getBoundingClientRect();
+      // Skip DOM writes completely when section is far offscreen
+      if (rect.bottom < -stageH || rect.top > stageH * 1.5) return;
+
+      const v = clamp01(-rect.top / scrollableH);
+      if (Math.abs(v - lastV) < 0.0002) return;
+      lastV = v;
+
+      for (let i = 0; i < count; i++) {
+        const cardEl = cardRefs.current[i];
+        const dimEl = dimRefs.current[i];
+        if (!cardEl) continue;
+
+        const a = arrived(i, v, count);
+
+        // Cull offscreen cards below the viewport so the GPU doesn't composite them
+        if (a <= 0.001) {
+          cardEl.style.visibility = 'hidden';
+          cardEl.style.transform = `translate3d(0, ${stageH}px, 0)`;
+          if (dimEl) dimEl.style.opacity = '0';
+          continue;
+        }
+
+        cardEl.style.visibility = 'visible';
+
+        if (reduceMotion) {
+          const yPx = a >= 0.5 ? 0 : stageH * 1.1;
+          cardEl.style.transform = `translate3d(0, ${yPx}px, 0)`;
+          if (dimEl) dimEl.style.opacity = '0';
+          continue;
+        }
+
+        let above = 0;
+        for (let j = i + 1; j < count; j++) {
+          above += arrived(j, v, count);
+        }
+        if (above > 3) above = 3;
+
+        const yPx = (1 - a) * stageH * 1.02 - above * stageH * 0.042;
+        const rx = -(1 - a) * 22 + above * 4;
+        const sc = 0.92 + 0.08 * a - above * 0.042;
+
+        // Single GPU-composited transform matrix per card (no blur, no backdrop-filter)
+        cardEl.style.transform = `perspective(1800px) translate3d(0, ${yPx.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
+
+        if (dimEl) {
+          const d = above * 0.22;
+          dimEl.style.opacity = d > 0.004 ? d.toFixed(3) : '0';
+        }
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    const onResize = () => {
+      measure();
+      schedule();
+    };
+
+    measure();
+    update();
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [count]);
 
   return (
     <section
@@ -82,158 +163,115 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
         </div>
       </div>
 
-      {/* Scroll-Dealt 3D Project Deck */}
+      {/* Lightweight GPU-Composited Scroll-Dealt 3D Project Deck */}
       <div
         ref={deckRef}
         className="relative mt-6 w-full sm:mt-8"
-        style={{ height: `${Math.max(1, count) * 100}svh` }}
+        style={{ height: `${Math.max(1, count) * 85}svh` }}
       >
-        <div className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-4 [perspective:1800px] sm:px-10 lg:px-14">
+        <div
+          ref={stageRef}
+          className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-4 sm:px-10 lg:px-14"
+        >
           {PROJECTS.map((project, index) => (
-            <DeckCard
+            <article
               key={project.id}
-              project={project}
-              index={index}
-              count={count}
-              progress={progress}
-              still={reduce}
-              onSelectProject={onSelectProject}
-            />
+              ref={(el) => {
+                cardRefs.current[index] = el;
+              }}
+              aria-label={`${project.category}: ${project.title}`}
+              className="col-start-1 row-start-1 mt-[5.5svh] w-[min(100%,calc(78svh*16/9),1360px)] origin-[50%_25%] will-change-transform [backface-visibility:hidden] [contain:layout_paint_style] max-sm:mt-[4svh] max-sm:w-full"
+              style={{
+                zIndex: index + 1,
+                visibility: index === 0 ? 'visible' : 'hidden',
+              }}
+            >
+              <div
+                className="relative overflow-hidden rounded-[26px] shadow-[0_20px_42px_-24px_rgba(15,20,18,0.28)]"
+                style={{ background: GROUND }}
+              >
+                {/* Full-bleed architectural project photography (cached as one flat GPU texture) */}
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="block aspect-[16/9] w-full object-cover object-center max-sm:aspect-[4/5]"
+                />
+
+                {/* Top Floating Architectural Metadata (solid crisp ivory — zero backdrop-filter cost) */}
+                <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-2 sm:inset-x-6 sm:top-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full border border-[#E5DDD2] bg-[#FCF7F2] px-3.5 py-1.5 text-[12px] font-semibold tracking-tight text-[#0F1412]">
+                      {project.category}
+                    </span>
+                    <span className="rounded-full bg-[#D9F056] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums">
+                      {project.year}
+                    </span>
+                    <span className="hidden items-center gap-1.5 rounded-full border border-[#E5DDD2] bg-[#FCF7F2] px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] sm:inline-flex">
+                      <MapPin
+                        weight="fill"
+                        className="h-3.5 w-3.5 text-[#4A5E12]"
+                      />
+                      {project.location}
+                    </span>
+                  </div>
+
+                  <span className="rounded-full border border-[#E5DDD2] bg-[#FCF7F2] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums">
+                    0{index + 1} / 0{count}
+                  </span>
+                </div>
+
+                {/* Bottom-Left Editorial Copy Card (crisp ivory, zero backdrop-blur repaints) */}
+                <div className="absolute right-3.5 bottom-[88px] left-3.5 z-10 rounded-[20px] border border-[#E8E0D6] bg-[#FCF7F2]/96 p-4 shadow-[0_12px_28px_-18px_rgba(15,20,18,0.22)] sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:p-6 lg:max-w-[46%]">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#526259] sm:hidden">
+                    <MapPin
+                      weight="fill"
+                      className="h-3.5 w-3.5 text-[#4A5E12]"
+                    />
+                    <span>{project.location}</span>
+                  </div>
+
+                  <h3 className="mt-1 font-display text-[18px] font-medium tracking-tight text-[#0F1412] leading-[1.15] sm:mt-0 sm:text-[23px] lg:text-[26px]">
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#3E4C44] sm:line-clamp-none sm:text-[14.5px]">
+                    {project.summary}
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2 sm:mt-4">
+                    <span className="rounded-full border border-[#E5DDD2] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#0F1412] sm:text-[11.5px]">
+                      {project.capacity}
+                    </span>
+                    <span className="rounded-full bg-[#D9F056] px-3 py-1 font-mono text-[11px] font-semibold text-[#162004] sm:text-[11.5px]">
+                      {project.saving}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bottom-Right Curved Cutout Action Notch */}
+                <ProjectCutoutAction
+                  project={project}
+                  ground={GROUND}
+                  onSelectProject={onSelectProject}
+                />
+
+                {/* Soft Dimming Veil for Covered Cards Beneath */}
+                <div
+                  ref={(el) => {
+                    dimRefs.current[index] = el;
+                  }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 bg-[#0F1412] will-change-[opacity]"
+                  style={{ opacity: 0 }}
+                />
+              </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
-  );
-}
-
-interface DeckCardProps {
-  project: ProjectCase;
-  index: number;
-  count: number;
-  progress: MotionValue<number>;
-  still: boolean;
-  onSelectProject?: (label: string) => void;
-}
-
-function DeckCard({
-  project,
-  index,
-  count,
-  progress,
-  still,
-  onSelectProject,
-}: DeckCardProps) {
-  // Smooth count of cards currently stacked on top of this card
-  const above = (v: number) => {
-    let n = 0;
-    for (let j = index + 1; j < count; j++) {
-      n += arrived(j, v, count);
-    }
-    return Math.min(3, n);
-  };
-
-  // GPU-compositor-only transforms (zero per-frame CSS blur filter for locked 60/120fps)
-  const y = useTransform(
-    progress,
-    (v) => `${(1 - arrived(index, v, count)) * 106 - above(v) * 4.4}svh`
-  );
-  const rotateX = useTransform(
-    progress,
-    (v) => -(1 - arrived(index, v, count)) * 26 + above(v) * 4.5
-  );
-  const scale = useTransform(
-    progress,
-    (v) => 0.91 + 0.09 * arrived(index, v, count) - above(v) * 0.045
-  );
-  const dim = useTransform(progress, (v) => above(v) * 0.22);
-
-  // Reduced-motion fallback: static snap without 3D motion
-  const stillY = useTransform(progress, (v) =>
-    arrived(index, v, count) >= 0.5 ? '0svh' : '110svh'
-  );
-
-  return (
-    <motion.article
-      aria-label={`${project.category}: ${project.title}`}
-      className="col-start-1 row-start-1 mt-[5.5svh] w-[min(100%,calc(78svh*16/9),1380px)] origin-[50%_25%] will-change-transform max-sm:mt-[4svh] max-sm:w-full"
-      style={{
-        zIndex: index + 1,
-        ...(still ? { y: stillY } : { y, rotateX, scale }),
-      }}
-    >
-      <div
-        className="group relative overflow-hidden rounded-[26px] shadow-[0_44px_88px_-34px_rgba(15,20,18,0.36)]"
-        style={{ background: GROUND }}
-      >
-        {/* Full-bleed architectural project photography */}
-        <img
-          src={project.image}
-          alt={project.title}
-          loading={index < 2 ? 'eager' : 'lazy'}
-          decoding="async"
-          className="block aspect-[16/9] w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.025] max-sm:aspect-[4/5]"
-        />
-
-        {/* Top Floating Architectural Metadata */}
-        <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-2 sm:inset-x-6 sm:top-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-white/80 bg-[#FCF7F2]/92 px-3.5 py-1.5 text-[12px] font-semibold tracking-tight text-[#0F1412] backdrop-blur-md">
-              {project.category}
-            </span>
-            <span className="rounded-full bg-[#D9F056] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums">
-              {project.year}
-            </span>
-            <span className="hidden items-center gap-1.5 rounded-full border border-white/80 bg-[#FCF7F2]/92 px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] backdrop-blur-md sm:inline-flex">
-              <MapPin weight="fill" className="h-3.5 w-3.5 text-[#4A5E12]" />
-              {project.location}
-            </span>
-          </div>
-
-          <span className="rounded-full border border-white/80 bg-[#FCF7F2]/92 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#0F1412] tabular-nums backdrop-blur-md">
-            0{index + 1} / 0{count}
-          </span>
-        </div>
-
-        {/* Bottom-Left Editorial Copy Card (existing GeoSolar project texts) */}
-        <div className="absolute right-3.5 bottom-[88px] left-3.5 z-10 rounded-[20px] border border-white/85 bg-[#FCF7F2]/93 p-4 shadow-[0_20px_44px_-24px_rgba(15,20,18,0.28)] backdrop-blur-md sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:p-6 lg:max-w-[46%]">
-          <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#526259] sm:hidden">
-            <MapPin weight="fill" className="h-3.5 w-3.5 text-[#4A5E12]" />
-            <span>{project.location}</span>
-          </div>
-
-          <h3 className="mt-1 font-display text-[18px] font-medium tracking-tight text-[#0F1412] leading-[1.15] sm:mt-0 sm:text-[23px] lg:text-[26px]">
-            {project.title}
-          </h3>
-
-          <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#3E4C44] sm:line-clamp-none sm:text-[14.5px]">
-            {project.summary}
-          </p>
-
-          <div className="mt-3.5 flex flex-wrap items-center gap-2 sm:mt-4">
-            <span className="rounded-full border border-[#E5DDD2] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#0F1412] sm:text-[11.5px]">
-              {project.capacity}
-            </span>
-            <span className="rounded-full bg-[#D9F056] px-3 py-1 font-mono text-[11px] font-semibold text-[#162004] sm:text-[11.5px]">
-              {project.saving}
-            </span>
-          </div>
-        </div>
-
-        {/* Bottom-Right Curved Cutout Action Notch */}
-        <ProjectCutoutAction
-          project={project}
-          ground={GROUND}
-          onSelectProject={onSelectProject}
-        />
-
-        {/* Soft Dimming Veil for Covered Cards Beneath */}
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 bg-[#0F1412]"
-          style={{ opacity: still ? 0 : dim }}
-        />
-      </div>
-    </motion.article>
   );
 }
 
