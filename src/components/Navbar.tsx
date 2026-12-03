@@ -46,16 +46,16 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: SNAPPY_EASE }}
         className={cn(
-          'pointer-events-auto mx-auto flex h-[54px] max-w-[1040px] items-center justify-between rounded-[16px] border px-3.5 sm:px-4 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]',
+          'pointer-events-none mx-auto flex h-[54px] max-w-[1040px] items-center justify-between rounded-[16px] border border-transparent bg-transparent px-0.5 shadow-none transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:pointer-events-auto lg:px-4',
           scrolled
-            ? 'border-white/85 bg-[#FCF7F2]/82 shadow-[0_12px_34px_-14px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-2xl'
-            : 'border-transparent bg-transparent shadow-none'
+            ? 'lg:border-white/85 lg:bg-[#FCF7F2]/82 lg:shadow-[0_12px_34px_-14px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] lg:backdrop-blur-2xl'
+            : 'lg:border-transparent lg:bg-transparent lg:shadow-none'
         )}
       >
-        {/* Brand Logo: Crisp Cream-Beige (#FCF7F2) inside Hero -> Full-Color on scroll */}
+        {/* Brand Logo: Bare in top-left corner on mobile; crisp black in Hero -> full-color on scroll */}
         <a
           href="#topo"
-          className="relative flex h-7 shrink-0 items-center rounded-lg pl-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5]"
+          className="pointer-events-auto relative flex h-7 shrink-0 items-center rounded-lg pl-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008FD5] lg:pl-1"
           aria-label="GeoSolar — Página inicial"
         >
           {/* Full-color logo (determines exact aspect width + appears on scroll) */}
@@ -63,15 +63,17 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             src="/images/logo-geo.png"
             alt="GeoSolar"
             className={cn(
-              'h-[26px] sm:h-[28px] w-auto object-contain transition-opacity duration-400',
-              scrolled ? 'opacity-100' : 'opacity-0'
+              'h-[26px] w-auto object-contain transition-opacity duration-400 sm:h-[28px]',
+              scrolled
+                ? 'opacity-100 drop-shadow-[0_1px_8px_rgba(252,247,242,0.9)] lg:drop-shadow-none'
+                : 'opacity-0'
             )}
           />
           {/* Masked crisp black logo over Hero sky */}
           <span
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute inset-0 left-1 bg-[#0F1412] transition-opacity duration-400',
+              'pointer-events-none absolute inset-0 left-0.5 bg-[#0F1412] transition-opacity duration-400 lg:left-1',
               scrolled ? 'opacity-0' : 'opacity-100'
             )}
             style={{
@@ -107,8 +109,8 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         </ul>
 
         {/* Compact Soft-3D Action */}
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
+        <div className="pointer-events-auto flex items-center gap-2">
+          <div className="hidden lg:block">
             <PrimaryCta
               label={COMPANY.ctaPrimary}
               href="#contacto"
@@ -124,10 +126,10 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
             className={cn(
-              'inline-flex h-9 w-9 items-center justify-center rounded-[11px] border text-[#0F1412] transition-all active:scale-95 lg:hidden',
+              'inline-flex h-10 w-10 items-center justify-center rounded-[12px] border text-[#0F1412] transition-all active:scale-95 lg:hidden',
               scrolled
-                ? 'border-[#E5DDD2] bg-white/80'
-                : 'border-white/60 bg-white/45 backdrop-blur-md'
+                ? 'border-white/90 bg-[#FCF7F2]/85 shadow-[0_8px_20px_-8px_rgba(15,20,18,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl'
+                : 'border-white/65 bg-white/45 backdrop-blur-md'
             )}
           >
             {mobileOpen ? (
