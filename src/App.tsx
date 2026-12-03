@@ -99,8 +99,8 @@ export default function App() {
             <SavingsSimulator onApplySimulation={handleApplySimulation} />
           </SectionReveal>
 
-          <SectionReveal>
-            <ProjectsBento />
+          <SectionReveal preserveSticky>
+            <ProjectsBento onSelectProject={handleSelectService} />
           </SectionReveal>
 
           <SectionReveal preserveSticky>
