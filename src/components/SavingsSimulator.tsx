@@ -118,7 +118,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
           {/* Left Guided Controls (5 cols — clear 3-step flow anyone understands instantly) */}
           <div className="lg:col-span-5">
             <Reveal>
-              <span className="inline-flex items-center rounded-full bg-[#9DF241] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
+              <span className="inline-flex items-center rounded-full bg-[#D9F056] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
                 Simulador · Viseu
               </span>
               <h2 className="mt-3.5 text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
@@ -188,11 +188,15 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 </span>
               </div>
 
-              <div className="relative mt-4">
-                <div
-                  className="pointer-events-none absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full bg-[#9DF241]"
-                  style={{ width: `${sliderProgress}%` }}
-                />
+              <div className="relative mt-5 flex h-7 items-center">
+                {/* Soft-3D Recessed Groove Track */}
+                <div className="pointer-events-none absolute inset-x-0 top-1/2 h-3.5 -translate-y-1/2 overflow-hidden rounded-full border border-[#DDD2C4] bg-[#EAE0D4] shadow-[inset_0_2px_4px_rgba(15,20,18,0.16),inset_0_-1px_0_rgba(255,255,255,0.92),0_1px_0_rgba(255,255,255,0.85)]">
+                  {/* Beveled #D9F056 Active 3D Fill */}
+                  <div
+                    className="h-full rounded-full bg-[#D9F056] shadow-[inset_0_2px_0_rgba(255,255,255,0.72),inset_0_-2px_0_rgba(15,20,18,0.16)]"
+                    style={{ width: `${sliderProgress}%` }}
+                  />
+                </div>
                 <input
                   id="monthly-bill-slider"
                   type="range"
@@ -231,7 +235,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                     className={cn(
                       'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors',
                       withBattery
-                        ? 'bg-[#9DF241] text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
+                        ? 'bg-[#D9F056] text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.72),inset_0_-1.5px_0_rgba(15,20,18,0.14)]'
                         : 'bg-[#E8DFD3] text-[#4C5B53]'
                     )}
                   >
@@ -251,7 +255,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                         className={cn(
                           'rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold',
                           withBattery
-                            ? 'bg-[#9DF241] text-[#0F1412]'
+                            ? 'bg-[#D9F056] text-[#0F1412]'
                             : 'bg-[#E8DFD3] text-[#4C5B53]'
                         )}
                       >
@@ -271,8 +275,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'mt-1 flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200',
-                    withBattery ? 'bg-[#9DF241]' : 'bg-[#D6CDC1]'
+                    'mt-1 flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 shadow-[inset_0_1.5px_2px_rgba(15,20,18,0.16)]',
+                    withBattery ? 'bg-[#D9F056]' : 'bg-[#D6CDC1]'
                   )}
                 >
                   <motion.span
@@ -323,7 +327,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                     €{monthlyBill}
                   </span>
                   <ArrowRight weight="bold" className="h-3.5 w-3.5 text-[#3B5E0E]" />
-                  <span className="rounded-md bg-[#9DF241]/55 px-2 py-0.5 text-[#0F1412]">
+                  <span className="rounded-md bg-[#D9F056] px-2 py-0.5 text-[#0F1412]">
                     ~€{calc.estimatedNewMonthlyBill}/mês
                   </span>
                 </div>

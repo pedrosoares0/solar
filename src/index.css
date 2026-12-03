@@ -55,7 +55,7 @@
   background-size: 220px 220px;
 }
 
-/* Range slider styling for Savings Simulator — light surface crisp flat fill */
+/* Range slider styling for Savings Simulator — tactile soft-3D sculpted knob over custom recessed track */
 input[type="range"].solar-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -64,41 +64,58 @@ input[type="range"].solar-slider {
 }
 
 input[type="range"].solar-slider::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 14px;
   border-radius: 9999px;
-  background: #E5DCD0;
+  background: transparent;
 }
 
 input[type="range"].solar-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  height: 22px;
-  width: 22px;
+  height: 26px;
+  width: 26px;
   border-radius: 9999px;
-  background: #0F1412;
-  border: 3px solid #9DF241;
-  box-shadow: 0 4px 12px rgba(15, 20, 18, 0.22);
-  margin-top: -8px;
-  transition: transform 160ms var(--ease-snappy);
+  background: #131916;
+  border: 3.5px solid #D9F056;
+  box-shadow:
+    0 6px 14px -3px rgba(15, 20, 18, 0.42),
+    0 2px 4px rgba(15, 20, 18, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.48);
+  margin-top: -6px;
+  transition: transform 160ms var(--ease-snappy), box-shadow 160ms var(--ease-snappy);
 }
 
 input[type="range"].solar-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+  transform: scale(1.1);
+  box-shadow:
+    0 8px 18px -3px rgba(15, 20, 18, 0.46),
+    0 3px 6px rgba(15, 20, 18, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.48);
+}
+
+input[type="range"].solar-slider::-webkit-slider-thumb:active {
+  transform: scale(0.98);
 }
 
 input[type="range"].solar-slider::-moz-range-track {
-  height: 6px;
+  height: 14px;
   border-radius: 9999px;
-  background: #E5DCD0;
+  background: transparent;
 }
 
 input[type="range"].solar-slider::-moz-range-thumb {
-  height: 22px;
-  width: 22px;
+  height: 26px;
+  width: 26px;
   border-radius: 9999px;
-  background: #0F1412;
-  border: 3px solid #9DF241;
-  box-shadow: 0 4px 12px rgba(15, 20, 18, 0.22);
+  background: #131916;
+  border: 3.5px solid #D9F056;
+  box-shadow:
+    0 6px 14px -3px rgba(15, 20, 18, 0.42),
+    0 2px 4px rgba(15, 20, 18, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.48);
   transition: transform 160ms var(--ease-snappy);
 }
 
