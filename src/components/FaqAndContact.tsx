@@ -91,6 +91,7 @@ export function FaqAndContact({
   onClearContext,
 }: FaqAndContactProps) {
   const [status, setStatus] = useState<FormStatus>('idle');
+  const [showNotesMobile, setShowNotesMobile] = useState(false);
   const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>(
     {}
@@ -166,13 +167,19 @@ export function FaqAndContact({
     SOLUTION_OPTIONS.find((opt) => opt.id === values.service)?.label ??
     values.service;
 
+  // Show the attached banner only for rich context (simulator breakdown or specific project case),
+  // avoiding redundancy when a simple solution chip is already highlighted below.
+  const hasRichContext = Boolean(
+    simulation || (selectedService && selectedService.includes('·'))
+  );
+
   return (
     <section
       id="contacto"
-      className="flex min-h-[86dvh] flex-col justify-center border-t border-[#E5DDD2] bg-[#FCF7F2] py-16 sm:py-20 lg:py-24"
+      className="flex min-h-[86dvh] flex-col justify-center border-t border-[#E5DDD2] bg-[#FCF7F2] py-12 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-10 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           {/* Left Direct Consultation Column (5 cols) */}
           <div className="lg:col-span-5">
             <Reveal>
@@ -313,22 +320,22 @@ export function FaqAndContact({
 
           {/* Right Framed Elevated Consultation Form (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="rounded-[30px] border border-[#E9E1D6] bg-[#F3ECE3]/85 p-2.5 sm:p-3">
-              <div className="overflow-hidden rounded-[24px] border border-[#EAE2D8]/90 bg-white p-6 shadow-[0_24px_60px_-38px_rgba(15,20,18,0.16)] sm:p-8 lg:p-9">
-                {/* Attached Simulator / Project Context Pill */}
+            <div className="rounded-[24px] border border-[#E9E1D6] bg-[#F3ECE3]/85 p-1.5 sm:rounded-[30px] sm:p-3">
+              <div className="overflow-hidden rounded-[20px] border border-[#EAE2D8]/90 bg-white p-4 shadow-[0_24px_60px_-38px_rgba(15,20,18,0.16)] sm:rounded-[24px] sm:p-8 lg:p-9">
+                {/* Attached Simulator / Project Context Pill (only for rich simulator or specific project context) */}
                 <AnimatePresence>
-                  {(simulation || selectedService) && status !== 'success' && (
+                  {hasRichContext && status !== 'success' && (
                     <motion.div
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="mb-6 flex items-start justify-between gap-3 rounded-2xl border border-[#D9F056] bg-[#D9F056]/25 px-4 py-3 text-xs text-[#1E2907]"
+                      className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-[#D9F056] bg-[#D9F056]/25 px-3.5 py-2.5 text-xs text-[#1E2907] sm:mb-6 sm:px-4 sm:py-3"
                     >
                       <div>
                         <div className="font-semibold">
                           Contexto anexado ao pedido:
                         </div>
-                        <div className="mt-0.5 font-mono text-[11.5px]">
+                        <div className="mt-0.5 font-mono text-[11px] sm:text-[11.5px]">
                           {simulation
                             ? `${simulation.profile} · €${simulation.monthlyBill}/mês · ~${simulation.recommendedKwp.toFixed(1).replace('.', ',')} kWp ${simulation.withBattery ? '+ Bateria' : ''} (poupança ~€${simulation.annualSavings}/ano)`
                             : selectedService}
@@ -395,19 +402,19 @@ export function FaqAndContact({
                   <form
                     onSubmit={handleSubmit}
                     noValidate
-                    className="space-y-5"
+                    className="space-y-4 sm:space-y-5"
                   >
-                    {/* Step 1: 1-Click Tactile Solution Selector Chips (replaces native <select>) */}
+                    {/* Step 1: Balanced 2-col grid on mobile, inline flex-wrap on desktop */}
                     <div>
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62]">
+                      <span className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62] sm:text-[11px]">
                         1. Qual a solução que procura?
                       </span>
                       <div
                         role="radiogroup"
                         aria-label="Solução pretendida"
-                        className="mt-2.5 flex flex-wrap gap-2"
+                        className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
                       >
-                        {SOLUTION_OPTIONS.map((option) => {
+                        {SOLUTION_OPTIONS.map((option, idx) => {
                           const Icon = option.icon;
                           const active = values.service === option.id;
                           return (
@@ -420,7 +427,8 @@ export function FaqAndContact({
                                 setValues({ ...values, service: option.id })
                               }
                               className={cn(
-                                'inline-flex items-center gap-2 rounded-[11px] px-3.5 py-2 text-[13px] font-medium transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.97]',
+                                'inline-flex items-center justify-center gap-1.5 rounded-[12px] px-3 py-2.5 text-[12.5px] font-medium transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.97] sm:justify-start sm:gap-2 sm:rounded-[11px] sm:px-3.5 sm:py-2 sm:text-[13px]',
+                                idx === 0 && 'col-span-2 sm:col-span-1',
                                 active
                                   ? 'border border-[#D9F056] bg-[#D9F056] font-semibold text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.7),inset_0_-1.5px_0_rgba(15,20,18,0.14),0_6px_14px_-8px_rgba(15,20,18,0.22)]'
                                   : 'border border-[#E5DDD2] bg-[#FCF7F2] text-[#3F4E46] hover:border-[#CFC4B6] hover:bg-white hover:text-[#0F1412]'
@@ -430,23 +438,23 @@ export function FaqAndContact({
                                 weight={active ? 'fill' : 'regular'}
                                 className="h-4 w-4 shrink-0"
                               />
-                              <span>{option.label}</span>
+                              <span className="truncate">{option.label}</span>
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
-                    <div className="border-t border-[#F0E9DF] pt-5">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62]">
+                    <div className="border-t border-[#F0E9DF] pt-4 sm:pt-5">
+                      <span className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62] sm:text-[11px]">
                         2. Os seus dados de contacto
                       </span>
 
-                      <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                         <div className="flex flex-col gap-1.5">
                           <label
                             htmlFor="contact-name"
-                            className="text-[13px] font-medium text-[#0F1412]"
+                            className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
                             Nome completo{' '}
                             <span className="text-[#4A5E12]">*</span>
@@ -463,7 +471,7 @@ export function FaqAndContact({
                             }}
                             placeholder="Ex.: Rui Carvalho"
                             className={cn(
-                              'w-full rounded-[14px] border bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45',
+                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
                               errors.name
                                 ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
                                 : 'border-[#E2D9CC]'
@@ -479,7 +487,7 @@ export function FaqAndContact({
                         <div className="flex flex-col gap-1.5">
                           <label
                             htmlFor="contact-phone"
-                            className="text-[13px] font-medium text-[#0F1412]"
+                            className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
                             Telemóvel ou telefone{' '}
                             <span className="text-[#4A5E12]">*</span>
@@ -496,7 +504,7 @@ export function FaqAndContact({
                             }}
                             placeholder="+351 9XX XXX XXX"
                             className={cn(
-                              'w-full rounded-[14px] border bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45',
+                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
                               errors.phone
                                 ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
                                 : 'border-[#E2D9CC]'
@@ -510,11 +518,11 @@ export function FaqAndContact({
                         </div>
                       </div>
 
-                      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
                         <div className="flex flex-col gap-1.5">
                           <label
                             htmlFor="contact-email"
-                            className="text-[13px] font-medium text-[#0F1412]"
+                            className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
                             E-mail <span className="text-[#4A5E12]">*</span>
                           </label>
@@ -530,7 +538,7 @@ export function FaqAndContact({
                             }}
                             placeholder="nome@exemplo.pt"
                             className={cn(
-                              'w-full rounded-[14px] border bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45',
+                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
                               errors.email
                                 ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
                                 : 'border-[#E2D9CC]'
@@ -546,7 +554,7 @@ export function FaqAndContact({
                         <div className="flex flex-col gap-1.5">
                           <label
                             htmlFor="contact-location"
-                            className="text-[13px] font-medium text-[#0F1412]"
+                            className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
                             Freguesia / Localidade{' '}
                             <span className="font-normal text-[#6B7A71]">
@@ -562,15 +570,31 @@ export function FaqAndContact({
                               setValues({ ...values, location: e.target.value })
                             }
                             placeholder="Ex.: Repeses, Abraveses, Viseu"
-                            className="w-full rounded-[14px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45"
+                            className="w-full rounded-[13px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
                           />
                         </div>
                       </div>
 
-                      <div className="mt-4 flex flex-col gap-1.5">
+                      {/* Optional notes: 1-tap expandable on mobile to keep the form light, always open on desktop */}
+                      {!showNotesMobile && (
+                        <button
+                          type="button"
+                          onClick={() => setShowNotesMobile(true)}
+                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#D8CEC0] bg-[#FCF7F2]/70 px-3.5 py-2 text-[12.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#0F1412]/25 hover:text-[#0F1412] sm:hidden"
+                        >
+                          <span>+ Adicionar detalhes do imóvel (opcional)</span>
+                        </button>
+                      )}
+
+                      <div
+                        className={cn(
+                          'mt-3 flex-col gap-1.5 sm:mt-4 sm:flex',
+                          showNotesMobile ? 'flex' : 'hidden'
+                        )}
+                      >
                         <label
                           htmlFor="contact-message"
-                          className="text-[13px] font-medium text-[#0F1412]"
+                          className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                         >
                           Notas adicionais sobre o imóvel{' '}
                           <span className="font-normal text-[#6B7A71]">
@@ -585,7 +609,7 @@ export function FaqAndContact({
                             setValues({ ...values, message: e.target.value })
                           }
                           placeholder="Tipo de cobertura, fatura média ou objetivo energético."
-                          className="w-full resize-none rounded-[14px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-4 py-3 text-[14.5px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45"
+                          className="w-full resize-none rounded-[13px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#D9F056]/45 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
                         />
                       </div>
                     </div>
