@@ -138,15 +138,15 @@ export function Hero({ onOpenContact }: HeroProps) {
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
           className="mt-6 text-[2.5rem] font-medium leading-[1.06] tracking-[-0.035em] text-[#0F1412] sm:text-[3.5rem] md:text-[4.25rem]"
         >
-          Energia solar{' '}
+          Energia solar e{' '}
           <span className="inline-block bg-gradient-to-r from-[#F7401B] to-[#F57A23] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(247,64,27,0.42)]">
-            que move
+            carregamento
           </span>
           <br />
           <span className="inline-block bg-gradient-to-r from-[#F7401B] to-[#F57A23] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(247,64,27,0.42)]">
-            o futuro
+            inteligente
           </span>{' '}
-          da sua casa
+          para o seu dia
         </motion.h1>
 
         {/* 3. Understated Inter Subtext (1 crisp sentence on mobile, full copy on desktop) */}
@@ -154,13 +154,13 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
-          className="mt-4 max-w-[500px] text-[14.5px] leading-[1.6] text-[#17211C]/75 sm:text-[15.5px]"
+          className="mt-4 max-w-[530px] text-[14.5px] leading-[1.6] text-[#17211C]/75 sm:text-[15.5px]"
         >
           Painéis solares fotovoltaicos, baterias e carregadores de veículos
-          elétricos em Vila Verde e Braga.
+          elétricos (2 a 120 kW) em Vila Verde e Braga.
           <span className="hidden sm:inline">
             {' '}
-            Preço chave na mão, sem contratos nem mensalidades.
+            Chave na mão, sem contratos nem mensalidades.
           </span>
         </motion.p>
 

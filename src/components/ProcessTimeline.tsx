@@ -18,31 +18,31 @@ interface StepVisualMeta {
 
 const STEP_VISUALS: StepVisualMeta[] = [
   {
-    image: '/images/about-engineering.jpg',
+    image: '/images/ecocharge-solar-roof.jpg',
     caption: 'Avaliação presencial ou virtual em Vila Verde, Braga e todo o país',
     deliverables: [
-      'Análise da fatura elétrica e perfil de consumo',
+      'Análise da fatura elétrica, potência e viatura elétrica',
       'Estudo técnico físico ou virtual gratuito',
     ],
   },
   {
-    image: '/images/service-fotovoltaico.jpg',
+    image: '/images/ecocharge-ev-closeup.jpg',
     caption: 'Análise de retorno do investimento e orçamento transparente',
     deliverables: [
-      'Estimativa clara de produção e rentabilidade anual',
+      'Dimensionamento de solar, bateria e carregador V.E.',
       'Preço chave na mão sem contratos nem mensalidades',
     ],
   },
   {
-    image: '/images/project-moradia.jpg',
+    image: '/images/ecocharge-ev-home.jpg',
     caption: 'Instalação certificada pela equipa técnica Solar EcoCharge',
     deliverables: [
       'Técnicos certificados pela DGEG em cada instalação',
-      'Painéis solares, baterias, carregadores V.E. e eletricidade',
+      'Solar, gestão dinâmica de carga V.E. e quadro elétrico',
     ],
   },
   {
-    image: '/images/service-climatizacao.jpg',
+    image: '/images/project-moradia.jpg',
     caption: 'Registo legal UPAC na DGEG e contacto direto com a equipa',
     deliverables: [
       'Registo oficial da unidade de produção na DGEG',

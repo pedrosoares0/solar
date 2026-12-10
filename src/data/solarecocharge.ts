@@ -13,7 +13,7 @@ export interface ServiceItem {
 
 export interface ProjectCase {
   id: string;
-  category: 'Residencial' | 'Mobilidade Elétrica' | 'Empresarial';
+  category: 'Mobilidade Elétrica' | 'Residencial' | 'Empresarial';
   title: string;
   location: string;
   capacity: string;
@@ -65,6 +65,12 @@ export const NAV_LINKS = [
 
 export const IMPACT_METRICS = [
   {
+    value: 120,
+    suffix: ' kW',
+    label: 'Carregadores V.E. AC/DC',
+    detail: 'Fixos e portáteis de 2 a 120 kW — Wallbox, Volt-E, Solax e Schneider',
+  },
+  {
     value: 15,
     suffix: '%+',
     label: 'Retorno médio anual',
@@ -74,58 +80,52 @@ export const IMPACT_METRICS = [
     value: 25,
     suffix: ' anos',
     label: 'Garantia de eficiência',
-    detail: 'Painéis solares com vida útil superior a 25 anos e elevada fiabilidade',
-  },
-  {
-    value: 120,
-    suffix: ' kW',
-    label: 'Carregadores V.E.',
-    detail: 'Soluções de 2 kW a 120 kW — Wallbox, Volt-E, Solax e Schneider',
+    detail: 'Painéis solares com vida útil superior a 25 anos e alta fiabilidade',
   },
   {
     value: 100,
     suffix: '%',
-    label: 'Chave na mão',
+    label: 'Chave na mão · DGEG',
     detail: 'Sem contratos nem mensalidades, com técnicos certificados pela DGEG',
   },
 ] as const;
 
 export const PROJECTS: ProjectCase[] = [
   {
+    id: 'carregadores-ve-residencial',
+    category: 'Mobilidade Elétrica',
+    title: 'Carregadores V.E. com Gestão Dinâmica & Integração Solar',
+    location: 'Vila Verde · Braga',
+    capacity: 'Wallbox · Volt-E · Solax · Schneider',
+    saving: '2 kW a 120 kW · AC & DC',
+    badge: 'Carregadores V.E.',
+    summary:
+      'Instalação certificada de carregadores fixos ou portáteis com balanceamento dinâmico de carga — carrega com excedente solar sem disparar o quadro elétrico.',
+    image: '/images/ecocharge-ev-home.jpg',
+  },
+  {
     id: 'autoconsumo-vila-verde',
     category: 'Residencial',
     title: 'Autoconsumo Solar Fotovoltaico + Bateria de Lítio',
-    location: 'Vila Verde · Braga',
-    capacity: 'UPAC + Bateria Lítio',
+    location: 'Braga · Minho',
+    capacity: 'UPAC + Inversor Híbrido',
     saving: 'Sem mensalidades · DGEG',
     badge: 'Chave na Mão',
     summary:
-      'Unidade de produção para autoconsumo desenhada à medida com inversores híbridos, baterias opcionais e registo legal na DGEG, sem contratos nem mensalidades.',
-    image: '/images/project-moradia.jpg',
+      'Unidade de produção para autoconsumo desenhada à medida com módulos de vida útil superior a 25 anos, baterias opcionais e registo oficial na DGEG.',
+    image: '/images/ecocharge-solar-roof.jpg',
   },
   {
-    id: 'carregadores-ve-braga',
-    category: 'Mobilidade Elétrica',
-    title: 'Carregadores de Veículos Elétricos (2 a 120 kW)',
-    location: 'Braga · Minho',
-    capacity: 'Wallbox · Volt-E · Solax · Schneider',
-    saving: 'Carga rápida certificada',
-    badge: 'V.E. & Solar',
-    summary:
-      'Fornecimento e instalação certificada de carregadores fixos ou portáteis para carros 100% elétricos e plug-in, com integração opcional em sistemas solares.',
-    image: '/images/service-fotovoltaico.jpg',
-  },
-  {
-    id: 'fotovoltaico-empresarial-minho',
+    id: 'fotovoltaico-carregamento-empresas',
     category: 'Empresarial',
-    title: 'Autoconsumo Empresarial & Serviços de Eletricidade',
+    title: 'Solar Empresarial, Carregamento Rápido & Eletricidade',
     location: 'Minho & Douro Litoral',
-    capacity: 'UPAC Empresarial + Quadros',
+    capacity: 'UPAC + Postos V.E. até 120 kW',
     saving: '> 15% retorno anual médio',
-    badge: 'Certificado DGEG',
+    badge: 'Empresas & Frotas',
     summary:
-      'Dimensionamento fotovoltaico para empresas, remodelações elétricas, aumento de potência e certificação técnica em todo o Minho, Douro Litoral e país.',
-    image: '/images/project-industria.jpg',
+      'Soluções completas para empresas, oficinas e espaços comerciais: produção solar em cobertura, postos de carregamento rápido V.E. e certificação elétrica.',
+    image: '/images/ecocharge-ev-business.jpg',
   },
 ];
 
@@ -134,56 +134,56 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Estudo físico ou virtual',
     description:
-      'Analisamos a sua fatura elétrica, o perfil de consumo, a cobertura e as necessidades de carregamento V.E. — presencialmente ou à distância.',
+      'Analisamos a sua fatura elétrica, potência contratada, telhado e o seu veículo elétrico para dimensionar painéis, bateria e carregador V.E.',
     duration: 'Gratuito',
   },
   {
     step: '02',
     title: 'Análise de retorno clara',
     description:
-      'Apresentamos um orçamento chave na mão transparente, com estimativa de produção, rentabilidade do investimento e sem contratos nem mensalidades.',
+      'Apresentamos um orçamento chave na mão transparente, com estimativa de poupança, rentabilidade real e sem contratos nem mensalidades.',
     duration: 'À medida',
   },
   {
     step: '03',
     title: 'Instalação certificada DGEG',
     description:
-      'Os nossos técnicos certificados executam a montagem fotovoltaica, baterias, carregadores V.E. e adequação elétrica com rigor normativo.',
+      'Os nossos técnicos certificados montam o sistema fotovoltaico, carregador V.E. com gestão dinâmica de carga e proteções no quadro elétrico.',
     duration: 'Chave na mão',
   },
   {
     step: '04',
     title: 'Registo & acompanhamento direto',
     description:
-      'Tratamos do registo legal da UPAC na DGEG e asseguramos contacto direto com a mesma equipa antes, durante e após a instalação.',
+      'Tratamos do registo legal da UPAC na DGEG, configuramos a app de monitorização solar/V.E. e mantemos contacto direto com a mesma equipa.',
     duration: 'Pós-instalação',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Tratam do registo legal da instalação solar na DGEG?',
+    question: 'Que carregadores de veículos elétricos instalam?',
     answer:
-      'Sim. As nossas instalações são executadas por técnicos certificados pela DGEG e incluem o registo legal da sua Unidade de Produção para Autoconsumo (UPAC).',
+      'Comercializamos e instalamos carregadores fixos e portáteis de 2 kW até 120 kW (AC e DC) das marcas Wallbox, Volt-E, Solax Smart e Schneider, compatíveis com carros 100% elétricos e plug-in.',
+  },
+  {
+    question: 'O carregador V.E. faz disparar o quadro elétrico de casa?',
+    answer:
+      'Não. Instalamos carregadores com gestão dinâmica (balanceamento de carga), que ajustam automaticamente a potência de carregamento para nunca ultrapassar a potência contratada.',
+  },
+  {
+    question: 'Posso carregar o carro elétrico com energia dos painéis solares?',
+    answer:
+      'Sim. Integramos carregadores inteligentes (como Solax Smart e Wallbox) com o sistema fotovoltaico para aproveitar automaticamente o excedente solar gratuito.',
   },
   {
     question: 'Existem contratos de fidelização ou mensalidades?',
     answer:
-      'Não. Trabalhamos com preço chave na mão transparente — o equipamento fica 100% seu, sem contratos de fidelização nem mensalidades escondidas.',
+      'Não. Trabalhamos com preço chave na mão transparente e registo legal da UPAC na DGEG incluído — o equipamento fica 100% seu, sem mensalidades.',
   },
   {
-    question: 'Que carregadores de veículos elétricos instalam?',
+    question: 'Posso comprar na loja sem instalação ou pedir serviços elétricos?',
     answer:
-      'Comercializamos e instalamos carregadores fixos e portáteis de 2 kW até 120 kW (Wallbox, Volt-E, Solax, Schneider), compatíveis com viaturas 100% elétricas e híbridas plug-in.',
-  },
-  {
-    question: 'Posso comprar apenas os equipamentos na loja sem instalação?',
-    answer:
-      'Sim. Na loja online e física da Solar EcoCharge pode adquirir equipamentos com ou sem instalação — e, se usar o seu eletricista, oferecemos consultoria técnica de apoio.',
-  },
-  {
-    question: 'Também realizam serviços gerais de eletricidade?',
-    answer:
-      'Sim. Além de energia solar e carregadores V.E., executamos instalações elétricas, remodelações, aumento de potência, certificações e resolução de avarias.',
+      'Sim. Na loja física em Vila Verde e na loja online pode comprar com ou sem instalação (com consultoria ao seu eletricista). Também realizamos instalações elétricas, aumento de potência e certificações.',
   },
 ];

@@ -72,9 +72,11 @@ function resolveSolutionId(incoming: string | null): string {
   const lower = incoming.toLowerCase();
   if (
     lower.includes('carregador') ||
+    lower.includes('carregamento') ||
     lower.includes('mobilidade') ||
     lower.includes('v.e.') ||
-    lower.includes('wallbox')
+    lower.includes('wallbox') ||
+    lower.includes('dinâmica')
   ) {
     return 'Carregadores de Veículos Elétricos';
   }
@@ -85,7 +87,7 @@ function resolveSolutionId(incoming: string | null): string {
   ) {
     return 'Serviços de Eletricidade';
   }
-  if (lower.includes('empresar') || lower.includes('indústr')) {
+  if (lower.includes('empresar') || lower.includes('indústr') || lower.includes('frota')) {
     return 'Autoconsumo Empresarial / UPAC';
   }
   if (

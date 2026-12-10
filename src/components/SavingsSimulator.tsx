@@ -123,7 +123,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
           <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <Reveal>
               <span className="inline-flex items-center rounded-full bg-[#F57A23] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white sm:text-[11px]">
-                Simulador · Vila Verde &amp; Braga
+                Simulador · Solar, Baterias &amp; V.E.
               </span>
               <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:text-[2.55rem]">
                 Calcule em 10 segundos quanto pode poupar por ano.
@@ -351,8 +351,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 </div>
                 <div className="mt-0.5 text-[11.5px] text-[#65766C] sm:text-xs">
                   {withBattery
-                    ? `+ Bateria ${calc.batteryKwh} kWh`
-                    : 'Preparado p/ bateria'}
+                    ? `+ Bateria ${calc.batteryKwh} kWh · Pronto p/ V.E.`
+                    : 'Preparado p/ bateria e V.E.'}
                 </div>
               </div>
 

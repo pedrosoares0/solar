@@ -4,11 +4,11 @@ import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
 const FAQ_IMAGES = [
-  '/images/service-fotovoltaico.jpg',
+  '/images/ecocharge-ev-home.jpg',
+  '/images/ecocharge-ev-closeup.jpg',
+  '/images/ecocharge-solar-roof.jpg',
+  '/images/ecocharge-ev-business.jpg',
   '/images/project-moradia.jpg',
-  '/images/project-industria.jpg',
-  '/images/about-engineering.jpg',
-  '/images/service-climatizacao.jpg',
 ];
 
 /**

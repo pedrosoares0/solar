@@ -26,50 +26,50 @@ interface BenefitSolutionItem {
 
 const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   {
-    id: 'fotovoltaico',
-    title: 'Autoconsumo Solar Fotovoltaico',
-    description:
-      'Unidades de produção para autoconsumo (UPAC) chave na mão, sem contratos nem mensalidades, com módulos de vida útil superior a 25 anos.',
-    image: '/images/service-fotovoltaico.jpg',
-    icon: Gauge,
-  },
-  {
     id: 'carregadores-ve',
-    title: 'Carregadores de Veículos Elétricos',
+    title: 'Carregadores de Veículos Elétricos (2 a 120 kW)',
     description:
-      'Comercialização e instalação de carregadores fixos ou portáteis (2 kW a 120 kW) das marcas Wallbox, Volt-E, Solax e Schneider.',
-    image: '/images/project-moradia.jpg',
+      'Fornecimento e instalação certificada de carregadores fixos ou portáteis (Wallbox, Volt-E, Solax e Schneider) para casas, condomínios e empresas.',
+    image: '/images/ecocharge-ev-home.jpg',
     icon: PlugCharging,
   },
   {
-    id: 'baterias',
-    title: 'Baterias & Armazenamento Solar',
+    id: 'fotovoltaico',
+    title: 'Autoconsumo Solar Fotovoltaico (UPAC)',
     description:
-      'Inversores híbridos com ou sem baterias para aproveitar a produção solar também à noite e maximizar a sua autonomia energética.',
-    image: '/images/service-aerotermia.jpg',
-    icon: BatteryCharging,
+      'Sistemas solares chave na mão, sem contratos nem mensalidades, com módulos de vida útil superior a 25 anos e registo legal na DGEG.',
+    image: '/images/ecocharge-solar-roof.jpg',
+    icon: Gauge,
   },
   {
-    id: 'eletricidade',
-    title: 'Serviços de Eletricidade & Certificações',
+    id: 'solar-ve-dinamico',
+    title: 'Carregamento Solar & Gestão Dinâmica de Carga',
     description:
-      'Instalações elétricas, remodelações, aumento de potência, certificações técnicas e resolução de avarias em casas e empresas.',
-    image: '/images/service-climatizacao.jpg',
+      'Integramos o carregador V.E. com os painéis solares e balanceamento dinâmico: carrega com excedente solar sem disparar o quadro elétrico.',
+    image: '/images/ecocharge-ev-closeup.jpg',
     icon: Lightning,
   },
   {
-    id: 'loja',
-    title: 'Loja Online & Comércio Técnico',
+    id: 'baterias',
+    title: 'Baterias & Armazenamento Inteligente',
     description:
-      'Compre painéis solares, carregadores V.E. e iluminação solar com ou sem instalação — incluímos apoio técnico ao seu eletricista.',
-    image: '/images/project-industria.jpg',
+      'Inversores híbridos com ou sem baterias de lítio para utilizar energia solar também à noite e reforçar a autonomia da sua habitação.',
+    image: '/images/project-moradia.jpg',
+    icon: BatteryCharging,
+  },
+  {
+    id: 'empresas-frotas',
+    title: 'Soluções Empresariais & Carregamento Rápido',
+    description:
+      'Projetos fotovoltaicos empresariais e postos de carregamento AC/DC até 120 kW para parques, oficinas, frotas e espaços comerciais.',
+    image: '/images/ecocharge-ev-business.jpg',
     icon: Storefront,
   },
   {
-    id: 'chave-na-mao',
-    title: 'Chave na Mão & Registo DGEG',
+    id: 'eletricidade-loja',
+    title: 'Eletricidade, Certificações & Loja Online',
     description:
-      'Estudo técnico gratuito (físico ou virtual), análise de retorno do investimento, instalação certificada e contacto direto com a equipa.',
+      'Instalações elétricas, aumento de potência, resolução de avarias e venda de equipamentos com ou sem instalação (com consultoria ao eletricista).',
     image: '/images/about-engineering.jpg',
     icon: Wrench,
   },
