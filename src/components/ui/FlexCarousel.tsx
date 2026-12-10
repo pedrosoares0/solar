@@ -1484,7 +1484,7 @@ export default function FlexCarousel({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Galeria SpeedSun em Castelo Branco"
+      aria-label="Galeria BestSol Energias Renováveis em Portugal"
       tabIndex={0}
     >
       {captions && current && revealed && (

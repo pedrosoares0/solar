@@ -6,7 +6,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { Check, Clock } from '@phosphor-icons/react';
-import { PROCESS_STEPS } from '../data/speedsun';
+import { PROCESS_STEPS } from '../data/bestsol';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -19,34 +19,34 @@ interface StepVisualMeta {
 const STEP_VISUALS: StepVisualMeta[] = [
   {
     image: '/images/about-engineering.jpg',
-    caption: 'Levantamento solar, inclinação e sombreamento em Castelo Branco',
+    caption: 'Análise do consumo, cobertura e climatização em qualquer ponto do país',
     deliverables: [
-      'Análise do diagrama de cargas e fatura atual',
-      'Inspeção estrutural e elétrica no local',
+      'Avaliação detalhada da fatura elétrica e necessidades térmicas',
+      'Estudo técnico gratuito e sem compromisso',
     ],
   },
   {
     image: '/images/service-fotovoltaico.jpg',
-    caption: 'Modelação de produção mensal e estudo financeiro rigoroso',
+    caption: 'Proposta clara de fotovoltaico, baterias ou climatização à medida',
     deliverables: [
-      'Simulação de produção horária para a Beira Interior',
-      'Proposta transparente com equipamentos Tier-1',
+      'Dimensionamento rigoroso e equipamentos de elevada eficiência',
+      'Orçamento transparente adaptado ao seu imóvel',
     ],
   },
   {
     image: '/images/project-moradia.jpg',
-    caption: 'Montagem rápida e certificada pela equipa técnica SpeedSun',
+    caption: 'Instalação em todo o país por técnicos altamente qualificados',
     deliverables: [
-      'Fixação estanque e cablagem oculta arquitetónica',
-      'Ensaios elétricos, proteções e comissionamento',
+      'Equipa com larga experiência em painéis solares e climatização',
+      'Montagem limpa, segura e dentro dos padrões normativos',
     ],
   },
   {
     image: '/images/service-climatizacao.jpg',
-    caption: 'Monitorização em tempo real e registo oficial na DGEG',
+    caption: 'Sistema operacional, registo UPAC e acompanhamento próximo',
     deliverables: [
-      'Registo UPAC/UPP e articulação com a E-REDES',
-      'App configurada + plano de manutenção preventiva',
+      'Configuração e ensaios finais no local',
+      'Contacto direto (+351 962 167 607) para apoio pós-instalação',
     ],
   },
 ];
@@ -91,22 +91,19 @@ export function ProcessTimeline() {
     <section
       id="processo"
       ref={sectionRef}
-      className="relative border-y border-[#0F1412]/10 bg-[#F57A23] py-16 text-[#0F1412] sm:py-20 lg:py-24"
+      className="relative border-y border-[#111311]/10 bg-[#F2CE00] py-16 text-[#111311] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Column — compact vertical proportions so 100% fits cleanly above bottom edge */}
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#0F1412]/12 bg-[#FCF7F2] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
-                Método SpeedSun · 0{activeIndex + 1} / 0{PROCESS_STEPS.length}
-              </span>
-              <h2 className="mt-3 text-3xl font-medium tracking-tight text-white sm:text-[2.35rem] leading-[1.06]">
+              <h2 className="text-3xl font-medium tracking-tight text-[#111311] sm:text-[2.35rem] leading-[1.06]">
                 Do primeiro estudo ao sistema ligado.
               </h2>
-              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-white/88 sm:block">
-                Um percurso técnico claro, rápido e acompanhado de perto pela
-                nossa equipa em Castelo Branco.
+              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#111311]/80 sm:block">
+                Um percurso claro e rigoroso, executado por técnicos altamente
+                qualificados com instalação em todo o país.
               </p>
             </Reveal>
 
@@ -135,7 +132,7 @@ export function ProcessTimeline() {
                 {/* Frosted Translucent Glass Caption Bar */}
                 <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/55 bg-white/48 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_30px_-14px_rgba(15,20,18,0.28),inset_0_1px_0_rgba(255,255,255,0.65)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[#F57A23] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-white">
+                    <span className="inline-flex items-center rounded-full bg-[#F2CE00] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#111311]">
                       Fase {currentStep.step}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#0F1412]/80">
@@ -188,8 +185,8 @@ export function ProcessTimeline() {
                           className={cn(
                             'inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 font-mono text-xs font-semibold transition-colors duration-300',
                             isActive
-                              ? 'bg-[#0F1412] text-[#F57A23]'
-                              : 'bg-[#0F1412]/10 text-[#0F1412]'
+                              ? 'bg-[#111311] text-[#F2CE00]'
+                              : 'bg-[#111311]/12 text-[#111311]'
                           )}
                         >
                           {item.step}
@@ -220,7 +217,7 @@ export function ProcessTimeline() {
                           key={d}
                           className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#18221D]"
                         >
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F57A23] text-white">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F2CE00] text-[#111311]">
                             <Check weight="bold" className="h-3 w-3" />
                           </span>
                           <span>{d}</span>

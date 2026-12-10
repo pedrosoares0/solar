@@ -83,7 +83,7 @@ export default function App() {
 
   const handleApplySimulation = (summary: SimulationSummary) => {
     setSimulation(summary);
-    setSelectedService('Autoconsumo Solar 24h');
+    setSelectedService('Painéis Solares & Baterias');
   };
 
   const handleClearContext = () => {

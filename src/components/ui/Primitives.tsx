@@ -111,18 +111,18 @@ export function PrimaryCta({
   disabled = false,
 }: PrimaryCtaProps) {
   const styles = cn(
-    'group inline-flex items-center justify-between gap-3 rounded-[11px] font-medium whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F57A23] focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none',
+    'group inline-flex items-center justify-between gap-3 rounded-[11px] font-medium whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2CE00] focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none',
     size === 'sm' && 'pl-3.5 pr-1.5 py-1.5 text-[13.5px]',
     size === 'md' && 'pl-4 pr-1.5 py-1.5 text-[14.5px]',
     size === 'lg' && 'pl-5 pr-2 py-2 text-[15px]',
     variant === 'dark' &&
-      'bg-[#131916] text-white border border-white/10 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.22),inset_0_-2px_0_rgba(0,0,0,0.48),0_10px_24px_-10px_rgba(15,20,18,0.48),0_2px_4px_rgba(15,20,18,0.16)] hover:bg-[#1C2521] active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45),0_4px_12px_-6px_rgba(15,20,18,0.4)]',
+      'bg-[#111311] text-white border border-white/10 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.22),inset_0_-2px_0_rgba(0,0,0,0.48),0_10px_24px_-10px_rgba(17,19,17,0.48),0_2px_4px_rgba(17,19,17,0.16)] hover:bg-[#1E211E] active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45),0_4px_12px_-6px_rgba(17,19,17,0.4)]',
     variant === 'glass' &&
-      'border border-white/80 bg-white/62 text-[#0F1412] backdrop-blur-xl shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95),inset_0_-2px_0_rgba(15,20,18,0.08),0_10px_22px_-12px_rgba(15,20,18,0.18),0_2px_4px_rgba(15,20,18,0.06)] hover:bg-white/80 active:shadow-[inset_0_1px_2px_rgba(15,20,18,0.1)]',
+      'border border-white/80 bg-white/62 text-[#111311] backdrop-blur-xl shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95),inset_0_-2px_0_rgba(15,20,18,0.08),0_10px_22px_-12px_rgba(15,20,18,0.18),0_2px_4px_rgba(15,20,18,0.06)] hover:bg-white/80 active:shadow-[inset_0_1px_2px_rgba(15,20,18,0.1)]',
     variant === 'light' &&
-      'border border-[#E5DDD2] bg-[#FCF7F2] text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.08),0_10px_24px_-12px_rgba(15,20,18,0.18)] hover:bg-white',
+      'border border-[#E5DDD2] bg-[#FCF7F2] text-[#111311] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.08),0_10px_24px_-12px_rgba(15,20,18,0.18)] hover:bg-white',
     variant === 'solar' &&
-      'bg-[#F57A23] text-white border border-[#FFA35C]/55 font-semibold shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45),inset_0_-2px_0_rgba(150,30,8,0.32),0_14px_28px_-10px_rgba(247,64,27,0.48),0_2px_6px_rgba(15,20,18,0.14)] hover:bg-[#F7401B]',
+      'bg-[#F2CE00] text-[#111311] border border-[#FFE866]/75 font-semibold shadow-[inset_0_1.5px_0_rgba(255,255,255,0.65),inset_0_-2px_0_rgba(148,112,0,0.3),0_14px_28px_-10px_rgba(196,155,0,0.44),0_2px_6px_rgba(17,19,17,0.14)] hover:bg-[#E4C000]',
     className
   );
 
@@ -130,13 +130,13 @@ export function PrimaryCta({
     'flex items-center justify-center rounded-[7px] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
     size === 'sm' ? 'h-7 w-7' : 'h-8 w-8',
     variant === 'dark' &&
-      'bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1.5px_0_rgba(15,20,18,0.22)]',
+      'bg-[#F2CE00] text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-1.5px_0_rgba(130,96,0,0.28)]',
     variant === 'glass' &&
-      'bg-[#131916] text-[#F57A23] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1.5px_0_rgba(0,0,0,0.4)]',
+      'bg-[#111311] text-[#F2CE00] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1.5px_0_rgba(0,0,0,0.4)]',
     variant === 'light' &&
-      'bg-[#131916] text-[#F57A23] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]',
+      'bg-[#111311] text-[#F2CE00] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]',
     variant === 'solar' &&
-      'bg-[#131916] text-[#F57A23] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
+      'bg-[#111311] text-[#F2CE00] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
   );
 
   const content = (

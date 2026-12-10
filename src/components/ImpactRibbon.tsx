@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { IMPACT_METRICS } from '../data/speedsun';
+import { IMPACT_METRICS } from '../data/bestsol';
 import { SNAPPY_EASE } from './ui/Primitives';
 
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
@@ -39,7 +39,7 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
 export function ImpactRibbon() {
   return (
     <section
-      aria-label="Indicadores SpeedSun"
+      aria-label="Indicadores BestSol Energias Renováveis"
       className="relative border-b border-[#E6DACB] bg-[#FCF7F2]"
     >
       <div className="mx-auto max-w-[1440px] px-6 py-10 sm:px-10 lg:px-12 lg:py-12">

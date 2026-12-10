@@ -4,36 +4,36 @@ import {
   ShieldCheck,
   Wrench,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/bestsol';
 import { Reveal, SNAPPY_EASE } from './ui/Primitives';
 
 const PILLARS = [
   {
     icon: Certificate,
-    title: 'Equipa especializada desde 2011',
+    title: 'Equipa com larga experiência',
     detail:
-      'Mais de 15 anos em projetos fotovoltaicos, autoconsumo, minigeração e solar térmico executados com rigor próprio.',
-    meta: 'NIF 509 968 350 · DGEG',
+      'A BestSol é uma empresa jovem apoiada por técnicos altamente qualificados e com vasta experiência em painéis solares e climatização.',
+    meta: 'Técnicos Qualificados',
     illustration: '/images/battery-storage.png',
-    illustrationAlt: 'Ilustração técnica de equipa certificada a instalar painéis solares',
+    illustrationAlt: 'Ilustração técnica de equipa experiente a instalar painéis solares',
   },
   {
     icon: ShieldCheck,
-    title: 'Equipamentos de longa duração',
+    title: 'Energia solar & climatização completa',
     detail:
-      'Selecionamos apenas módulos fotovoltaicos, inversores híbridos, baterias e sistemas solares térmicos Tier-1 com garantia real.',
-    meta: 'Garantia até 25 anos',
+      'Fotovoltaico com ou sem baterias, bombas de calor, termossifão, ar condicionado, salamandras, recuperadores e radiadores num só parceiro.',
+    meta: 'Soluções 360°',
     illustration: '/images/commercial-solar.png',
-    illustrationAlt: 'Ilustração técnica de módulos fotovoltaicos de elevada durabilidade',
+    illustrationAlt: 'Ilustração técnica de módulos fotovoltaicos e eficiência energética',
   },
   {
     icon: Wrench,
-    title: 'Assistência próxima na região',
+    title: 'Instalação em todo o país',
     detail:
-      'Delegação em Castelo Branco e sede em Pinhel para resposta rápida, manutenção preventiva e acompanhamento pós-venda direto.',
-    meta: 'Castelo Branco & Beira Interior',
+      'Levamos a mesma exigência técnica, cumprimento de prazos e contacto direto (+351 962 167 607) a clientes de norte a sul de Portugal.',
+    meta: 'Cobertura Nacional',
     illustration: '/images/monitoring.png',
-    illustrationAlt: 'Ilustração técnica de monitorização e acompanhamento técnico residente',
+    illustrationAlt: 'Ilustração técnica de acompanhamento e suporte ao cliente',
   },
 ] as const;
 
@@ -47,25 +47,26 @@ export function AboutAndTestimonials() {
         {/* Clean Full-Width Editorial Header */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <Reveal className="lg:col-span-7">
-            <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl lg:text-[3.35rem] leading-[1.05]">
-              Raízes na Beira Interior, rigor técnico em cada telhado.
+            <h2 className="text-3xl font-medium tracking-tight text-[#111311] sm:text-5xl lg:text-[3.35rem] leading-[1.05]">
+              Energia jovem, experiência real em cada telhado.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-[14.5px] leading-[1.6] text-[#4C5B53] sm:text-[16.5px] sm:leading-[1.68]">
               <span className="sm:hidden">
-                Desde 2011 na Beira Interior, executamos soluções solares
-                inovadoras, rápidas e sustentáveis para habitações e empresas.
+                Uma empresa jovem com uma equipa de larga experiência em painéis
+                solares e climatização — com instalação em todo o país.
               </span>
               <span className="hidden sm:inline">
-                Constituída em 2011, a{' '}
-                <strong className="font-semibold text-[#0F1412]">
+                A{' '}
+                <strong className="font-semibold text-[#111311]">
                   {COMPANY.legalName}
                 </strong>{' '}
-                atua em Castelo Branco e em toda a Beira Interior com uma missão
-                clara: executar com rigor, rapidez e qualidade soluções de
-                energias renováveis economicamente e ambientalmente sustentáveis.
+                é uma empresa jovem que conta com uma equipa com larga
+                experiência em painéis solares, baterias, bombas de calor e
+                climatização — executando instalações em todo o país com
+                técnicos altamente qualificados.
               </span>
             </p>
           </Reveal>
@@ -91,7 +92,7 @@ export function AboutAndTestimonials() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1.5px_0_rgba(15,20,18,0.16)]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#F2CE00] text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-1.5px_0_rgba(138,104,0,0.22)]">
                         <Icon weight="bold" className="h-[18px] w-[18px]" />
                       </span>
                       <span className="font-mono text-[11px] font-medium text-[#7A8880]">

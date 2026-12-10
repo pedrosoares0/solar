@@ -2,13 +2,13 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowUpRight,
-  EnvelopeSimple,
-  Globe,
+  FacebookLogo,
+  InstagramLogo,
   MapPin,
   Phone,
   WhatsappLogo,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/bestsol';
 import { SNAPPY_EASE } from './ui/Primitives';
 
 export function Footer() {
@@ -21,8 +21,8 @@ export function Footer() {
   const skyY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
-    <footer className="relative bg-[#FCF7F2] text-[#0F1412]">
-      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental SpeedSun Logo */}
+    <footer className="relative bg-[#FCF7F2] text-[#111311]">
+      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental BestSol Logo */}
       <div
         ref={bannerRef}
         className="relative flex min-h-[245px] w-full items-center justify-center overflow-hidden sm:min-h-[310px] lg:min-h-[350px]"
@@ -72,29 +72,29 @@ export function Footer() {
           />
         </motion.div>
 
-        {/* Centered Brand Stack: Monumental SpeedSun Horizontal Logo + Legal Info + Dev Credit */}
+        {/* Centered Brand Stack: Monumental BestSol Horizontal Logo + Legal Info + Dev Credit */}
         <div className="relative z-20 mx-auto flex w-full max-w-[920px] flex-col items-center px-5 pt-7 pb-12 text-center sm:px-6 sm:py-10">
           <motion.a
             href="#topo"
-            aria-label="SpeedSun — Voltar ao topo"
+            aria-label="BestSol Energias Renováveis — Voltar ao topo"
             initial={{ opacity: 0, y: 22, scale: 0.95, filter: 'blur(6px)' }}
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-            className="block w-[70%] max-w-[260px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015] sm:w-[80%] sm:max-w-[680px]"
+            className="block w-[74%] max-w-[270px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015] sm:w-[80%] sm:max-w-[600px]"
           >
             <span className="relative block w-full">
               <img
-                src="/images/logo-speedsuntexto.webp"
-                alt="SpeedSun — Energias Renováveis"
+                src="/images/logo-bestsol.webp"
+                alt="BestSol — Energias Renováveis"
                 className="w-full opacity-0 select-none"
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-[#121715]"
+                className="absolute inset-0 bg-[#111311]"
                 style={{
-                  maskImage: "url('/images/logo-speedsuntexto.webp')",
-                  WebkitMaskImage: "url('/images/logo-speedsuntexto.webp')",
+                  maskImage: "url('/images/logo-bestsol.webp')",
+                  WebkitMaskImage: "url('/images/logo-bestsol.webp')",
                   maskSize: 'contain',
                   WebkitMaskSize: 'contain',
                   maskRepeat: 'no-repeat',
@@ -106,19 +106,19 @@ export function Footer() {
             </span>
           </motion.a>
 
-          {/* Compact Legal & Fiscal Line */}
+          {/* Compact Legal & Coverage Line */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.26, ease: SNAPPY_EASE }}
-            className="mt-3 space-y-0.5 text-[10.5px] leading-relaxed font-medium text-[#121715]/80 sm:mt-4 sm:text-xs"
+            className="mt-3 space-y-0.5 text-[10.5px] leading-relaxed font-medium text-[#111311]/82 sm:mt-4 sm:text-xs"
           >
             <p>
               © {new Date().getFullYear()} {COMPANY.legalName}
             </p>
-            <p className="font-mono text-[10px] text-[#121715]/75 tabular-nums sm:text-[11px]">
-              NIF {COMPANY.nif} · Castelo Branco
+            <p className="font-mono text-[10px] text-[#111311]/75 sm:text-[11px]">
+              Instalação em Todo o País · Portugal
             </p>
           </motion.div>
 
@@ -132,7 +132,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.34, ease: SNAPPY_EASE }}
-            className="group mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-medium text-[#121715]/80 transition-opacity duration-200 hover:text-[#121715] sm:mt-2.5 sm:gap-2 sm:text-[11px]"
+            className="group mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-medium text-[#111311]/80 transition-opacity duration-200 hover:text-[#111311] sm:mt-2.5 sm:gap-2 sm:text-[11px]"
           >
             <span>Desenvolvido por</span>
             <span className="relative inline-block h-[15px] w-auto sm:h-[18px]">
@@ -143,7 +143,7 @@ export function Footer() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-[#121715] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                className="absolute inset-0 bg-[#111311] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
                 style={{
                   maskImage: "url('/images/logo-pedro.webp')",
                   WebkitMaskImage: "url('/images/logo-pedro.webp')",
@@ -167,24 +167,26 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[#25312B] sm:gap-x-6 sm:text-[13.5px]">
               <a
                 href={COMPANY.phoneHref}
-                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#0F1412]"
+                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#111311]"
               >
                 <Phone
                   weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#F7401B]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#C49B00]"
                 />
                 <span>{COMPANY.phone}</span>
               </a>
 
               <a
-                href={COMPANY.emailHref}
-                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#0F1412]"
+                href={COMPANY.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#111311]"
               >
-                <EnvelopeSimple
+                <InstagramLogo
                   weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#F57A23]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#111311]"
                 />
-                <span>{COMPANY.email}</span>
+                <span>{COMPANY.instagramHandle}</span>
               </a>
             </div>
 
@@ -193,9 +195,9 @@ export function Footer() {
                 href={COMPANY.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#F7401B]/45 active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#C49B00]/55 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
-                <MapPin weight="fill" className="h-3.5 w-3.5 text-[#F7401B]" />
+                <MapPin weight="fill" className="h-3.5 w-3.5 text-[#C49B00]" />
                 <span>Google Maps</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
@@ -203,23 +205,23 @@ export function Footer() {
                 href={COMPANY.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#F57A23]/55 active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#F2CE00]/75 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
                 <WhatsappLogo
                   weight="fill"
-                  className="h-3.5 w-3.5 text-[#F57A23]"
+                  className="h-3.5 w-3.5 text-[#C49B00]"
                 />
                 <span>WhatsApp</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
               <a
-                href={COMPANY.websiteUrl}
+                href={COMPANY.facebookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#0F1412] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#F57A23]/55 active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#111311]/35 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
-                <Globe weight="fill" className="h-3.5 w-3.5 text-[#F57A23]" />
-                <span>speedsun.pt</span>
+                <FacebookLogo weight="fill" className="h-3.5 w-3.5 text-[#111311]" />
+                <span>Facebook</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
             </div>

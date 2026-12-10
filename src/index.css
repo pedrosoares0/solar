@@ -4,20 +4,21 @@
   /* Typography */
   --font-display: "Host Grotesk Variable", "Host Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
-  /* SpeedSun Brand Palette — Warm Architectural Tokens */
+  /* BestSol Brand Palette — Warm Ivory + Obsidian Black & Solar Yellow */
   --color-cream: #FCF7F2;
   --color-cream-deep: #F3EAE0;
   --color-cream-border: #E6DACB;
 
-  --color-ink: #0F1412;
+  --color-ink: #111311;
   --color-ink-soft: #3D4E45;
   --color-ink-muted: #65766C;
 
-  --color-brand-orange: #F57A23;
-  --color-brand-deep: #F7401B;
-  --color-brand-gold: #FFC200;
+  --color-brand-yellow: #F2CE00;
+  --color-brand-amber: #C49B00;
+  --color-brand-dark: #111311;
 
   /* Easing tokens (Emil Kowalski custom curves) */
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -71,8 +72,8 @@ input[type="range"].solar-slider::-webkit-slider-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #131916;
-  border: 3.5px solid #F57A23;
+  background: #111311;
+  border: 3.5px solid #F2CE00;
   box-shadow:
     0 6px 14px -3px rgba(15, 20, 18, 0.42),
     0 2px 4px rgba(15, 20, 18, 0.22),
@@ -105,8 +106,8 @@ input[type="range"].solar-slider::-moz-range-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #131916;
-  border: 3.5px solid #F57A23;
+  background: #111311;
+  border: 3.5px solid #F2CE00;
   box-shadow:
     0 6px 14px -3px rgba(15, 20, 18, 0.42),
     0 2px 4px rgba(15, 20, 18, 0.22),
