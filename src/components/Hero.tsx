@@ -139,11 +139,11 @@ export function Hero({ onOpenContact }: HeroProps) {
           className="mt-6 text-[2.5rem] font-medium leading-[1.06] tracking-[-0.035em] text-[#042A47] sm:text-[3.5rem] md:text-[4.25rem]"
         >
           Energia solar{' '}
-          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(212,132,0,0.42)]">
+          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pr-[0.06em] pb-[0.04em] font-serif text-[1.12em] font-normal italic tracking-[-0.015em] text-transparent">
             que move
           </span>
           <br />
-          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(212,132,0,0.42)]">
+          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pr-[0.06em] pb-[0.04em] font-serif text-[1.12em] font-normal italic tracking-[-0.015em] text-transparent">
             o futuro
           </span>{' '}
           da sua casa
