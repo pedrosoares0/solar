@@ -6,7 +6,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { Check, Clock } from '@phosphor-icons/react';
-import { PROCESS_STEPS } from '../data/speedsun';
+import { PROCESS_STEPS } from '../data/solarecocharge';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -19,34 +19,34 @@ interface StepVisualMeta {
 const STEP_VISUALS: StepVisualMeta[] = [
   {
     image: '/images/about-engineering.jpg',
-    caption: 'Levantamento solar, inclinação e sombreamento em Castelo Branco',
+    caption: 'Avaliação presencial ou virtual em Vila Verde, Braga e todo o país',
     deliverables: [
-      'Análise do diagrama de cargas e fatura atual',
-      'Inspeção estrutural e elétrica no local',
+      'Análise da fatura elétrica e perfil de consumo',
+      'Estudo técnico físico ou virtual gratuito',
     ],
   },
   {
     image: '/images/service-fotovoltaico.jpg',
-    caption: 'Modelação de produção mensal e estudo financeiro rigoroso',
+    caption: 'Análise de retorno do investimento e orçamento transparente',
     deliverables: [
-      'Simulação de produção horária para a Beira Interior',
-      'Proposta transparente com equipamentos Tier-1',
+      'Estimativa clara de produção e rentabilidade anual',
+      'Preço chave na mão sem contratos nem mensalidades',
     ],
   },
   {
     image: '/images/project-moradia.jpg',
-    caption: 'Montagem rápida e certificada pela equipa técnica SpeedSun',
+    caption: 'Instalação certificada pela equipa técnica Solar EcoCharge',
     deliverables: [
-      'Fixação estanque e cablagem oculta arquitetónica',
-      'Ensaios elétricos, proteções e comissionamento',
+      'Técnicos certificados pela DGEG em cada instalação',
+      'Painéis solares, baterias, carregadores V.E. e eletricidade',
     ],
   },
   {
     image: '/images/service-climatizacao.jpg',
-    caption: 'Monitorização em tempo real e registo oficial na DGEG',
+    caption: 'Registo legal UPAC na DGEG e contacto direto com a equipa',
     deliverables: [
-      'Registo UPAC/UPP e articulação com a E-REDES',
-      'App configurada + plano de manutenção preventiva',
+      'Registo oficial da unidade de produção na DGEG',
+      'Acompanhamento direto antes, durante e após a obra',
     ],
   },
 ];
@@ -99,14 +99,14 @@ export function ProcessTimeline() {
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-[#0F1412]/12 bg-[#FCF7F2] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0F1412]">
-                Método SpeedSun · 0{activeIndex + 1} / 0{PROCESS_STEPS.length}
+                Método Solar EcoCharge · 0{activeIndex + 1} / 0{PROCESS_STEPS.length}
               </span>
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-white sm:text-[2.35rem] leading-[1.06]">
                 Do primeiro estudo ao sistema ligado.
               </h2>
               <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-white/88 sm:block">
-                Um percurso técnico claro, rápido e acompanhado de perto pela
-                nossa equipa em Castelo Branco.
+                Um percurso técnico claro, sem contratos nem mensalidades,
+                acompanhado de perto pela nossa equipa em Vila Verde e Braga.
               </p>
             </Reveal>
 

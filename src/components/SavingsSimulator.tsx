@@ -7,7 +7,7 @@ import {
   HouseLine,
   Sun,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/solarecocharge';
 import { PrimaryCta, Reveal } from './ui/Primitives';
 import MarketCard from './ui/MarketCard';
 import { cn } from '../lib/cn';
@@ -70,7 +70,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
     const annualKwhOffset = annualSavings / 0.22;
     const recommendedKwp = Math.max(
       2.2,
-      Math.round((annualKwhOffset / 1480) * 2) / 2
+      Math.round((annualKwhOffset / 1420) * 2) / 2
     );
     const panelsCount = Math.max(4, Math.ceil((recommendedKwp * 1000) / 550));
     const suggestedBatteryKwh =
@@ -123,7 +123,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
           <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <Reveal>
               <span className="inline-flex items-center rounded-full bg-[#F57A23] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white sm:text-[11px]">
-                Simulador · Castelo Branco
+                Simulador · Vila Verde &amp; Braga
               </span>
               <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:text-[2.55rem]">
                 Calcule em 10 segundos quanto pode poupar por ano.
@@ -371,8 +371,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
             <div className="mt-3.5 flex flex-col gap-3 px-0.5 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:px-1">
               <p className="text-[11.5px] text-[#65766C] sm:text-xs">
-                Valores indicativos para a irradiação de Castelo Branco —
-                confirmados em auditoria técnica gratuita.
+                Valores indicativos para a irradiação de Braga e Minho —
+                confirmados em estudo técnico gratuito.
               </p>
 
               <PrimaryCta

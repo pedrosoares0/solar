@@ -1,6 +1,6 @@
-# SpeedSun — Energias Renováveis (Castelo Branco)
+# Solar EcoCharge — Energia Solar & Carregadores V.E. (Vila Verde, Braga)
 
-Landing page institucional e simulador de poupança energética para a **Speedsun – Energias Renováveis, Lda.** (Castelo Branco, Portugal).
+Landing page institucional e simulador de poupança energética para a **Solar EcoCharge** (*Adexintel, Unipessoal Lda.*, Vila Verde, Braga, Portugal).
 
 ## Stack
 
@@ -14,12 +14,12 @@ Landing page institucional e simulador de poupança energética para a **Speedsu
 
 ```text
 ├── public/
-│   ├── logo-speedsun.webp        # Favicon e ícone da marca
+│   ├── favicon-ecocharge.webp    # Favicon e emblema da marca
 │   └── images/                   # Logo horizontal, fotografias e ilustrações
 ├── src/
 │   ├── components/               # Secções da landing page
 │   │   └── ui/                   # Primitivos reutilizáveis (MarketCard, FlexCarousel, BackToTopButton...)
-│   ├── data/speedsun.ts          # Dados institucionais, projetos, etapas e FAQs
+│   ├── data/solarecocharge.ts    # Dados institucionais, projetos, etapas e FAQs
 │   ├── lib/cn.ts                 # Utilitário de classes Tailwind
 │   ├── App.tsx
 │   ├── index.css

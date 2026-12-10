@@ -4,36 +4,36 @@ import {
   ShieldCheck,
   Wrench,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/solarecocharge';
 import { Reveal, SNAPPY_EASE } from './ui/Primitives';
 
 const PILLARS = [
   {
     icon: Certificate,
-    title: 'Equipa especializada desde 2011',
+    title: 'Técnicos certificados DGEG',
     detail:
-      'Mais de 15 anos em projetos fotovoltaicos, autoconsumo, minigeração e solar térmico executados com rigor próprio.',
-    meta: 'NIF 509 968 350 · DGEG',
+      'Executamos instalações solares, carregadores V.E. e serviços de eletricidade com registo legal na DGEG e contacto direto com a mesma equipa.',
+    meta: 'NIF 517 942 887 · DGEG',
     illustration: '/images/battery-storage.png',
     illustrationAlt: 'Ilustração técnica de equipa certificada a instalar painéis solares',
   },
   {
     icon: ShieldCheck,
-    title: 'Equipamentos de longa duração',
+    title: 'Sem contratos nem mensalidades',
     detail:
-      'Selecionamos apenas módulos fotovoltaicos, inversores híbridos, baterias e sistemas solares térmicos Tier-1 com garantia real.',
-    meta: 'Garantia até 25 anos',
+      'Preço chave na mão transparente com análise de retorno real do investimento e painéis solares com vida útil superior a 25 anos.',
+    meta: 'Chave na Mão · 25 anos',
     illustration: '/images/commercial-solar.png',
     illustrationAlt: 'Ilustração técnica de módulos fotovoltaicos de elevada durabilidade',
   },
   {
     icon: Wrench,
-    title: 'Assistência próxima na região',
+    title: 'Loja física, online & apoio técnico',
     detail:
-      'Delegação em Castelo Branco e sede em Pinhel para resposta rápida, manutenção preventiva e acompanhamento pós-venda direto.',
-    meta: 'Castelo Branco & Beira Interior',
+      'Sede e loja em Vila Verde, Braga, com venda de equipamentos com ou sem instalação e consultoria técnica de apoio ao seu eletricista.',
+    meta: 'Vila Verde · Todo o País',
     illustration: '/images/monitoring.png',
-    illustrationAlt: 'Ilustração técnica de monitorização e acompanhamento técnico residente',
+    illustrationAlt: 'Ilustração técnica de monitorização e acompanhamento técnico dedicado',
   },
 ] as const;
 
@@ -48,24 +48,24 @@ export function AboutAndTestimonials() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <Reveal className="lg:col-span-7">
             <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl lg:text-[3.35rem] leading-[1.05]">
-              Raízes na Beira Interior, rigor técnico em cada telhado.
+              Raízes em Vila Verde, energia na vantagem em cada telhado.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-[14.5px] leading-[1.6] text-[#4C5B53] sm:text-[16.5px] sm:leading-[1.68]">
               <span className="sm:hidden">
-                Desde 2011 na Beira Interior, executamos soluções solares
-                inovadoras, rápidas e sustentáveis para habitações e empresas.
+                A partir de Vila Verde, Braga, instalamos energia solar,
+                baterias, carregadores V.E. e eletricidade chave na mão.
               </span>
               <span className="hidden sm:inline">
-                Constituída em 2011, a{' '}
+                Sediada em Vila Verde, Braga, a{' '}
                 <strong className="font-semibold text-[#0F1412]">
                   {COMPANY.legalName}
                 </strong>{' '}
-                atua em Castelo Branco e em toda a Beira Interior com uma missão
-                clara: executar com rigor, rapidez e qualidade soluções de
-                energias renováveis economicamente e ambientalmente sustentáveis.
+                combina energia solar fotovoltaica, carregamento de veículos
+                elétricos e serviços de eletricidade — com transparência, rigor
+                técnico e acompanhamento direto em todo o país.
               </span>
             </p>
           </Reveal>

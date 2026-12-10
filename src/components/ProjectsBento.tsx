@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
-import { PROJECTS, type ProjectCase } from '../data/speedsun';
+import { PROJECTS, type ProjectCase } from '../data/solarecocharge';
 import { Reveal } from './ui/Primitives';
 
 const GROUND = '#FCF7F2';
@@ -20,9 +20,9 @@ const ACCENT_BY_CATEGORY: Record<
   ProjectCase['category'],
   { bg: string; icon: string }
 > = {
-  Empresarial: { bg: '#F57A23', icon: '#FFFFFF' },
   Residencial: { bg: '#F57A23', icon: '#FFFFFF' },
-  'Solar Térmico': { bg: '#F57A23', icon: '#FFFFFF' },
+  'Mobilidade Elétrica': { bg: '#F57A23', icon: '#FFFFFF' },
+  Empresarial: { bg: '#F57A23', icon: '#FFFFFF' },
 };
 
 interface ProjectsBentoProps {
@@ -141,7 +141,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
     <section
       id="projetos"
       className="relative bg-[#FCF7F2] pt-12 pb-6 sm:pt-24 sm:pb-8"
-      aria-label="Projetos desenhados para o clima da Beira Interior"
+      aria-label="Soluções desenhadas para Vila Verde, Braga e todo o país"
     >
       {/* Clean Editorial Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
@@ -149,17 +149,18 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
           <Reveal className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#F4ECE2] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4C5B53] sm:text-[11px]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#F7401B]" />
-              Portfólio · Castelo Branco &amp; Beira Interior
+              Portfólio · Vila Verde, Braga &amp; Minho
             </span>
             <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:mt-4 sm:text-[2.75rem] sm:leading-[1.06]">
-              Projetos desenhados para o sol da Beira Interior.
+              Soluções desenhadas para o Minho e todo o país.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="hidden max-w-md sm:block md:text-right">
             <p className="text-[14px] leading-relaxed text-[#4C5B53] sm:text-[14.5px]">
-              Desça a página para explorar instalações reais em contexto de
-              minigeração empresarial, autoconsumo residencial e solar térmico.
+              Desça a página para explorar as nossas áreas de atuação em
+              autoconsumo solar, carregadores de veículos elétricos e
+              instalações empresariais.
             </p>
           </Reveal>
         </div>
@@ -218,7 +219,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                     {project.category}
                   </span>
                   <span className="rounded-full border border-[#FFA361]/80 bg-[#F57A23] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-white tabular-nums shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45),inset_0_-2px_0_rgba(15,20,18,0.18),0_8px_16px_-6px_rgba(247,64,27,0.32),0_2px_4px_rgba(15,20,18,0.12)] sm:py-1.5 sm:text-[11px]">
-                    {project.year}
+                    {project.badge}
                   </span>
                   <span className="hidden items-center gap-1.5 rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:inline-flex">
                     <MapPin

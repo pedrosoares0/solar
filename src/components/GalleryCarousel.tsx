@@ -5,52 +5,52 @@ import { Reveal } from './ui/Primitives';
 
 const GALLERY_ITEMS: FlexCarouselItem[] = [
   {
-    src: '/images/gallery-beira-region.jpg',
-    alt: 'Vista panorâmica sobre a Beira Interior e região de Castelo Branco',
-    title: 'Castelo Branco & Beira Interior',
-    subtitle: 'Mais de 2.700 horas de sol por ano na nossa região',
+    src: '/images/gallery-minho-region.jpg',
+    alt: 'Paisagem luminosa na região do Minho e distrito de Braga',
+    title: 'Vila Verde & Distrito de Braga',
+    subtitle: 'Sede no Minho com instalações em todo o país',
   },
   {
     src: '/images/service-fotovoltaico.jpg',
     alt: 'Instalação solar fotovoltaica residencial em telhado português',
     title: 'Fotovoltaico Residencial',
-    subtitle: 'Integração limpa em cobertura inclinada · Tier-1',
-  },
-  {
-    src: '/images/project-industria.jpg',
-    alt: 'Cobertura solar empresarial de minigeração SpeedSun',
-    title: 'Minigeração Aves e Reis',
-    subtitle: 'Produção solar empresarial & venda à rede',
-  },
-  {
-    src: '/images/gallery-solar-detail.jpg',
-    alt: 'Detalhe de painéis monocristalinos all-black sob luz solar',
-    title: 'Precisão Fotovoltaica',
-    subtitle: 'Módulos monocristalinos com 25 anos de garantia',
+    subtitle: 'UPAC chave na mão · Sem contratos nem mensalidades',
   },
   {
     src: '/images/project-moradia.jpg',
-    alt: 'Moradia contemporânea com bateria de lítio e carregador EV',
-    title: 'Autonomia 24h & Mobilidade',
-    subtitle: 'Armazenamento em lítio + posto de carregamento EV',
+    alt: 'Moradia contemporânea com painéis solares, bateria e carregador de veículos elétricos',
+    title: 'Carregadores V.E. & Baterias',
+    subtitle: 'Wallbox, Volt-E, Solax e Schneider · 2 kW a 120 kW',
+  },
+  {
+    src: '/images/gallery-solar-detail.jpg',
+    alt: 'Detalhe de painéis monocristalinos sob luz solar direta',
+    title: 'Durabilidade & Rendimento',
+    subtitle: 'Vida útil superior a 25 anos e retorno > 15%/ano',
+  },
+  {
+    src: '/images/project-industria.jpg',
+    alt: 'Cobertura solar fotovoltaica empresarial no Norte de Portugal',
+    title: 'Autoconsumo Empresarial',
+    subtitle: 'Dimensionamento rigoroso para empresas no Minho e Douro Litoral',
   },
   {
     src: '/images/service-aerotermia.jpg',
-    alt: 'Unidade exterior de bomba de calor aerotérmica em nicho arquitetónico',
-    title: 'Solar Térmico & Aerotermia',
-    subtitle: 'Águas quentes e conforto térmico classe A+++',
+    alt: 'Equipamentos técnicos modernos integrados em moradia eficiente',
+    title: 'Armazenamento & Gestão',
+    subtitle: 'Inversores híbridos com ou sem baterias de lítio',
   },
   {
     src: '/images/service-climatizacao.jpg',
-    alt: 'Espaço contemporâneo com soluções térmicas integradas',
-    title: 'Sistemas Isolados & Eficiência',
-    subtitle: 'Energia autónoma para habitações e quintas',
+    alt: 'Habitação moderna com instalações elétricas e eficiência energética',
+    title: 'Serviços de Eletricidade',
+    subtitle: 'Remodelações, aumento de potência e certificações',
   },
   {
     src: '/images/about-engineering.jpg',
-    alt: 'Técnico da SpeedSun a acompanhar desempenho de instalação em Castelo Branco',
-    title: 'Acompanhamento Técnico',
-    subtitle: 'Equipa especializada em energias renováveis desde 2011',
+    alt: 'Equipa técnica Solar EcoCharge em estudo e acompanhamento de obra',
+    title: 'Acompanhamento Direto',
+    subtitle: 'Técnicos certificados pela DGEG em Vila Verde e Braga',
   },
 ];
 
@@ -71,13 +71,13 @@ export function GalleryCarousel() {
 
   return (
     <section
-      aria-label="Galeria de instalações e região de Castelo Branco"
+      aria-label="Galeria de soluções e região de Vila Verde e Braga"
       className="relative overflow-hidden bg-[#FCF7F2] py-8 sm:py-14 lg:py-16"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-10 lg:px-12">
         <Reveal>
           <h2 className="text-[1.6rem] font-medium tracking-tight text-[#0F1412] leading-[1.1] sm:text-3xl">
-            No terreno, entre Castelo Branco e cada instalação.
+            No terreno, entre Vila Verde, Braga e cada instalação.
           </h2>
         </Reveal>
 

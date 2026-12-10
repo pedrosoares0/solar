@@ -1484,7 +1484,7 @@ export default function FlexCarousel({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Galeria SpeedSun em Castelo Branco"
+      aria-label="Galeria Solar EcoCharge em Vila Verde e Braga"
       tabIndex={0}
     >
       {captions && current && revealed && (

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/solarecocharge';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
 
 interface HeroProps {
@@ -126,9 +126,9 @@ export function Hero({ onOpenContact }: HeroProps) {
           className="inline-flex items-center gap-2 rounded-full bg-[#111513] p-[3px] pr-3.5 text-[12px] font-medium text-white shadow-[0_8px_24px_-10px_rgba(15,20,18,0.32)]"
         >
           <span className="rounded-full bg-[#F57A23] px-2.5 py-[2px] text-[11.5px] font-semibold tracking-tight text-white">
-            Desde 2011
+            Certificados DGEG
           </span>
-          <span className="text-white/90">Castelo Branco · Energias Renováveis</span>
+          <span className="text-white/90">Vila Verde · Braga · Solar &amp; V.E.</span>
         </motion.div>
 
         {/* 2. Pure Sculptural Host Grotesk Headline (2 tight lines) */}
@@ -156,11 +156,11 @@ export function Hero({ onOpenContact }: HeroProps) {
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
           className="mt-4 max-w-[500px] text-[14.5px] leading-[1.6] text-[#17211C]/75 sm:text-[15.5px]"
         >
-          Soluções fotovoltaicas, baterias, minigeração e solar térmico em
-          Castelo Branco.
+          Painéis solares fotovoltaicos, baterias e carregadores de veículos
+          elétricos em Vila Verde e Braga.
           <span className="hidden sm:inline">
             {' '}
-            Reduza custos energéticos com autonomia real.
+            Preço chave na mão, sem contratos nem mensalidades.
           </span>
         </motion.p>
 
@@ -190,7 +190,7 @@ export function Hero({ onOpenContact }: HeroProps) {
       >
         <img
           src="/images/casa.webp"
-          alt="Moradia contemporânea equipada com painéis solares fotovoltaicos SpeedSun"
+          alt="Moradia contemporânea equipada com painéis solares fotovoltaicos Solar EcoCharge"
           className="block w-full min-w-[130%] -translate-x-[11.5%] select-none object-cover object-bottom sm:min-w-full sm:translate-x-0"
         />
       </motion.div>

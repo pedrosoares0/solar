@@ -3,10 +3,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   BatteryCharging,
-  ChartLineUp,
   Gauge,
-  ThermometerHot,
-  Wind,
+  Lightning,
+  PlugCharging,
+  Storefront,
   Wrench,
 } from '@phosphor-icons/react';
 import { Reveal } from './ui/Primitives';
@@ -29,47 +29,47 @@ const BENEFIT_ITEMS: BenefitSolutionItem[] = [
     id: 'fotovoltaico',
     title: 'Autoconsumo Solar Fotovoltaico',
     description:
-      'Reduza até 75% na fatura elétrica com módulos monocristalinos Tier-1 e 25 anos de garantia de rendimento.',
+      'Unidades de produção para autoconsumo (UPAC) chave na mão, sem contratos nem mensalidades, com módulos de vida útil superior a 25 anos.',
     image: '/images/service-fotovoltaico.jpg',
     icon: Gauge,
   },
   {
-    id: 'baterias',
-    title: 'Baterias & Autonomia 24h',
+    id: 'carregadores-ve',
+    title: 'Carregadores de Veículos Elétricos',
     description:
-      'Armazene o excedente solar diurno para alimentar a moradia à noite e integrar carregamento de veículos elétricos.',
+      'Comercialização e instalação de carregadores fixos ou portáteis (2 kW a 120 kW) das marcas Wallbox, Volt-E, Solax e Schneider.',
     image: '/images/project-moradia.jpg',
+    icon: PlugCharging,
+  },
+  {
+    id: 'baterias',
+    title: 'Baterias & Armazenamento Solar',
+    description:
+      'Inversores híbridos com ou sem baterias para aproveitar a produção solar também à noite e maximizar a sua autonomia energética.',
+    image: '/images/service-aerotermia.jpg',
     icon: BatteryCharging,
   },
   {
-    id: 'aerotermia',
-    title: 'Solar Térmico & Aerotermia',
+    id: 'eletricidade',
+    title: 'Serviços de Eletricidade & Certificações',
     description:
-      'Sistemas de termossifão, circulação forçada e bombas de calor para águas quentes sanitárias e aquecimento eficiente.',
-    image: '/images/service-aerotermia.jpg',
-    icon: ThermometerHot,
-  },
-  {
-    id: 'climatizacao',
-    title: 'Minigeração & Sistemas Off-Grid',
-    description:
-      'Unidades de pequena produção (UPP), sistemas isolados da rede e bombagem solar desenhados para empresas e agricultura.',
+      'Instalações elétricas, remodelações, aumento de potência, certificações técnicas e resolução de avarias em casas e empresas.',
     image: '/images/service-climatizacao.jpg',
-    icon: Wind,
+    icon: Lightning,
   },
   {
-    id: 'valorizacao',
-    title: 'Valorização do Imóvel & Classe A+',
+    id: 'loja',
+    title: 'Loja Online & Comércio Técnico',
     description:
-      'Imóveis eficientes e energeticamente autónomos elevam a certificação energética e o valor patrimonial.',
+      'Compre painéis solares, carregadores V.E. e iluminação solar com ou sem instalação — incluímos apoio técnico ao seu eletricista.',
     image: '/images/project-industria.jpg',
-    icon: ChartLineUp,
+    icon: Storefront,
   },
   {
-    id: 'manutencao',
-    title: 'Chave na Mão & Assistência Técnica',
+    id: 'chave-na-mao',
+    title: 'Chave na Mão & Registo DGEG',
     description:
-      'Projeto técnico, licenciamento DGEG e manutenção preventiva assegurados pela nossa equipa desde 2011.',
+      'Estudo técnico gratuito (físico ou virtual), análise de retorno do investimento, instalação certificada e contacto direto com a equipa.',
     image: '/images/about-engineering.jpg',
     icon: Wrench,
   },
@@ -86,12 +86,12 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="max-w-2xl text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
-            Engenharia solar para produzir e poupar com eficiência.
+            Energia solar e mobilidade elétrica na vantagem, sempre.
           </h2>
           <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#4C5B53] sm:block">
-            Soluções completas de energia solar fotovoltaica, baterias,
-            minigeração e solar térmico dimensionadas pela SpeedSun em Castelo
-            Branco.
+            Soluções completas de painéis solares fotovoltaicos, baterias,
+            carregadores V.E. e eletricidade executadas pela Solar EcoCharge em
+            Vila Verde, Braga e todo o país.
           </p>
         </Reveal>
 

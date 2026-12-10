@@ -8,16 +8,16 @@ import {
   Clock,
   Copy,
   EnvelopeSimple,
+  Lightning,
   MapPin,
   Phone,
+  PlugCharging,
   ShieldCheck,
+  Storefront,
   Sun,
-  Thermometer,
-  Wind,
-  Wrench,
   X,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/solarecocharge';
 import { PrimaryCta, Reveal, SNAPPY_EASE } from './ui/Primitives';
 import type { SimulationSummary } from './SavingsSimulator';
 import { cn } from '../lib/cn';
@@ -46,24 +46,24 @@ const SOLUTION_OPTIONS = [
     icon: Sun,
   },
   {
-    id: 'Solar Térmico & Aerotermia',
-    label: 'Solar Térmico',
-    icon: Thermometer,
+    id: 'Carregadores de Veículos Elétricos',
+    label: 'Carregadores V.E.',
+    icon: PlugCharging,
   },
   {
-    id: 'Minigeração & Sistemas Off-Grid',
-    label: 'Off-Grid & Bombagem',
-    icon: Wind,
+    id: 'Serviços de Eletricidade',
+    label: 'Eletricidade',
+    icon: Lightning,
   },
   {
-    id: 'Projeto Empresarial / Minigeração',
-    label: 'Empresas / UPP',
+    id: 'Autoconsumo Empresarial / UPAC',
+    label: 'Empresas / UPAC',
     icon: Buildings,
   },
   {
-    id: 'Chave na Mão & Assistência Técnica',
-    label: 'Assistência',
-    icon: Wrench,
+    id: 'Loja / Material sem Instalação',
+    label: 'Loja / Material',
+    icon: Storefront,
   },
 ] as const;
 
@@ -71,20 +71,29 @@ function resolveSolutionId(incoming: string | null): string {
   if (!incoming) return 'Autoconsumo Solar 24h';
   const lower = incoming.toLowerCase();
   if (
-    lower.includes('empresar') ||
-    lower.includes('indústr') ||
-    lower.includes('aves e reis')
+    lower.includes('carregador') ||
+    lower.includes('mobilidade') ||
+    lower.includes('v.e.') ||
+    lower.includes('wallbox')
   ) {
-    return 'Projeto Empresarial / Minigeração';
+    return 'Carregadores de Veículos Elétricos';
   }
-  if (lower.includes('aeroterm') || lower.includes('térmic')) {
-    return 'Solar Térmico & Aerotermia';
+  if (
+    lower.includes('eletric') ||
+    lower.includes('quadro') ||
+    lower.includes('avaria')
+  ) {
+    return 'Serviços de Eletricidade';
   }
-  if (lower.includes('off-grid') || lower.includes('bombagem') || lower.includes('minigeração')) {
-    return 'Minigeração & Sistemas Off-Grid';
+  if (lower.includes('empresar') || lower.includes('indústr')) {
+    return 'Autoconsumo Empresarial / UPAC';
   }
-  if (lower.includes('assistência') || lower.includes('manutenção')) {
-    return 'Chave na Mão & Assistência Técnica';
+  if (
+    lower.includes('loja') ||
+    lower.includes('comércio') ||
+    lower.includes('material')
+  ) {
+    return 'Loja / Material sem Instalação';
   }
   return 'Autoconsumo Solar 24h';
 }
@@ -186,17 +195,18 @@ export function FaqAndContact({
           <div className="lg:col-span-5">
             <Reveal>
               <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.05]">
-                Peça o seu estudo solar gratuito em Castelo Branco.
+                Peça o seu estudo gratuito em Vila Verde e Braga.
               </h2>
 
               <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.6] text-[#4C5B53] sm:mt-4 sm:text-[15.5px] sm:leading-[1.65]">
                 <span className="sm:hidden">
-                  Proposta técnica e financeira clara, sem compromisso.
+                  Orçamento chave na mão e análise de retorno clara, sem
+                  compromisso.
                 </span>
                 <span className="hidden sm:inline">
-                  Avaliamos o seu perfil de consumo e enviamos uma proposta
-                  técnica e financeira clara — desenhada pela equipa SpeedSun em
-                  Castelo Branco, sem compromisso.
+                  Realizamos um estudo físico ou virtual gratuito e enviamos uma
+                  proposta chave na mão — sem contratos nem mensalidades, com a
+                  equipa Solar EcoCharge.
                 </span>
               </p>
             </Reveal>
@@ -214,7 +224,7 @@ export function FaqAndContact({
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11.5px] font-medium text-[#65766C]">
-                      Linha direta Castelo Branco
+                      Linha direta Vila Verde · Braga
                     </div>
                     <div className="font-mono text-[15px] font-semibold text-[#0F1412] tabular-nums">
                       {COMPANY.phone}
@@ -281,7 +291,7 @@ export function FaqAndContact({
                 </button>
               </div>
 
-              {/* Castelo Branco Office / Google Maps */}
+              {/* Vila Verde / Braga Office / Google Maps */}
               <a
                 href={COMPANY.mapsUrl}
                 target="_blank"
@@ -294,7 +304,7 @@ export function FaqAndContact({
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11.5px] font-medium text-[#65766C]">
-                      Atendimento presencial · Castelo Branco
+                      Loja &amp; atendimento · Vila Verde, Braga
                     </div>
                     <div className="text-[13.5px] font-medium leading-snug text-[#0F1412]">
                       {COMPANY.address}, {COMPANY.postal}
@@ -312,11 +322,11 @@ export function FaqAndContact({
             <div className="mt-5 hidden flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[12.5px] font-medium text-[#526259] sm:flex">
               <span className="inline-flex items-center gap-1.5">
                 <Check weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
-                Auditoria gratuita
+                Estudo gratuito
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
-                Sem compromisso
+                Sem mensalidades
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
@@ -380,8 +390,8 @@ export function FaqAndContact({
                       <strong className="font-semibold text-[#0F1412]">
                         {values.name}
                       </strong>
-                      . A equipa técnica da SpeedSun em Castelo Branco vai
-                      analisar o seu pedido de{' '}
+                      . A equipa técnica da Solar EcoCharge vai analisar o seu
+                      pedido de{' '}
                       <strong className="font-semibold text-[#0F1412]">
                         {selectedSolutionLabel}
                       </strong>{' '}
@@ -576,7 +586,7 @@ export function FaqAndContact({
                             onChange={(e) =>
                               setValues({ ...values, location: e.target.value })
                             }
-                            placeholder="Ex.: Castelo Branco, Alcains, Fundão"
+                            placeholder="Ex.: Vila Verde, Braga, Guimarães, Porto"
                             className="w-full rounded-[13px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F57A23]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
                           />
                         </div>

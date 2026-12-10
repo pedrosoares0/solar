@@ -1,6 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios — adapted with warm beige & orange surface support for SpeedSun.
+// Market Card by Louis Studios — adapted with warm beige & orange surface support for Solar EcoCharge.
 
 import * as React from "react";
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FAQ_ITEMS } from '../data/speedsun';
+import { FAQ_ITEMS } from '../data/solarecocharge';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 

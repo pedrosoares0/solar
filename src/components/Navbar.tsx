@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { List, X } from '@phosphor-icons/react';
-import { COMPANY, NAV_LINKS } from '../data/speedsun';
+import { COMPANY, NAV_LINKS } from '../data/solarecocharge';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -61,13 +61,13 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               ? 'border border-white/90 bg-[#FCF7F2]/88 px-3 shadow-[0_8px_22px_-8px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl'
               : 'border border-transparent bg-transparent px-0.5'
           )}
-          aria-label="SpeedSun — Página inicial"
+          aria-label="Solar EcoCharge — Página inicial"
         >
-          <span className="relative flex h-[22px] items-center sm:h-[26px] lg:h-[28px]">
+          <span className="relative flex h-[28px] items-center sm:h-[32px] lg:h-[34px]">
             {/* Full-color logo (determines exact aspect width + appears on scroll) */}
             <img
-              src="/images/logo-speedsuntexto.webp"
-              alt="SpeedSun — Energias Renováveis"
+              src="/images/logo-ecocharge.webp"
+              alt="Solar EcoCharge — Energia na vantagem, sempre."
               className={cn(
                 'h-full w-auto object-contain transition-opacity duration-400',
                 scrolled ? 'opacity-100' : 'opacity-0'
@@ -81,8 +81,8 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                 scrolled ? 'opacity-0' : 'opacity-100'
               )}
               style={{
-                maskImage: "url('/images/logo-speedsuntexto.webp')",
-                WebkitMaskImage: "url('/images/logo-speedsuntexto.webp')",
+                maskImage: "url('/images/logo-ecocharge.webp')",
+                WebkitMaskImage: "url('/images/logo-ecocharge.webp')",
                 maskSize: 'contain',
                 WebkitMaskSize: 'contain',
                 maskRepeat: 'no-repeat',
