@@ -98,10 +98,7 @@ export function ProcessTimeline() {
           {/* Left Sticky Column — compact vertical proportions so 100% fits cleanly above bottom edge */}
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#F5AE00]/40 bg-[#F5AE00] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#042A47]">
-                Método Starlux · 0{activeIndex + 1} / 0{PROCESS_STEPS.length}
-              </span>
-              <h2 className="mt-3 text-3xl font-medium tracking-tight text-white sm:text-[2.35rem] leading-[1.06]">
+              <h2 className="text-3xl font-medium tracking-tight text-white sm:text-[2.35rem] leading-[1.06]">
                 Do primeiro estudo ao sistema gerando economia.
               </h2>
               <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-white/78 sm:block">

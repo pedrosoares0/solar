@@ -53,20 +53,27 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
     const withBatteryRatio = profile === 'Residência' ? 0.9 : 0.88;
     const coverageRatio = withBattery ? withBatteryRatio : noBatteryRatio;
 
-    const savingsForBill = (bill: number) =>
+    const monthlySavingsForBill = (bill: number) =>
+      Math.round(bill * coverageRatio);
+    const annualSavingsForBill = (bill: number) =>
       Math.round(bill * 12 * coverageRatio);
 
-    const series: number[] = [];
+    const monthlySeries: number[] = [];
+    const annualSeries: number[] = [];
     const leadInBill = Math.max(150, minBill - (maxBill - minBill) / STEPS);
-    series.push(savingsForBill(leadInBill));
+    monthlySeries.push(monthlySavingsForBill(leadInBill));
+    annualSeries.push(annualSavingsForBill(leadInBill));
     for (let i = 0; i <= STEPS; i++) {
       const b = minBill + ((maxBill - minBill) * i) / STEPS;
-      series.push(savingsForBill(b));
+      monthlySeries.push(monthlySavingsForBill(b));
+      annualSeries.push(annualSavingsForBill(b));
     }
     const leadOutBill = maxBill + (maxBill - minBill) / STEPS;
-    series.push(savingsForBill(leadOutBill));
+    monthlySeries.push(monthlySavingsForBill(leadOutBill));
+    annualSeries.push(annualSavingsForBill(leadOutBill));
 
-    const annualSavings = savingsForBill(monthlyBill);
+    const monthlySavings = monthlySavingsForBill(monthlyBill);
+    const annualSavings = annualSavingsForBill(monthlyBill);
     const estimatedNewMonthlyBill = Math.max(
       55,
       Math.round(monthlyBill * (1 - coverageRatio))
@@ -99,6 +106,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
       coveragePercent: Math.round(coverageRatio * 100),
       noBatteryPercent: Math.round(noBatteryRatio * 100),
       withBatteryPercent: Math.round(withBatteryRatio * 100),
+      monthlySavings,
       annualSavings,
       estimatedNewMonthlyBill,
       recommendedKwp,
@@ -107,7 +115,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
       batteryKwh,
       paybackYears,
       co2Tons,
-      series,
+      monthlySeries,
+      annualSeries,
     };
   }, [maxBill, minBill, monthlyBill, profile, withBattery]);
 
@@ -123,11 +132,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
           {/* 1. Header + Profile Selector */}
           <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <Reveal>
-              <span className="inline-flex items-center rounded-full bg-[#F5AE00] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#042A47] sm:text-[11px]">
-                Calculadora Solar · Novo Hamburgo &amp; RS
-              </span>
-              <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:text-[2.55rem]">
-                Calcule em 10 segundos quanto você pode economizar por ano.
+              <h2 className="text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:text-[2.55rem]">
+                Calcule em 10 segundos quanto você pode economizar.
               </h2>
             </Reveal>
 
@@ -171,28 +177,52 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
             </div>
           </div>
 
-          {/* 2. Economia Anual MarketCard — RIGHT ABOVE slider on mobile, top-right on desktop */}
+          {/* 2. Economia Mensal + Anual MarketCards — RIGHT ABOVE slider on mobile, side-by-side on desktop */}
           <div className="order-2 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-end">
-            <div className="w-full aspect-[499/212] sm:aspect-[499/206] sm:min-h-[270px] lg:min-h-[325px]">
-              <MarketCard
-                theme="light"
-                data={calc.series}
-                index={billStep + 1}
-                interactive={false}
-                format={(v) => formatBRL(v)}
-                label={`Economia Anual Estimada · Conta ${formatBRL(monthlyBill)}/mês`}
-                deltaOverride={`-${calc.coveragePercent}%`}
-                deltaLabel="na conta anual de energia elétrica."
-                accent="#F5AE00"
-                cardColor="#F4ECE2"
-                textColor="#042A47"
-                lineColor="#D48400"
-                upColor="#F5AE00"
-                downColor="#D48400"
-                background="transparent"
-                fill={1}
-                font='"Host Grotesk Variable", "Inter Variable", system-ui, sans-serif'
-              />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5">
+              <div className="w-full aspect-[499/212]">
+                <MarketCard
+                  theme="light"
+                  data={calc.monthlySeries}
+                  index={billStep + 1}
+                  interactive={false}
+                  format={(v) => formatBRL(v)}
+                  label="Economia Mensal Estimada"
+                  deltaOverride={`-${calc.coveragePercent}%`}
+                  deltaLabel="por mês na conta de luz."
+                  accent="#F5AE00"
+                  cardColor="#F4ECE2"
+                  textColor="#042A47"
+                  lineColor="#D48400"
+                  upColor="#F5AE00"
+                  downColor="#D48400"
+                  background="transparent"
+                  fill={1}
+                  font='"Host Grotesk Variable", "Inter Variable", system-ui, sans-serif'
+                />
+              </div>
+
+              <div className="w-full aspect-[499/212]">
+                <MarketCard
+                  theme="light"
+                  data={calc.annualSeries}
+                  index={billStep + 1}
+                  interactive={false}
+                  format={(v) => formatBRL(v)}
+                  label="Economia Anual Estimada"
+                  deltaOverride={`-${calc.coveragePercent}%`}
+                  deltaLabel="acumulados em 12 meses."
+                  accent="#F5AE00"
+                  cardColor="#F4ECE2"
+                  textColor="#042A47"
+                  lineColor="#042A47"
+                  upColor="#F5AE00"
+                  downColor="#D48400"
+                  background="transparent"
+                  fill={1}
+                  font='"Host Grotesk Variable", "Inter Variable", system-ui, sans-serif'
+                />
+              </div>
             </div>
           </div>
 

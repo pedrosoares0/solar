@@ -75,6 +75,14 @@ const CHIP_SIZE = 11;
 const CHIP_H = 23;
 const CHIP_GAP = 27;
 
+const figSizeFor = (text: string) => {
+  const len = text.length;
+  if (len >= 10) return FIG_SIZE * 0.64;
+  if (len >= 8) return FIG_SIZE * 0.74;
+  if (len >= 7) return FIG_SIZE * 0.84;
+  return FIG_SIZE;
+};
+
 const GX = 18;
 const GY = 8;
 const GLOW_T = [
@@ -1082,7 +1090,7 @@ export function MarketCard({
   const left = (size.w - cw) / 2;
   const top = (size.h - ch) / 2;
   const labelPx = Math.max(11, LABEL_SIZE * s);
-  const figPx = FIG_SIZE * s;
+  const figPx = figSizeFor(figure) * s;
   const capPx = Math.max(11, CAP_SIZE * s);
   const capLh = capPx * (CAP_LH / CAP_SIZE);
   const chipPx = Math.max(11, CHIP_SIZE * s);
@@ -1336,8 +1344,9 @@ export function MarketCard({
         cap.style.opacity = String(easeOut(capIn));
         cap.style.transform = `translate3d(0, ${((1 - easeOut(capIn)) * 6 * s2).toFixed(2)}px, 0)`;
       }
-      const figFont = `500 ${(FIG_SIZE * s2).toFixed(3)}px ${L.font}`;
-      fig.setFont(figFont, FIG_SIZE * s2, FIG_TRACK * FIG_SIZE * s2);
+      const effFig = figSizeFor(L.figure) * s2;
+      const figFont = `500 ${effFig.toFixed(3)}px ${L.font}`;
+      fig.setFont(figFont, effFig, FIG_TRACK * effFig);
       fig.set(L.figure, reduced);
       fig.step(dt, reduced ? 1 : figIn, reduced);
       const chipPx2 = Math.max(11, CHIP_SIZE * s2);
@@ -1530,7 +1539,7 @@ export function MarketCard({
             boxShadow: isLight
               ? "inset 0 1px 0 rgba(255,255,255,0.65), 0 4px 12px -4px rgba(15,20,18,0.16)"
               : `inset 0 0 0 1px ${css(deltaRgb, 0.35)}`,
-            color: isLight ? "#FFFFFF" : css(deltaRgb, 1),
+            color: isLight ? css(tx, 1) : css(deltaRgb, 1),
             fontSize: chipPx,
             fontWeight: 600,
             pointerEvents: "none",
