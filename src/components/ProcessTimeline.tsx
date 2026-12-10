@@ -91,17 +91,17 @@ export function ProcessTimeline() {
     <section
       id="processo"
       ref={sectionRef}
-      className="relative border-y border-[#042A47]/15 bg-[#042A47] py-16 text-[#FCF7F2] sm:py-20 lg:py-24"
+      className="relative border-y border-[#042A47]/10 bg-[#F5AE00] py-16 text-[#042A47] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Column — compact vertical proportions so 100% fits cleanly above bottom edge */}
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
-              <h2 className="text-3xl font-medium tracking-tight text-white sm:text-[2.35rem] leading-[1.06]">
+              <h2 className="text-3xl font-medium tracking-tight text-[#042A47] sm:text-[2.35rem] leading-[1.06]">
                 Do primeiro estudo ao sistema gerando economia.
               </h2>
-              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-white/78 sm:block">
+              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#042A47]/80 sm:block">
                 Um processo claro, pontual e executado 100% pela nossa equipe
                 própria em Novo Hamburgo e todo o Rio Grande do Sul.
               </p>
@@ -175,8 +175,8 @@ export function ProcessTimeline() {
                     className={cn(
                       'relative flex cursor-pointer flex-col justify-between rounded-[24px] border p-6 transition-[background-color,border-color,opacity,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 lg:min-h-[36vh]',
                       isActive
-                        ? 'border-white/15 bg-[#FCF7F2] opacity-100 shadow-[0_24px_54px_-32px_rgba(0,0,0,0.38)]'
-                        : 'border-white/15 bg-[#FCF7F2]/22 opacity-60 hover:opacity-85'
+                        ? 'border-[#042A47]/12 bg-[#FCF7F2] opacity-100 shadow-[0_24px_54px_-32px_rgba(4,42,71,0.24)]'
+                        : 'border-[#042A47]/14 bg-[#FCF7F2]/42 opacity-60 hover:opacity-88'
                     )}
                   >
                     <div>
@@ -186,7 +186,7 @@ export function ProcessTimeline() {
                             'inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 font-mono text-xs font-semibold transition-colors duration-300',
                             isActive
                               ? 'bg-[#042A47] text-[#F5AE00]'
-                              : 'bg-white/20 text-white'
+                              : 'bg-[#042A47]/12 text-[#042A47]'
                           )}
                         >
                           {item.step}
@@ -197,40 +197,25 @@ export function ProcessTimeline() {
                         </span>
                       </div>
 
-                      <h3
-                        className={cn(
-                          'mt-5 font-display text-2xl font-medium tracking-tight sm:text-[1.75rem] leading-tight transition-colors',
-                          isActive ? 'text-[#042A47]' : 'text-white'
-                        )}
-                      >
+                      <h3 className="mt-5 font-display text-2xl font-medium tracking-tight text-[#042A47] sm:text-[1.75rem] leading-tight">
                         {item.title}
                       </h3>
 
-                      <p
-                        className={cn(
-                          'mt-2 max-w-[54ch] text-[14px] leading-[1.55] sm:mt-2.5 sm:text-[15px] sm:leading-[1.6] transition-colors',
-                          isActive ? 'text-[#2F3D35]' : 'text-white/80'
-                        )}
-                      >
+                      <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.55] text-[#22323D] sm:mt-2.5 sm:text-[15px] sm:leading-[1.6]">
                         {item.description}
                       </p>
                     </div>
 
                     <ul
                       className={cn(
-                        'mt-5 hidden space-y-2 border-t pt-4 transition-opacity duration-500 sm:block',
-                        isActive
-                          ? 'border-[#042A47]/10 opacity-100'
-                          : 'border-white/15 opacity-65'
+                        'mt-5 hidden space-y-2 border-t border-[#042A47]/10 pt-4 transition-opacity duration-500 sm:block',
+                        isActive ? 'opacity-100' : 'opacity-65'
                       )}
                     >
                       {visual.deliverables.map((d) => (
                         <li
                           key={d}
-                          className={cn(
-                            'flex items-center gap-2.5 text-[13.5px] font-medium',
-                            isActive ? 'text-[#18221D]' : 'text-white/88'
-                          )}
+                          className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#042A47]"
                         >
                           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5AE00] text-[#042A47]">
                             <Check weight="bold" className="h-3 w-3" />
