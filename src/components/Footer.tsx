@@ -160,18 +160,18 @@ export function Footer() {
         </div>
       </div>
 
-      {/* 2. Ultra-Clean Essential Contact Strip Below the Sky Banner */}
-      <div className="border-t border-[#E5DDD2] bg-[#FCF7F2]">
+      {/* 2. Sleek Dark Graphite Essential Contact Strip Below the Sky Banner */}
+      <div className="border-t border-white/[0.08] bg-[#151614] text-[#F5F2EB]">
         <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-6 sm:px-10 sm:py-5 lg:px-12">
           <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[#25312B] sm:gap-x-6 sm:text-[13.5px]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[#D2D6CE] sm:gap-x-6 sm:text-[13.5px]">
               <a
                 href={COMPANY.phoneHref}
-                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#111311]"
+                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#F2CE00]"
               >
                 <Phone
                   weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#C49B00]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#F2CE00]"
                 />
                 <span>{COMPANY.phone}</span>
               </a>
@@ -180,11 +180,11 @@ export function Footer() {
                 href={COMPANY.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#111311]"
+                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#F2CE00]"
               >
                 <InstagramLogo
                   weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#111311]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#F2CE00]"
                 />
                 <span>{COMPANY.instagramHandle}</span>
               </a>
@@ -195,9 +195,9 @@ export function Footer() {
                 href={COMPANY.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#C49B00]/55 active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/10 bg-[#1F211E] px-3 py-1.5 text-[11.5px] font-medium text-[#F5F2EB] transition-all hover:border-[#F2CE00]/55 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
-                <MapPin weight="fill" className="h-3.5 w-3.5 text-[#C49B00]" />
+                <MapPin weight="fill" className="h-3.5 w-3.5 text-[#F2CE00]" />
                 <span>Google Maps</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
@@ -205,11 +205,11 @@ export function Footer() {
                 href={COMPANY.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#F2CE00]/75 active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/10 bg-[#1F211E] px-3 py-1.5 text-[11.5px] font-medium text-[#F5F2EB] transition-all hover:border-[#F2CE00]/55 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
                 <WhatsappLogo
                   weight="fill"
-                  className="h-3.5 w-3.5 text-[#C49B00]"
+                  className="h-3.5 w-3.5 text-[#F2CE00]"
                 />
                 <span>WhatsApp</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
@@ -218,9 +218,9 @@ export function Footer() {
                 href={COMPANY.facebookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5DDD2] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#111311] shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(15,20,18,0.06)] transition-transform hover:border-[#111311]/35 active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/10 bg-[#1F211E] px-3 py-1.5 text-[11.5px] font-medium text-[#F5F2EB] transition-all hover:border-[#F2CE00]/55 active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
-                <FacebookLogo weight="fill" className="h-3.5 w-3.5 text-[#111311]" />
+                <FacebookLogo weight="fill" className="h-3.5 w-3.5 text-[#F2CE00]" />
                 <span>Facebook</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
