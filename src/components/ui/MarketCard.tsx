@@ -51,7 +51,7 @@ const DEFAULT_DATA = [
   12.05, 12.67, 12.83, 12.47, 11.78,
 ];
 
-const X0F = 0.44;
+const X0F = 0.5;
 const X1F = 1.01;
 const YTOPF = 0.42;
 const YBOTF = 0.88;
@@ -64,8 +64,8 @@ const BASE = 0.8555;
 const PAD_X = 26.5;
 const LABEL_SIZE = 15.5;
 const LABEL_BASE = 33;
-const FIG_SIZE = 68;
-const FIG_BASE = 128;
+const FIG_SIZE = 64;
+const FIG_BASE = 120;
 const FIG_TRACK = -0.025;
 const FIG_CURRENCY_KERN = 0.02;
 const CAP_SIZE = 12.2;
