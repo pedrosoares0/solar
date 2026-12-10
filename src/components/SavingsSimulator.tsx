@@ -190,6 +190,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 interactive={false}
                 format={(v) => formatBRL(v)}
                 label={`Economia Mensal Estimada · Conta ${formatBRL(monthlyBill)}/mês`}
+                prefixLabel="economia de"
                 deltaOverride={`-${calc.coveragePercent}%`}
                 deltaLabel="por mês na conta de luz."
                 accent="#F5AE00"
@@ -212,6 +213,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 interactive={false}
                 format={(v) => formatBRL(v)}
                 label="Economia Anual Estimada · 12 meses"
+                prefixLabel="economia de"
                 deltaOverride={`-${calc.coveragePercent}%`}
                 deltaLabel="acumulados em 1 ano."
                 accent="#F5AE00"

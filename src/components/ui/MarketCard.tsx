@@ -9,6 +9,7 @@ export interface MarketCardProps {
   value?: string;
   format?: (value: number) => string;
   label?: string;
+  prefixLabel?: string;
   deltaLabel?: string;
   deltaOverride?: string;
   deltaMode?: "previous" | "first";
@@ -65,7 +66,7 @@ const PAD_X = 26.5;
 const LABEL_SIZE = 15.5;
 const LABEL_BASE = 33;
 const FIG_SIZE = 64;
-const FIG_BASE = 120;
+const FIG_BASE = 128;
 const FIG_TRACK = -0.025;
 const FIG_CURRENCY_KERN = 0.02;
 const CAP_SIZE = 12.2;
@@ -943,6 +944,7 @@ export function MarketCard({
   value = "R$ 7.680",
   format,
   label = "Economia Anual",
+  prefixLabel,
   deltaLabel = "de redução na conta de luz.",
   deltaOverride,
   deltaMode = "previous",
@@ -1090,6 +1092,7 @@ export function MarketCard({
   const left = (size.w - cw) / 2;
   const top = (size.h - ch) / 2;
   const labelPx = Math.max(11, LABEL_SIZE * s);
+  const prefixPx = Math.max(10.5, 11.5 * s);
   const figPx = figSizeFor(figure) * s;
   const capPx = Math.max(11, CAP_SIZE * s);
   const capLh = capPx * (CAP_LH / CAP_SIZE);
@@ -1478,6 +1481,25 @@ export function MarketCard({
         >
           {label}
         </div>
+
+        {prefixLabel && (
+          <div
+            style={{
+              position: "absolute",
+              left: PAD_X * s,
+              top: figTop - prefixPx * 1.45,
+              fontSize: prefixPx,
+              lineHeight: "1em",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
+              color: css(tx, isLight ? 0.58 : 0.65),
+              whiteSpace: "nowrap",
+              pointerEvents: "none",
+            }}
+          >
+            {prefixLabel}
+          </div>
+        )}
 
         <div
           aria-hidden
