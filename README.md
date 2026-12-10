@@ -1,6 +1,6 @@
-# SpeedSun — Energias Renováveis (Castelo Branco)
+# Starlux Energia Solar — Novo Hamburgo & Rio Grande do Sul
 
-Landing page institucional e simulador de poupança energética para a **Speedsun – Energias Renováveis, Lda.** (Castelo Branco, Portugal).
+Landing page institucional e simulador de economia solar em Reais (`R$`) para a **Starlux Energia Solar** (*DP2 Indústria e Comércio de Equipamentos de Energia Solar Ltda.*, Novo Hamburgo – RS).
 
 ## Stack
 
@@ -14,12 +14,13 @@ Landing page institucional e simulador de poupança energética para a **Speedsu
 
 ```text
 ├── public/
-│   ├── logo-speedsun.webp        # Favicon e ícone da marca
+│   ├── favicon-starlux.webp      # Favicon e símbolo da marca
+│   ├── og-starlux.jpg            # Open Graph 1200x630 otimizado
 │   └── images/                   # Logo horizontal, fotografias e ilustrações
 ├── src/
-│   ├── components/               # Secções da landing page
+│   ├── components/               # Seções da landing page
 │   │   └── ui/                   # Primitivos reutilizáveis (MarketCard, FlexCarousel, BackToTopButton...)
-│   ├── data/speedsun.ts          # Dados institucionais, projetos, etapas e FAQs
+│   ├── data/starlux.ts           # Dados oficiais, cases reais, etapas e FAQs
 │   ├── lib/cn.ts                 # Utilitário de classes Tailwind
 │   ├── App.tsx
 │   ├── index.css

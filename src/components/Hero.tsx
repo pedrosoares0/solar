@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/starlux';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
 
 interface HeroProps {
@@ -123,12 +123,12 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05, ease: SNAPPY_EASE }}
-          className="inline-flex items-center gap-2 rounded-full bg-[#111513] p-[3px] pr-3.5 text-[12px] font-medium text-white shadow-[0_8px_24px_-10px_rgba(15,20,18,0.32)]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#042A47] p-[3px] pr-3.5 text-[12px] font-medium text-white shadow-[0_8px_24px_-10px_rgba(4,42,71,0.38)]"
         >
-          <span className="rounded-full bg-[#F57A23] px-2.5 py-[2px] text-[11.5px] font-semibold tracking-tight text-white">
-            Desde 2011
+          <span className="rounded-full bg-[#F5AE00] px-2.5 py-[2px] text-[11.5px] font-semibold tracking-tight text-[#042A47]">
+            100% 5★ Google
           </span>
-          <span className="text-white/90">Castelo Branco · Energias Renováveis</span>
+          <span className="text-white/90">Novo Hamburgo · RS · Equipe Própria</span>
         </motion.div>
 
         {/* 2. Pure Sculptural Host Grotesk Headline (2 tight lines) */}
@@ -136,14 +136,14 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
-          className="mt-6 text-[2.5rem] font-medium leading-[1.06] tracking-[-0.035em] text-[#0F1412] sm:text-[3.5rem] md:text-[4.25rem]"
+          className="mt-6 text-[2.5rem] font-medium leading-[1.06] tracking-[-0.035em] text-[#042A47] sm:text-[3.5rem] md:text-[4.25rem]"
         >
           Energia solar{' '}
-          <span className="inline-block bg-gradient-to-r from-[#F7401B] to-[#F57A23] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(247,64,27,0.42)]">
+          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(212,132,0,0.42)]">
             que move
           </span>
           <br />
-          <span className="inline-block bg-gradient-to-r from-[#F7401B] to-[#F57A23] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(247,64,27,0.42)]">
+          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pb-[0.04em] text-transparent drop-shadow-[0_10px_24px_rgba(212,132,0,0.42)]">
             o futuro
           </span>{' '}
           da sua casa
@@ -154,13 +154,13 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
-          className="mt-4 max-w-[500px] text-[14.5px] leading-[1.6] text-[#17211C]/75 sm:text-[15.5px]"
+          className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-[#17211C]/75 sm:text-[15.5px]"
         >
-          Soluções fotovoltaicas, baterias, minigeração e solar térmico em
-          Castelo Branco.
+          Projetos fotovoltaicos residenciais, empresariais e manutenção em Novo
+          Hamburgo e todo o RS.
           <span className="hidden sm:inline">
             {' '}
-            Reduza custos energéticos com autonomia real.
+            Equipe própria sem terceirização e economia real na conta de luz.
           </span>
         </motion.p>
 
@@ -190,7 +190,7 @@ export function Hero({ onOpenContact }: HeroProps) {
       >
         <img
           src="/images/casa.webp"
-          alt="Moradia contemporânea equipada com painéis solares fotovoltaicos SpeedSun"
+          alt="Residência contemporânea equipada com painéis solares fotovoltaicos Starlux Energia Solar"
           className="block w-full min-w-[130%] -translate-x-[11.5%] select-none object-cover object-bottom sm:min-w-full sm:translate-x-0"
         />
       </motion.div>

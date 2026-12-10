@@ -6,7 +6,7 @@
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
-  /* SpeedSun Brand Palette — Warm Architectural Tokens */
+  /* Starlux Energia Solar Palette — Warm Architectural Ivory + Navy & Solar Gold */
   --color-cream: #FCF7F2;
   --color-cream-deep: #F3EAE0;
   --color-cream-border: #E6DACB;
@@ -15,9 +15,9 @@
   --color-ink-soft: #3D4E45;
   --color-ink-muted: #65766C;
 
-  --color-brand-orange: #F57A23;
-  --color-brand-deep: #F7401B;
-  --color-brand-gold: #FFC200;
+  --color-brand-gold: #F5AE00;
+  --color-brand-amber: #D48400;
+  --color-brand-navy: #042A47;
 
   /* Easing tokens (Emil Kowalski custom curves) */
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -71,8 +71,8 @@ input[type="range"].solar-slider::-webkit-slider-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #131916;
-  border: 3.5px solid #F57A23;
+  background: #042A47;
+  border: 3.5px solid #F5AE00;
   box-shadow:
     0 6px 14px -3px rgba(15, 20, 18, 0.42),
     0 2px 4px rgba(15, 20, 18, 0.22),
@@ -105,8 +105,8 @@ input[type="range"].solar-slider::-moz-range-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #131916;
-  border: 3.5px solid #F57A23;
+  background: #042A47;
+  border: 3.5px solid #F5AE00;
   box-shadow:
     0 6px 14px -3px rgba(15, 20, 18, 0.42),
     0 2px 4px rgba(15, 20, 18, 0.22),

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { List, X } from '@phosphor-icons/react';
-import { COMPANY, NAV_LINKS } from '../data/speedsun';
+import { COMPANY, NAV_LINKS } from '../data/starlux';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -56,33 +56,33 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         <a
           href="#topo"
           className={cn(
-            'pointer-events-auto relative flex h-10 shrink-0 items-center rounded-[13px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F57A23] lg:h-7 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
+            'pointer-events-auto relative flex h-10 shrink-0 items-center rounded-[13px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5AE00] lg:h-7 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
             scrolled
               ? 'border border-white/90 bg-[#FCF7F2]/88 px-3 shadow-[0_8px_22px_-8px_rgba(15,20,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl'
               : 'border border-transparent bg-transparent px-0.5'
           )}
-          aria-label="SpeedSun — Página inicial"
+          aria-label="Starlux Energia Solar — Página inicial"
         >
-          <span className="relative flex h-[22px] items-center sm:h-[26px] lg:h-[28px]">
+          <span className="relative flex h-[26px] items-center sm:h-[30px] lg:h-[32px]">
             {/* Full-color logo (determines exact aspect width + appears on scroll) */}
             <img
-              src="/images/logo-speedsuntexto.webp"
-              alt="SpeedSun — Energias Renováveis"
+              src="/images/logo-starlux.webp"
+              alt="Starlux Energia Solar"
               className={cn(
                 'h-full w-auto object-contain transition-opacity duration-400',
                 scrolled ? 'opacity-100' : 'opacity-0'
               )}
             />
-            {/* Masked crisp black logo over Hero sky */}
+            {/* Masked crisp navy logo over Hero sky */}
             <span
               aria-hidden="true"
               className={cn(
-                'pointer-events-none absolute inset-0 bg-[#0F1412] transition-opacity duration-400',
+                'pointer-events-none absolute inset-0 bg-[#042A47] transition-opacity duration-400',
                 scrolled ? 'opacity-0' : 'opacity-100'
               )}
               style={{
-                maskImage: "url('/images/logo-speedsuntexto.webp')",
-                WebkitMaskImage: "url('/images/logo-speedsuntexto.webp')",
+                maskImage: "url('/images/logo-starlux.webp')",
+                WebkitMaskImage: "url('/images/logo-starlux.webp')",
                 maskSize: 'contain',
                 WebkitMaskSize: 'contain',
                 maskRepeat: 'no-repeat',
@@ -106,7 +106,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               <a
                 href={link.href}
                 className={cn(
-                  'rounded-lg px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F57A23]',
+                  'rounded-lg px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5AE00]',
                   scrolled
                     ? 'text-[#25312B]/80 hover:bg-[#0F1412]/[0.05] hover:text-[#0F1412]'
                     : 'text-[#0F1412]/80 hover:bg-white/30 hover:text-[#0F1412]'

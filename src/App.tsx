@@ -83,7 +83,11 @@ export default function App() {
 
   const handleApplySimulation = (summary: SimulationSummary) => {
     setSimulation(summary);
-    setSelectedService('Autoconsumo Solar 24h');
+    setSelectedService(
+      summary.profile === 'Empresa'
+        ? 'Energia Solar Empresarial'
+        : 'Energia Solar Residencial'
+    );
   };
 
   const handleClearContext = () => {

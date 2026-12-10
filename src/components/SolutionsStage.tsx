@@ -2,11 +2,11 @@ import { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  BatteryCharging,
+  Buildings,
   ChartLineUp,
   Gauge,
-  ThermometerHot,
-  Wind,
+  HouseLine,
+  ShieldCheck,
   Wrench,
 } from '@phosphor-icons/react';
 import { Reveal } from './ui/Primitives';
@@ -26,52 +26,52 @@ interface BenefitSolutionItem {
 
 const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   {
-    id: 'fotovoltaico',
-    title: 'Autoconsumo Solar Fotovoltaico',
+    id: 'residencial',
+    title: 'Energia Solar Residencial',
     description:
-      'Reduza até 75% na fatura elétrica com módulos monocristalinos Tier-1 e 25 anos de garantia de rendimento.',
+      'Projetos fotovoltaicos personalizados para reduzir até 90% da sua conta de luz, com acabamento limpo e retorno rápido.',
     image: '/images/service-fotovoltaico.jpg',
+    icon: HouseLine,
+  },
+  {
+    id: 'empresarial',
+    title: 'Energia Solar para Empresas & Indústrias',
+    description:
+      'Análise, engenharia, instalação e homologação sob medida para comércios, escolas e indústrias reduzirem custos fixos.',
+    image: '/images/project-industria.jpg',
+    icon: Buildings,
+  },
+  {
+    id: 'agronegocio',
+    title: 'Usinas Solares & Agronegócio',
+    description:
+      'Projetos de grande porte como a Granja Ovos Asi (350 módulos e 14.000 kWh/mês), garantindo alta produtividade no campo.',
+    image: '/images/project-moradia.jpg',
     icon: Gauge,
   },
   {
-    id: 'baterias',
-    title: 'Baterias & Autonomia 24h',
+    id: 'manutencao',
+    title: 'Manutenção & Limpeza de Painéis',
     description:
-      'Armazene o excedente solar diurno para alimentar a moradia à noite e integrar carregamento de veículos elétricos.',
-    image: '/images/project-moradia.jpg',
-    icon: BatteryCharging,
-  },
-  {
-    id: 'aerotermia',
-    title: 'Solar Térmico & Aerotermia',
-    description:
-      'Sistemas de termossifão, circulação forçada e bombas de calor para águas quentes sanitárias e aquecimento eficiente.',
-    image: '/images/service-aerotermia.jpg',
-    icon: ThermometerHot,
-  },
-  {
-    id: 'climatizacao',
-    title: 'Minigeração & Sistemas Off-Grid',
-    description:
-      'Unidades de pequena produção (UPP), sistemas isolados da rede e bombagem solar desenhados para empresas e agricultura.',
-    image: '/images/service-climatizacao.jpg',
-    icon: Wind,
+      'Limpeza técnica especializada e check-up completo de inversores, cabos, conexões e estrutura para máxima geração anual.',
+    image: '/images/about-engineering.jpg',
+    icon: Wrench,
   },
   {
     id: 'valorizacao',
-    title: 'Valorização do Imóvel & Classe A+',
+    title: 'Valorização do Imóvel & Financiamento',
     description:
-      'Imóveis eficientes e energeticamente autónomos elevam a certificação energética e o valor patrimonial.',
-    image: '/images/project-industria.jpg',
+      'Imóveis com geração própria valorizam na hora — e você pode financiar com parcelas próximas ao valor economizado na conta.',
+    image: '/images/service-aerotermia.jpg',
     icon: ChartLineUp,
   },
   {
-    id: 'manutencao',
-    title: 'Chave na Mão & Assistência Técnica',
+    id: 'suporte',
+    title: 'Equipe Própria & Aprovação Completa',
     description:
-      'Projeto técnico, licenciamento DGEG e manutenção preventiva assegurados pela nossa equipa desde 2011.',
-    image: '/images/about-engineering.jpg',
-    icon: Wrench,
+      'Sem terceirizações: engenharia própria da Starlux do primeiro contato à aprovação na concessionária e pós-instalação.',
+    image: '/images/service-climatizacao.jpg',
+    icon: ShieldCheck,
   },
 ];
 
@@ -86,12 +86,12 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="max-w-2xl text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
-            Engenharia solar para produzir e poupar com eficiência.
+            Engenharia solar para gerar economia real todos os meses.
           </h2>
           <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#4C5B53] sm:block">
-            Soluções completas de energia solar fotovoltaica, baterias,
-            minigeração e solar térmico dimensionadas pela SpeedSun em Castelo
-            Branco.
+            Soluções completas em energia solar residencial, empresarial, rural
+            e manutenção preventiva executadas pela equipe própria da Starlux no
+            Rio Grande do Sul.
           </p>
         </Reveal>
 
@@ -114,7 +114,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       onSelectService(item.title);
                     }}
                     className={cn(
-                      'group w-full rounded-[16px] bg-white px-5 py-3.5 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F57A23]',
+                      'group w-full rounded-[16px] bg-white px-5 py-3.5 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5AE00]',
                       isActive
                         ? 'shadow-[0_12px_28px_-20px_rgba(15,20,18,0.22)] ring-1 ring-[#0F1412]/8'
                         : 'hover:bg-[#FDFBF8]'
@@ -126,7 +126,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                           className={cn(
                             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
                             isActive
-                              ? 'bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
+                              ? 'bg-[#F5AE00] text-[#042A47] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)]'
                               : 'bg-transparent text-[#2B3730] group-hover:bg-[#F5EFE7]'
                           )}
                         >

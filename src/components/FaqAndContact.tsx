@@ -7,17 +7,17 @@ import {
   CheckCircle,
   Clock,
   Copy,
-  EnvelopeSimple,
+  HouseLine,
+  InstagramLogo,
   MapPin,
   Phone,
+  Plant,
   ShieldCheck,
   Sun,
-  Thermometer,
-  Wind,
   Wrench,
   X,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/starlux';
 import { PrimaryCta, Reveal, SNAPPY_EASE } from './ui/Primitives';
 import type { SimulationSummary } from './SavingsSimulator';
 import { cn } from '../lib/cn';
@@ -41,52 +41,54 @@ type FormStatus = 'idle' | 'submitting' | 'success';
 
 const SOLUTION_OPTIONS = [
   {
-    id: 'Autoconsumo Solar 24h',
-    label: 'Solar & Baterias',
-    icon: Sun,
+    id: 'Energia Solar Residencial',
+    label: 'Solar Residencial',
+    icon: HouseLine,
   },
   {
-    id: 'Solar Térmico & Aerotermia',
-    label: 'Solar Térmico',
-    icon: Thermometer,
-  },
-  {
-    id: 'Minigeração & Sistemas Off-Grid',
-    label: 'Off-Grid & Bombagem',
-    icon: Wind,
-  },
-  {
-    id: 'Projeto Empresarial / Minigeração',
-    label: 'Empresas / UPP',
+    id: 'Energia Solar Empresarial',
+    label: 'Empresas & Comércio',
     icon: Buildings,
   },
   {
-    id: 'Chave na Mão & Assistência Técnica',
-    label: 'Assistência',
+    id: 'Usinas Solares & Rural',
+    label: 'Rural & Usinas',
+    icon: Plant,
+  },
+  {
+    id: 'Manutenção & Limpeza de Painéis',
+    label: 'Manutenção & Limpeza',
     icon: Wrench,
+  },
+  {
+    id: 'Financiamento / Outros Assuntos',
+    label: 'Outros Assuntos',
+    icon: Sun,
   },
 ] as const;
 
 function resolveSolutionId(incoming: string | null): string {
-  if (!incoming) return 'Autoconsumo Solar 24h';
+  if (!incoming) return 'Energia Solar Residencial';
   const lower = incoming.toLowerCase();
+  if (lower.includes('rural') || lower.includes('granja') || lower.includes('agro') || lower.includes('usina')) {
+    return 'Usinas Solares & Rural';
+  }
   if (
     lower.includes('empresar') ||
+    lower.includes('comerc') ||
     lower.includes('indústr') ||
-    lower.includes('aves e reis')
+    lower.includes('instituc') ||
+    lower.includes('colégio')
   ) {
-    return 'Projeto Empresarial / Minigeração';
+    return 'Energia Solar Empresarial';
   }
-  if (lower.includes('aeroterm') || lower.includes('térmic')) {
-    return 'Solar Térmico & Aerotermia';
+  if (lower.includes('manuten') || lower.includes('limpeza') || lower.includes('check-up')) {
+    return 'Manutenção & Limpeza de Painéis';
   }
-  if (lower.includes('off-grid') || lower.includes('bombagem') || lower.includes('minigeração')) {
-    return 'Minigeração & Sistemas Off-Grid';
+  if (lower.includes('financ') || lower.includes('outro')) {
+    return 'Financiamento / Outros Assuntos';
   }
-  if (lower.includes('assistência') || lower.includes('manutenção')) {
-    return 'Chave na Mão & Assistência Técnica';
-  }
-  return 'Autoconsumo Solar 24h';
+  return 'Energia Solar Residencial';
 }
 
 export function FaqAndContact({
@@ -96,7 +98,7 @@ export function FaqAndContact({
 }: FaqAndContactProps) {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [showNotesMobile, setShowNotesMobile] = useState(false);
-  const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null);
+  const [copiedField, setCopiedField] = useState<'phone' | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>(
     {}
   );
@@ -105,11 +107,10 @@ export function FaqAndContact({
     phone: '',
     email: '',
     location: '',
-    service: 'Autoconsumo Solar 24h',
+    service: 'Energia Solar Residencial',
     message: '',
   });
 
-  // Sync interactive solution chip whenever user arrives from Solutions, Simulator, or Projects
   useEffect(() => {
     if (selectedService) {
       setValues((prev) => ({
@@ -119,26 +120,26 @@ export function FaqAndContact({
     }
   }, [selectedService]);
 
-  const handleCopy = (field: 'phone' | 'email', text: string) => {
+  const handleCopy = (text: string) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
-    setCopiedField(field);
+    setCopiedField('phone');
     window.setTimeout(() => {
-      setCopiedField((curr) => (curr === field ? null : curr));
+      setCopiedField((curr) => (curr === 'phone' ? null : curr));
     }, 1800);
   };
 
   const validate = (): boolean => {
     const nextErrors: Partial<Record<keyof FormValues, string>> = {};
     if (values.name.trim().length < 2) {
-      nextErrors.name = 'Indique o seu nome completo.';
+      nextErrors.name = 'Informe seu nome completo ou razão social.';
     }
-    if (values.phone.trim().length < 9) {
-      nextErrors.phone = 'Indique um contacto telefónico válido.';
+    if (values.phone.trim().length < 10) {
+      nextErrors.phone = 'Informe seu WhatsApp ou telefone com DDD.';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-      nextErrors.email = 'Indique um endereço de e-mail válido.';
+      nextErrors.email = 'Informe um endereço de e-mail válido.';
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -159,7 +160,7 @@ export function FaqAndContact({
       phone: '',
       email: '',
       location: '',
-      service: 'Autoconsumo Solar 24h',
+      service: 'Energia Solar Residencial',
       message: '',
     });
     setErrors({});
@@ -186,37 +187,40 @@ export function FaqAndContact({
           <div className="lg:col-span-5">
             <Reveal>
               <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl leading-[1.05]">
-                Peça o seu estudo solar gratuito em Castelo Branco.
+                Solicite seu orçamento gratuito em Novo Hamburgo e RS.
               </h2>
 
               <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.6] text-[#4C5B53] sm:mt-4 sm:text-[15.5px] sm:leading-[1.65]">
                 <span className="sm:hidden">
-                  Proposta técnica e financeira clara, sem compromisso.
+                  Proposta personalizada com nossa engenharia própria, sem
+                  compromisso.
                 </span>
                 <span className="hidden sm:inline">
-                  Avaliamos o seu perfil de consumo e enviamos uma proposta
-                  técnica e financeira clara — desenhada pela equipa SpeedSun em
-                  Castelo Branco, sem compromisso.
+                  Avaliamos o seu consumo de energia e enviamos uma proposta
+                  técnica e financeira clara pelo WhatsApp — preparada pela
+                  equipe própria da Starlux, sem compromisso.
                 </span>
               </p>
             </Reveal>
 
             {/* Framed Architectural Contact Channels Tray */}
             <div className="mt-8 rounded-[24px] border border-[#E9E1D6] bg-[#F3ECE3]/85 p-2 space-y-2">
-              {/* Direct Phone */}
-              <div className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(15,20,18,0.12)] transition-colors hover:border-[#D3C8BA]">
+              {/* Direct WhatsApp / Phone */}
+              <div className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(4,42,71,0.12)] transition-colors hover:border-[#D3C8BA]">
                 <a
-                  href={COMPANY.phoneHref}
+                  href={COMPANY.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex min-w-0 flex-1 items-center gap-3.5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1.5px_0_rgba(15,20,18,0.16)]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F5AE00] text-[#042A47] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-1.5px_0_rgba(145,84,0,0.22)]">
                     <Phone weight="fill" className="h-[18px] w-[18px]" />
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11.5px] font-medium text-[#65766C]">
-                      Linha direta Castelo Branco
+                      WhatsApp &amp; Telefone · RS
                     </div>
-                    <div className="font-mono text-[15px] font-semibold text-[#0F1412] tabular-nums">
+                    <div className="font-mono text-[15px] font-semibold text-[#042A47] tabular-nums">
                       {COMPANY.phone}
                     </div>
                   </div>
@@ -224,14 +228,14 @@ export function FaqAndContact({
 
                 <button
                   type="button"
-                  onClick={() => handleCopy('phone', COMPANY.phone)}
-                  aria-label="Copiar número de telefone"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#EAE2D8] bg-[#FCF7F2] px-2.5 py-1.5 text-[11.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#0F1412]/25 hover:text-[#0F1412]"
+                  onClick={() => handleCopy(COMPANY.phone)}
+                  aria-label="Copiar número de WhatsApp"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#EAE2D8] bg-[#FCF7F2] px-2.5 py-1.5 text-[11.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#042A47]/25 hover:text-[#042A47]"
                 >
                   {copiedField === 'phone' ? (
                     <>
-                      <Check weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
-                      <span className="text-[#0F1412]">Copiado</span>
+                      <Check weight="bold" className="h-3.5 w-3.5 text-[#D48400]" />
+                      <span className="text-[#042A47]">Copiado</span>
                     </>
                   ) : (
                     <>
@@ -242,59 +246,46 @@ export function FaqAndContact({
                 </button>
               </div>
 
-              {/* Technical Email */}
-              <div className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(15,20,18,0.12)] transition-colors hover:border-[#D3C8BA]">
-                <a
-                  href={COMPANY.emailHref}
-                  className="flex min-w-0 flex-1 items-center gap-3.5"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4ECE2] text-[#F57A23] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
-                    <EnvelopeSimple weight="fill" className="h-[18px] w-[18px]" />
+              {/* Official Instagram */}
+              <a
+                href={COMPANY.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(4,42,71,0.12)] transition-colors hover:border-[#D3C8BA]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4ECE2] text-[#042A47] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                    <InstagramLogo weight="fill" className="h-[18px] w-[18px]" />
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11.5px] font-medium text-[#65766C]">
-                      E-mail técnico
+                      Instagram oficial · Obras no RS
                     </div>
-                    <div className="truncate text-[14.5px] font-semibold text-[#0F1412]">
-                      {COMPANY.email}
+                    <div className="truncate text-[14.5px] font-semibold text-[#042A47]">
+                      {COMPANY.instagramHandle}
                     </div>
                   </div>
-                </a>
+                </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopy('email', COMPANY.email)}
-                  aria-label="Copiar endereço de e-mail"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#EAE2D8] bg-[#FCF7F2] px-2.5 py-1.5 text-[11.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#0F1412]/25 hover:text-[#0F1412]"
-                >
-                  {copiedField === 'email' ? (
-                    <>
-                      <Check weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
-                      <span className="text-[#0F1412]">Copiado</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy weight="regular" className="h-3.5 w-3.5" />
-                      <span>Copiar</span>
-                    </>
-                  )}
-                </button>
-              </div>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EAE2D8] bg-[#FCF7F2] text-[#4C5B53] transition-transform duration-200 group-hover:rotate-45 group-hover:border-[#042A47]/25 group-hover:text-[#042A47]">
+                  <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
+                </span>
+              </a>
 
-              {/* Castelo Branco Office / Google Maps */}
+              {/* Novo Hamburgo Office / Google Maps */}
               <a
                 href={COMPANY.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(15,20,18,0.12)] transition-colors hover:border-[#D3C8BA]"
+                className="group flex items-center justify-between gap-3 rounded-[17px] border border-[#EAE2D8]/80 bg-white p-3.5 shadow-[0_6px_18px_-14px_rgba(4,42,71,0.12)] transition-colors hover:border-[#D3C8BA]"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4ECE2] text-[#F7401B] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4ECE2] text-[#D48400] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
                     <MapPin weight="fill" className="h-[18px] w-[18px]" />
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11.5px] font-medium text-[#65766C]">
-                      Atendimento presencial · Castelo Branco
+                      Sede · Novo Hamburgo – RS
                     </div>
                     <div className="text-[13.5px] font-medium leading-snug text-[#0F1412]">
                       {COMPANY.address}, {COMPANY.postal}
@@ -302,7 +293,7 @@ export function FaqAndContact({
                   </div>
                 </div>
 
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EAE2D8] bg-[#FCF7F2] text-[#4C5B53] transition-transform duration-200 group-hover:rotate-45 group-hover:border-[#0F1412]/25 group-hover:text-[#0F1412]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EAE2D8] bg-[#FCF7F2] text-[#4C5B53] transition-transform duration-200 group-hover:rotate-45 group-hover:border-[#042A47]/25 group-hover:text-[#042A47]">
                   <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
                 </span>
               </a>
@@ -311,16 +302,16 @@ export function FaqAndContact({
             {/* Quiet Trust Reassurance Row (desktop) */}
             <div className="mt-5 hidden flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[12.5px] font-medium text-[#526259] sm:flex">
               <span className="inline-flex items-center gap-1.5">
-                <Check weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
-                Auditoria gratuita
+                <Check weight="bold" className="h-3.5 w-3.5 text-[#D48400]" />
+                Orçamento gratuito
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
-                Sem compromisso
+                <Check weight="bold" className="h-3.5 w-3.5 text-[#D48400]" />
+                Equipe própria
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock weight="bold" className="h-3.5 w-3.5 text-[#F7401B]" />
-                Seg–Sex · 09h–18h
+                <Clock weight="bold" className="h-3.5 w-3.5 text-[#D48400]" />
+                100% 5★ no Google
               </span>
             </div>
           </div>
@@ -328,7 +319,7 @@ export function FaqAndContact({
           {/* Right Framed Elevated Consultation Form (7 cols) */}
           <div className="lg:col-span-7">
             <div className="rounded-[24px] border border-[#E9E1D6] bg-[#F3ECE3]/85 p-1.5 sm:rounded-[30px] sm:p-3">
-              <div className="overflow-hidden rounded-[20px] border border-[#EAE2D8]/90 bg-white p-4 shadow-[0_24px_60px_-38px_rgba(15,20,18,0.16)] sm:rounded-[24px] sm:p-8 lg:p-9">
+              <div className="overflow-hidden rounded-[20px] border border-[#EAE2D8]/90 bg-white p-4 shadow-[0_24px_60px_-38px_rgba(4,42,71,0.16)] sm:rounded-[24px] sm:p-8 lg:p-9">
                 {/* Attached Simulator / Project Context Pill */}
                 <AnimatePresence>
                   {hasRichContext && status !== 'success' && (
@@ -336,15 +327,15 @@ export function FaqAndContact({
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-[#F57A23]/60 bg-[#F57A23]/12 px-3.5 py-2.5 text-xs text-[#3A1606] sm:mb-6 sm:px-4 sm:py-3"
+                      className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-[#F5AE00]/60 bg-[#F5AE00]/14 px-3.5 py-2.5 text-xs text-[#042A47] sm:mb-6 sm:px-4 sm:py-3"
                     >
                       <div>
                         <div className="font-semibold">
-                          Contexto anexado ao pedido:
+                          Simulação anexada ao pedido:
                         </div>
                         <div className="mt-0.5 font-mono text-[11px] sm:text-[11.5px]">
                           {simulation
-                            ? `${simulation.profile} · €${simulation.monthlyBill}/mês · ~${simulation.recommendedKwp.toFixed(1).replace('.', ',')} kWp ${simulation.withBattery ? '+ Bateria' : ''} (poupança ~€${simulation.annualSavings}/ano)`
+                            ? `${simulation.profile} · R$ ${simulation.monthlyBill.toLocaleString('pt-BR')}/mês · ~${simulation.recommendedKwp.toFixed(1).replace('.', ',')} kWp ${simulation.withBattery ? '+ Bateria' : ''} (economia ~R$ ${simulation.annualSavings.toLocaleString('pt-BR')}/ano)`
                             : selectedService}
                         </div>
                       </div>
@@ -352,7 +343,7 @@ export function FaqAndContact({
                         type="button"
                         onClick={onClearContext}
                         aria-label="Remover contexto anexado"
-                        className="rounded-full p-1 text-[#3A1606] transition-colors hover:bg-[#0F1412]/10"
+                        className="rounded-full p-1 text-[#042A47] transition-colors hover:bg-[#042A47]/10"
                       >
                         <X weight="bold" className="h-3.5 w-3.5" />
                       </button>
@@ -365,43 +356,45 @@ export function FaqAndContact({
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.4, ease: SNAPPY_EASE }}
-                    className="rounded-[20px] border border-[#F57A23]/45 bg-[#FFF8F3] p-7 text-center sm:p-9"
+                    className="rounded-[20px] border border-[#F5AE00]/50 bg-[#FFFBF2] p-7 text-center sm:p-9"
                   >
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F57A23] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45),0_10px_22px_-10px_rgba(247,64,27,0.35)]">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F5AE00] text-[#042A47] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.55),0_10px_22px_-10px_rgba(212,132,0,0.38)]">
                       <CheckCircle weight="fill" className="h-7 w-7" />
                     </div>
 
-                    <h3 className="mt-5 font-display text-2xl font-medium tracking-tight text-[#0F1412]">
-                      Pedido recebido com sucesso
+                    <h3 className="mt-5 font-display text-2xl font-medium tracking-tight text-[#042A47]">
+                      Obrigado pelo envio!
                     </h3>
 
                     <p className="mx-auto mt-2.5 max-w-[44ch] text-[14.5px] leading-relaxed text-[#4C5B53]">
-                      Obrigado,{' '}
-                      <strong className="font-semibold text-[#0F1412]">
+                      Recebemos seus dados,{' '}
+                      <strong className="font-semibold text-[#042A47]">
                         {values.name}
                       </strong>
-                      . A equipa técnica da SpeedSun em Castelo Branco vai
-                      analisar o seu pedido de{' '}
-                      <strong className="font-semibold text-[#0F1412]">
+                      . A equipe da Starlux Energia Solar vai analisar seu
+                      pedido de{' '}
+                      <strong className="font-semibold text-[#042A47]">
                         {selectedSolutionLabel}
                       </strong>{' '}
-                      e entrar em contacto dentro de 24h úteis.
+                      e entrar em contato através do seu WhatsApp.
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                       <button
                         type="button"
                         onClick={resetForm}
-                        className="rounded-[11px] border border-[#0F1412]/15 bg-white px-5 py-2.5 text-xs font-semibold text-[#0F1412] shadow-xs transition-colors hover:bg-[#F5EFE7]"
+                        className="rounded-[11px] border border-[#042A47]/15 bg-white px-5 py-2.5 text-xs font-semibold text-[#042A47] shadow-xs transition-colors hover:bg-[#F5EFE7]"
                       >
                         Enviar outro pedido
                       </button>
                       <a
-                        href={COMPANY.phoneHref}
-                        className="inline-flex items-center gap-1.5 rounded-[11px] bg-[#0F1412] px-5 py-2.5 text-xs font-semibold text-[#F57A23] transition-opacity hover:opacity-90"
+                        href={COMPANY.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-[11px] bg-[#042A47] px-5 py-2.5 text-xs font-semibold text-[#F5AE00] transition-opacity hover:opacity-90"
                       >
                         <Phone weight="fill" className="h-3.5 w-3.5" />
-                        Ligar agora ({COMPANY.phone})
+                        Chamar no WhatsApp ({COMPANY.phone})
                       </a>
                     </div>
                   </motion.div>
@@ -411,14 +404,14 @@ export function FaqAndContact({
                     noValidate
                     className="space-y-4 sm:space-y-5"
                   >
-                    {/* Step 1: Balanced 2-col grid on mobile, inline flex-wrap on desktop */}
+                    {/* Step 1: Solution Chips */}
                     <div>
                       <span className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62] sm:text-[11px]">
-                        1. Qual a solução que procura?
+                        1. Qual solução você procura?
                       </span>
                       <div
                         role="radiogroup"
-                        aria-label="Solução pretendida"
+                        aria-label="Solução desejada"
                         className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
                       >
                         {SOLUTION_OPTIONS.map((option, idx) => {
@@ -437,8 +430,8 @@ export function FaqAndContact({
                                 'inline-flex items-center justify-center gap-1.5 rounded-[12px] px-3 py-2.5 text-[12.5px] font-medium transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.97] sm:justify-start sm:gap-2 sm:rounded-[11px] sm:px-3.5 sm:py-2 sm:text-[13px]',
                                 idx === 0 && 'col-span-2 sm:col-span-1',
                                 active
-                                  ? 'border border-[#F57A23] bg-[#F57A23] font-semibold text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.4),inset_0_-1.5px_0_rgba(15,20,18,0.18),0_6px_14px_-8px_rgba(247,64,27,0.35)]'
-                                  : 'border border-[#E5DDD2] bg-[#FCF7F2] text-[#3F4E46] hover:border-[#CFC4B6] hover:bg-white hover:text-[#0F1412]'
+                                  ? 'border border-[#F5AE00] bg-[#F5AE00] font-semibold text-[#042A47] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.55),inset_0_-1.5px_0_rgba(145,84,0,0.22),0_6px_14px_-8px_rgba(212,132,0,0.35)]'
+                                  : 'border border-[#E5DDD2] bg-[#FCF7F2] text-[#3F4E46] hover:border-[#CFC4B6] hover:bg-white hover:text-[#042A47]'
                               )}
                             >
                               <Icon
@@ -454,7 +447,7 @@ export function FaqAndContact({
 
                     <div className="border-t border-[#F0E9DF] pt-4 sm:pt-5">
                       <span className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62] sm:text-[11px]">
-                        2. Os seus dados de contacto
+                        2. Seus dados para contato
                       </span>
 
                       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
@@ -463,8 +456,8 @@ export function FaqAndContact({
                             htmlFor="contact-name"
                             className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
-                            Nome completo{' '}
-                            <span className="text-[#F7401B]">*</span>
+                            Nome completo / Razão social{' '}
+                            <span className="text-[#D48400]">*</span>
                           </label>
                           <input
                             id="contact-name"
@@ -476,9 +469,9 @@ export function FaqAndContact({
                               if (errors.name)
                                 setErrors({ ...errors, name: undefined });
                             }}
-                            placeholder="Ex.: Rui Carvalho"
+                            placeholder="Ex.: Carlos Eduardo Silva"
                             className={cn(
-                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F57A23]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
+                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#042A47] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F5AE00]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
                               errors.name
                                 ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
                                 : 'border-[#E2D9CC]'
@@ -496,8 +489,8 @@ export function FaqAndContact({
                             htmlFor="contact-phone"
                             className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
-                            Telemóvel ou telefone{' '}
-                            <span className="text-[#F7401B]">*</span>
+                            WhatsApp / Telefone com DDD{' '}
+                            <span className="text-[#D48400]">*</span>
                           </label>
                           <input
                             id="contact-phone"
@@ -509,9 +502,9 @@ export function FaqAndContact({
                               if (errors.phone)
                                 setErrors({ ...errors, phone: undefined });
                             }}
-                            placeholder="+351 9XX XXX XXX"
+                            placeholder="(51) 9XXXX-XXXX"
                             className={cn(
-                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F57A23]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
+                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#042A47] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F5AE00]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
                               errors.phone
                                 ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
                                 : 'border-[#E2D9CC]'
@@ -531,7 +524,7 @@ export function FaqAndContact({
                             htmlFor="contact-email"
                             className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
-                            E-mail <span className="text-[#F7401B]">*</span>
+                            E-mail <span className="text-[#D48400]">*</span>
                           </label>
                           <input
                             id="contact-email"
@@ -543,9 +536,9 @@ export function FaqAndContact({
                               if (errors.email)
                                 setErrors({ ...errors, email: undefined });
                             }}
-                            placeholder="nome@exemplo.pt"
+                            placeholder="voce@exemplo.com.br"
                             className={cn(
-                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F57A23]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
+                              'w-full rounded-[13px] border bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#042A47] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F5AE00]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
                               errors.email
                                 ? 'border-[#C93B2B] focus:border-[#C93B2B] focus:ring-[#C93B2B]/20'
                                 : 'border-[#E2D9CC]'
@@ -563,7 +556,7 @@ export function FaqAndContact({
                             htmlFor="contact-location"
                             className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                           >
-                            Freguesia / Localidade{' '}
+                            Cidade{' '}
                             <span className="font-normal text-[#6B7A71]">
                               (opcional)
                             </span>
@@ -576,18 +569,17 @@ export function FaqAndContact({
                             onChange={(e) =>
                               setValues({ ...values, location: e.target.value })
                             }
-                            placeholder="Ex.: Castelo Branco, Alcains, Fundão"
-                            className="w-full rounded-[13px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F57A23]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
+                            placeholder="Ex.: Novo Hamburgo, São Leopoldo, Porto Alegre"
+                            className="w-full rounded-[13px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#042A47] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F5AE00]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
                           />
                         </div>
                       </div>
 
-                      {/* Optional notes: 1-tap expandable on mobile to keep the form light, always open on desktop */}
                       {!showNotesMobile && (
                         <button
                           type="button"
                           onClick={() => setShowNotesMobile(true)}
-                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#D8CEC0] bg-[#FCF7F2]/70 px-3.5 py-2 text-[12.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#0F1412]/25 hover:text-[#0F1412] sm:hidden"
+                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#D8CEC0] bg-[#FCF7F2]/70 px-3.5 py-2 text-[12.5px] font-medium text-[#4C5B53] transition-colors hover:border-[#042A47]/25 hover:text-[#042A47] sm:hidden"
                         >
                           <span>+ Adicionar detalhes do imóvel (opcional)</span>
                         </button>
@@ -603,7 +595,7 @@ export function FaqAndContact({
                           htmlFor="contact-message"
                           className="text-[12.5px] font-medium text-[#0F1412] sm:text-[13px]"
                         >
-                          Notas adicionais sobre o imóvel{' '}
+                          Detalhes adicionais sobre o imóvel{' '}
                           <span className="font-normal text-[#6B7A71]">
                             (opcional)
                           </span>
@@ -615,8 +607,8 @@ export function FaqAndContact({
                           onChange={(e) =>
                             setValues({ ...values, message: e.target.value })
                           }
-                          placeholder="Tipo de cobertura, fatura média ou objetivo energético."
-                          className="w-full resize-none rounded-[13px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#0F1412] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F57A23]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
+                          placeholder="Tipo de telhado, média da conta de luz ou necessidade de manutenção."
+                          className="w-full resize-none rounded-[13px] border border-[#E2D9CC] bg-[#FCF7F2]/75 px-3.5 py-2.5 text-[16px] text-[#0F1412] placeholder:text-[#7E8C84] shadow-[inset_0_1px_2px_rgba(15,20,18,0.04)] transition-[background-color,border-color,box-shadow] focus:border-[#042A47] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F5AE00]/30 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
                         />
                       </div>
                     </div>
@@ -626,7 +618,7 @@ export function FaqAndContact({
                         type="submit"
                         label={
                           status === 'submitting'
-                            ? 'A enviar pedido...'
+                            ? 'Enviando pedido...'
                             : COMPANY.ctaPrimary
                         }
                         variant="dark"
@@ -638,11 +630,11 @@ export function FaqAndContact({
                       <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[12px] text-[#65766C]">
                         <ShieldCheck
                           weight="fill"
-                          className="h-3.5 w-3.5 shrink-0 text-[#F7401B]"
+                          className="h-3.5 w-3.5 shrink-0 text-[#D48400]"
                         />
                         <span>
-                          Os seus dados são usados apenas para preparar o estudo
-                          técnico — zero spam.
+                          Seus dados são usados apenas para preparar sua
+                          proposta — zero spam.
                         </span>
                       </p>
                     </div>

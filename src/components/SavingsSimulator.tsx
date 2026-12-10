@@ -7,13 +7,13 @@ import {
   HouseLine,
   Sun,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/starlux';
 import { PrimaryCta, Reveal } from './ui/Primitives';
 import MarketCard from './ui/MarketCard';
 import { cn } from '../lib/cn';
 
 export interface SimulationSummary {
-  profile: 'Habitação' | 'Empresa';
+  profile: 'Residência' | 'Empresa';
   monthlyBill: number;
   withBattery: boolean;
   recommendedKwp: number;
@@ -26,34 +26,38 @@ interface SavingsSimulatorProps {
 
 const STEPS = 12;
 
-export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
-  const [profile, setProfile] = useState<'Habitação' | 'Empresa'>('Habitação');
-  const [billStep, setBillStep] = useState<number>(4);
-  const [withBattery, setWithBattery] = useState<boolean>(true);
+const formatBRL = (value: number) =>
+  `R$ ${Math.round(value).toLocaleString('pt-BR')}`;
 
-  const minBill = profile === 'Habitação' ? 60 : 250;
-  const maxBill = profile === 'Habitação' ? 420 : 2050;
+export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
+  const [profile, setProfile] = useState<'Residência' | 'Empresa'>('Residência');
+  const [billStep, setBillStep] = useState<number>(4);
+  const [withBattery, setWithBattery] = useState<boolean>(false);
+
+  const minBill = profile === 'Residência' ? 300 : 1500;
+  const maxBill = profile === 'Residência' ? 1800 : 12000;
 
   const monthlyBill = useMemo(() => {
     const raw = minBill + ((maxBill - minBill) * billStep) / STEPS;
-    return Math.round(raw / 5) * 5;
-  }, [billStep, minBill, maxBill]);
+    const roundUnit = profile === 'Residência' ? 25 : 50;
+    return Math.round(raw / roundUnit) * roundUnit;
+  }, [billStep, minBill, maxBill, profile]);
 
-  const handleProfileChange = (next: 'Habitação' | 'Empresa') => {
+  const handleProfileChange = (next: 'Residência' | 'Empresa') => {
     setProfile(next);
     setBillStep(4);
   };
 
   const calc = useMemo(() => {
-    const noBatteryRatio = profile === 'Habitação' ? 0.48 : 0.56;
-    const withBatteryRatio = profile === 'Habitação' ? 0.74 : 0.72;
+    const noBatteryRatio = profile === 'Residência' ? 0.8 : 0.82;
+    const withBatteryRatio = profile === 'Residência' ? 0.9 : 0.88;
     const coverageRatio = withBattery ? withBatteryRatio : noBatteryRatio;
 
     const savingsForBill = (bill: number) =>
       Math.round(bill * 12 * coverageRatio);
 
     const series: number[] = [];
-    const leadInBill = Math.max(30, minBill - (maxBill - minBill) / STEPS);
+    const leadInBill = Math.max(150, minBill - (maxBill - minBill) / STEPS);
     series.push(savingsForBill(leadInBill));
     for (let i = 0; i <= STEPS; i++) {
       const b = minBill + ((maxBill - minBill) * i) / STEPS;
@@ -64,31 +68,32 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
     const annualSavings = savingsForBill(monthlyBill);
     const estimatedNewMonthlyBill = Math.max(
-      12,
+      55,
       Math.round(monthlyBill * (1 - coverageRatio))
     );
-    const annualKwhOffset = annualSavings / 0.22;
+    // Average RS tariff (~R$ 0.88/kWh) and Rio Grande do Sul generation (~1.440 kWh/kWp/ano)
+    const annualKwhOffset = annualSavings / 0.88;
     const recommendedKwp = Math.max(
-      2.2,
-      Math.round((annualKwhOffset / 1480) * 2) / 2
+      2.5,
+      Math.round((annualKwhOffset / 1440) * 2) / 2
     );
-    const panelsCount = Math.max(4, Math.ceil((recommendedKwp * 1000) / 550));
+    const panelsCount = Math.max(5, Math.ceil((recommendedKwp * 1000) / 575));
     const suggestedBatteryKwh =
-      profile === 'Habitação'
-        ? recommendedKwp > 5
+      profile === 'Residência'
+        ? recommendedKwp > 7
           ? 10
           : 5
-        : Math.round(recommendedKwp * 1.2);
+        : Math.max(10, Math.round(recommendedKwp * 0.8));
     const batteryKwh = withBattery ? suggestedBatteryKwh : 0;
 
     const estimatedCost =
-      recommendedKwp * (profile === 'Habitação' ? 1150 : 920) +
-      batteryKwh * 480;
+      recommendedKwp * (profile === 'Residência' ? 2850 : 2450) +
+      batteryKwh * 2300;
     const paybackYears = Math.max(
-      2.8,
-      Math.min(7.5, Math.round((estimatedCost / annualSavings) * 10) / 10)
+      2.6,
+      Math.min(6.5, Math.round((estimatedCost / annualSavings) * 10) / 10)
     );
-    const co2Tons = Math.round((annualKwhOffset * 0.26) / 100) / 10;
+    const co2Tons = Math.round((annualKwhOffset * 0.14) / 100) / 10;
 
     return {
       coveragePercent: Math.round(coverageRatio * 100),
@@ -114,30 +119,26 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
       className="flex flex-col justify-center border-y border-[#E6DACB] bg-[#FCF7F2] py-12 sm:py-16 lg:min-h-[88dvh] lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
-        {/*
-          Mobile order: Header+Profile -> MarketCard (Poupança Anual) -> Slider -> Compact Battery -> Summary+CTA
-          Desktop (lg) 12-col grid: Left (Header+Profile / Slider / Battery) | Right (MarketCard / Summary+CTA)
-        */}
         <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-4">
           {/* 1. Header + Profile Selector */}
           <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <Reveal>
-              <span className="inline-flex items-center rounded-full bg-[#F57A23] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white sm:text-[11px]">
-                Simulador · Castelo Branco
+              <span className="inline-flex items-center rounded-full bg-[#F5AE00] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#042A47] sm:text-[11px]">
+                Calculadora Solar · Novo Hamburgo &amp; RS
               </span>
               <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:text-[2.55rem]">
-                Calcule em 10 segundos quanto pode poupar por ano.
+                Calcule em 10 segundos quanto você pode economizar por ano.
               </h2>
             </Reveal>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 lg:mt-5 lg:block">
               <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62] sm:text-[11px]">
-                1. Tipo de consumo
+                1. Tipo de imóvel
               </div>
               <div className="inline-flex rounded-full border border-[#E5DDD2] bg-[#F4ECE2] p-1 lg:mt-2">
-                {(['Habitação', 'Empresa'] as const).map((item) => {
+                {(['Residência', 'Empresa'] as const).map((item) => {
                   const active = profile === item;
-                  const Icon = item === 'Habitação' ? HouseLine : Buildings;
+                  const Icon = item === 'Residência' ? HouseLine : Buildings;
                   return (
                     <button
                       key={item}
@@ -146,8 +147,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                       className={cn(
                         'relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors sm:gap-2 sm:px-4 sm:py-2 sm:text-[13px]',
                         active
-                          ? 'text-[#0F1412]'
-                          : 'text-[#5A6A61] hover:text-[#0F1412]'
+                          ? 'text-[#042A47]'
+                          : 'text-[#5A6A61] hover:text-[#042A47]'
                       )}
                     >
                       {active && (
@@ -158,7 +159,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                             duration: 0.45,
                             bounce: 0.16,
                           }}
-                          className="absolute inset-0 rounded-full bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_3px_10px_-3px_rgba(15,20,18,0.14)]"
+                          className="absolute inset-0 rounded-full bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_3px_10px_-3px_rgba(4,42,71,0.14)]"
                         />
                       )}
                       <Icon weight="fill" className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -170,7 +171,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
             </div>
           </div>
 
-          {/* 2. Poupança Anual MarketCard — RIGHT ABOVE slider on mobile, top-right on desktop */}
+          {/* 2. Economia Anual MarketCard — RIGHT ABOVE slider on mobile, top-right on desktop */}
           <div className="order-2 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-end">
             <div className="w-full aspect-[499/212] sm:aspect-[499/206] sm:min-h-[270px] lg:min-h-[325px]">
               <MarketCard
@@ -178,16 +179,16 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 data={calc.series}
                 index={billStep + 1}
                 interactive={false}
-                format={(v) => `€${Math.round(v).toLocaleString('pt-PT')}`}
-                label={`Poupança Anual Estimada · Fatura €${monthlyBill}/mês`}
+                format={(v) => formatBRL(v)}
+                label={`Economia Anual Estimada · Conta ${formatBRL(monthlyBill)}/mês`}
                 deltaOverride={`-${calc.coveragePercent}%`}
-                deltaLabel="na fatura anual de eletricidade."
-                accent="#F57A23"
+                deltaLabel="na conta anual de energia elétrica."
+                accent="#F5AE00"
                 cardColor="#F4ECE2"
-                textColor="#0F1412"
-                lineColor="#F7401B"
-                upColor="#F57A23"
-                downColor="#F7401B"
+                textColor="#042A47"
+                lineColor="#D48400"
+                upColor="#F5AE00"
+                downColor="#D48400"
                 background="transparent"
                 fill={1}
                 font='"Host Grotesk Variable", "Inter Variable", system-ui, sans-serif'
@@ -195,22 +196,22 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
             </div>
           </div>
 
-          {/* 3. Monthly Electricity Bill Slider — right beneath Poupança Anual on mobile */}
-          <div className="order-3 rounded-[18px] border border-[#E5DDD2] bg-white p-4 shadow-[0_14px_34px_-26px_rgba(15,20,18,0.14)] sm:rounded-[20px] sm:p-5 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-end">
+          {/* 3. Monthly Electricity Bill Slider */}
+          <div className="order-3 rounded-[18px] border border-[#E5DDD2] bg-white p-4 shadow-[0_14px_34px_-26px_rgba(4,42,71,0.14)] sm:rounded-[20px] sm:p-5 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-end">
             <div className="flex items-baseline justify-between gap-2">
               <div>
                 <label
                   htmlFor="monthly-bill-slider"
                   className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#5B6B62] sm:text-[11px]"
                 >
-                  2. Fatura mensal atual
+                  2. Valor médio da conta de luz
                 </label>
                 <p className="mt-0.5 hidden text-xs text-[#6B7A71] sm:block">
-                  Arraste para o valor médio que paga hoje à comercializadora
+                  Arraste para o valor que você paga hoje à concessionária
                 </p>
               </div>
-              <span className="shrink-0 font-mono text-2xl font-semibold text-[#0F1412] tabular-nums sm:text-3xl">
-                €{monthlyBill}
+              <span className="shrink-0 font-mono text-2xl font-semibold text-[#042A47] tabular-nums sm:text-3xl">
+                {formatBRL(monthlyBill)}
                 <span className="text-xs font-normal text-[#6B7A71]">/mês</span>
               </span>
             </div>
@@ -218,9 +219,9 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
             <div className="relative mt-3.5 flex h-7 items-center sm:mt-4">
               {/* Soft-3D Recessed Groove Track */}
               <div className="pointer-events-none absolute inset-x-0 top-1/2 h-3.5 -translate-y-1/2 overflow-hidden rounded-full border border-[#DDD2C4] bg-[#EAE0D4] shadow-[inset_0_2px_4px_rgba(15,20,18,0.16),inset_0_-1px_0_rgba(255,255,255,0.92),0_1px_0_rgba(255,255,255,0.85)]">
-                {/* Beveled #F57A23 Active 3D Fill */}
+                {/* Beveled #F5AE00 Active 3D Fill */}
                 <div
-                  className="h-full rounded-full bg-[#F57A23] shadow-[inset_0_2px_0_rgba(255,255,255,0.45),inset_0_-2px_0_rgba(15,20,18,0.18)]"
+                  className="h-full rounded-full bg-[#F5AE00] shadow-[inset_0_2px_0_rgba(255,255,255,0.55),inset_0_-2px_0_rgba(150,90,0,0.22)]"
                   style={{ width: `${sliderProgress}%` }}
                 />
               </div>
@@ -237,13 +238,13 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
             </div>
 
             <div className="mt-1.5 flex justify-between font-mono text-[10.5px] text-[#7D8C83] tabular-nums sm:mt-2 sm:text-[11px]">
-              <span>€{minBill}/mês</span>
-              <span>€{Math.round((minBill + maxBill) / 2)}/mês</span>
-              <span>€{maxBill}/mês</span>
+              <span>{formatBRL(minBill)}/mês</span>
+              <span>{formatBRL(Math.round((minBill + maxBill) / 2))}/mês</span>
+              <span>{formatBRL(maxBill)}/mês</span>
             </div>
           </div>
 
-          {/* 4. Simplified, Compact Lithium Battery Toggle */}
+          {/* 4. Optional Hybrid Battery Backup Toggle */}
           <div className="order-4 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:self-start">
             <button
               type="button"
@@ -253,7 +254,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
               className={cn(
                 'flex w-full items-center justify-between gap-3 rounded-[16px] border px-3.5 py-3 text-left transition-[background-color,border-color,box-shadow] duration-200 sm:rounded-[18px] sm:px-4 sm:py-3.5',
                 withBattery
-                  ? 'border-[#0F1412]/14 bg-white shadow-[0_10px_26px_-22px_rgba(15,20,18,0.18)]'
+                  ? 'border-[#042A47]/16 bg-white shadow-[0_10px_26px_-22px_rgba(4,42,71,0.18)]'
                   : 'border-[#E5DDD2] bg-[#F4ECE2]/75 hover:bg-white'
               )}
             >
@@ -262,7 +263,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                   className={cn(
                     'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors',
                     withBattery
-                      ? 'bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
+                      ? 'bg-[#F5AE00] text-[#042A47] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)]'
                       : 'bg-[#E8DFD3] text-[#4C5B53]'
                   )}
                 >
@@ -276,23 +277,23 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-[12.5px] font-semibold text-[#0F1412] sm:text-[13px]">
-                      Bateria de Lítio ({calc.suggestedBatteryKwh} kWh)
+                      Sistema Híbrido + Bateria ({calc.suggestedBatteryKwh} kWh)
                     </span>
                     <span
                       className={cn(
                         'rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold',
                         withBattery
-                          ? 'bg-[#F57A23] text-white'
+                          ? 'bg-[#F5AE00] text-[#042A47]'
                           : 'bg-[#E8DFD3] text-[#4C5B53]'
                       )}
                     >
-                      {withBattery ? 'Dia + Noite' : 'Só Dia'}
+                      {withBattery ? 'Com Backup' : 'On-Grid'}
                     </span>
                   </div>
                   <p className="mt-0.5 text-[11.5px] leading-snug text-[#5B6B62] sm:text-[12px]">
                     {withBattery
-                      ? `Guarda energia solar para a noite (${calc.noBatteryPercent}% → ${calc.withBatteryPercent}% poupança).`
-                      : `Ative para armazenar excedente noturno (+${calc.withBatteryPercent - calc.noBatteryPercent}% poupança).`}
+                      ? `Energia garantida em quedas de luz e até ${calc.withBatteryPercent}% de economia.`
+                      : `Ative para incluir reserva de energia em quedas da rede (${calc.noBatteryPercent}% → ${calc.withBatteryPercent}%).`}
                   </p>
                 </div>
               </div>
@@ -302,14 +303,14 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 aria-hidden="true"
                 className={cn(
                   'flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 shadow-[inset_0_1.5px_2px_rgba(15,20,18,0.16)] transition-colors duration-200',
-                  withBattery ? 'bg-[#F57A23]' : 'bg-[#D6CDC1]'
+                  withBattery ? 'bg-[#F5AE00]' : 'bg-[#D6CDC1]'
                 )}
               >
                 <motion.span
                   layout
                   transition={{ type: 'spring', stiffness: 500, damping: 32 }}
                   className={cn(
-                    'h-5 w-5 rounded-full bg-[#0F1412]',
+                    'h-5 w-5 rounded-full bg-[#042A47]',
                     withBattery ? 'ml-auto' : 'ml-0'
                   )}
                 />
@@ -320,39 +321,39 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
           {/* 5. Compact Before/After Breakdown + CTA */}
           <div className="order-5 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-3 lg:self-start">
             <div className="grid grid-cols-2 gap-3 rounded-[18px] border border-[#E5DDD2] bg-white p-4 sm:grid-cols-3 sm:divide-x sm:divide-[#EFE7DC] sm:rounded-[20px] sm:p-5">
-              {/* Full-width top strip on mobile for instant before->after clarity */}
+              {/* Full-width top strip on mobile */}
               <div className="col-span-2 flex items-center justify-between gap-2 border-b border-[#EFE7DC] pb-3 sm:col-span-1 sm:block sm:border-b-0 sm:pr-4 sm:pb-0">
                 <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#65766C] sm:text-[11px]">
-                  Fatura estimada
+                  Conta estimada
                 </div>
-                <div className="flex items-center gap-1.5 font-mono text-[14.5px] font-semibold tabular-nums sm:mt-1.5 sm:gap-2 sm:text-base">
+                <div className="flex items-center gap-1.5 font-mono text-[14px] font-semibold tabular-nums sm:mt-1.5 sm:gap-2 sm:text-[15px]">
                   <span className="text-[#87948C] line-through">
-                    €{monthlyBill}
+                    {formatBRL(monthlyBill)}
                   </span>
                   <ArrowRight
                     weight="bold"
-                    className="h-3.5 w-3.5 text-[#F7401B]"
+                    className="h-3.5 w-3.5 text-[#D48400]"
                   />
-                  <span className="rounded-md bg-[#F57A23] px-2 py-0.5 text-white">
-                    ~€{calc.estimatedNewMonthlyBill}/mês
+                  <span className="rounded-md bg-[#F5AE00] px-2 py-0.5 text-[#042A47]">
+                    ~{formatBRL(calc.estimatedNewMonthlyBill)}
                   </span>
                 </div>
               </div>
 
               <div className="sm:px-4">
                 <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#65766C] sm:text-[11px]">
-                  Sistema sugerido
+                  Sistema estimado
                 </div>
-                <div className="mt-1 font-mono text-[14px] font-semibold text-[#0F1412] tabular-nums sm:mt-1.5 sm:text-[15px]">
+                <div className="mt-1 font-mono text-[14px] font-semibold text-[#042A47] tabular-nums sm:mt-1.5 sm:text-[15px]">
                   {calc.recommendedKwp.toFixed(1).replace('.', ',')} kWp{' '}
                   <span className="text-[11px] font-normal text-[#5B6B62] sm:text-xs">
-                    (~{calc.panelsCount} painéis)
+                    (~{calc.panelsCount} módulos)
                   </span>
                 </div>
                 <div className="mt-0.5 text-[11.5px] text-[#65766C] sm:text-xs">
                   {withBattery
                     ? `+ Bateria ${calc.batteryKwh} kWh`
-                    : 'Preparado p/ bateria'}
+                    : 'Conectado à rede (On-Grid)'}
                 </div>
               </div>
 
@@ -360,7 +361,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#65766C] sm:text-[11px]">
                   Retorno &amp; CO₂
                 </div>
-                <div className="mt-1 font-mono text-[14px] font-semibold text-[#0F1412] tabular-nums sm:mt-1.5 sm:text-[15px]">
+                <div className="mt-1 font-mono text-[14px] font-semibold text-[#042A47] tabular-nums sm:mt-1.5 sm:text-[15px]">
                   ~{calc.paybackYears.toFixed(1).replace('.', ',')} anos
                 </div>
                 <div className="mt-0.5 text-[11.5px] text-[#65766C] sm:text-xs">
@@ -371,8 +372,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
             <div className="mt-3.5 flex flex-col gap-3 px-0.5 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:px-1">
               <p className="text-[11.5px] text-[#65766C] sm:text-xs">
-                Valores indicativos para a irradiação de Castelo Branco —
-                confirmados em auditoria técnica gratuita.
+                Estimativa para irradiação solar no Rio Grande do Sul —
+                confirmada pela engenharia Starlux sem compromisso.
               </p>
 
               <PrimaryCta

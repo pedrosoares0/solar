@@ -4,36 +4,36 @@ import {
   ShieldCheck,
   Wrench,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/speedsun';
+import { COMPANY } from '../data/starlux';
 import { Reveal, SNAPPY_EASE } from './ui/Primitives';
 
 const PILLARS = [
   {
     icon: Certificate,
-    title: 'Equipa especializada desde 2011',
+    title: 'Equipe própria, sem terceirização',
     detail:
-      'Mais de 15 anos em projetos fotovoltaicos, autoconsumo, minigeração e solar térmico executados com rigor próprio.',
-    meta: 'NIF 509 968 350 · DGEG',
+      'Time próprio de engenharia e instalação do projeto à montagem final — pontualidade, organização e padrão técnico em cada obra.',
+    meta: 'CNPJ 32.246.667/0001-65',
     illustration: '/images/battery-storage.png',
-    illustrationAlt: 'Ilustração técnica de equipa certificada a instalar painéis solares',
+    illustrationAlt: 'Ilustração técnica de equipe própria de engenharia e instalação solar',
   },
   {
     icon: ShieldCheck,
-    title: 'Equipamentos de longa duração',
+    title: '100% avaliações 5 estrelas no Google',
     detail:
-      'Selecionamos apenas módulos fotovoltaicos, inversores híbridos, baterias e sistemas solares térmicos Tier-1 com garantia real.',
-    meta: 'Garantia até 25 anos',
+      'Mais de 150 clientes satisfeitos no Rio Grande do Sul, com aprovação unânime pela qualidade dos materiais e melhor custo-benefício.',
+    meta: '150+ Clientes 5★',
     illustration: '/images/commercial-solar.png',
-    illustrationAlt: 'Ilustração técnica de módulos fotovoltaicos de elevada durabilidade',
+    illustrationAlt: 'Ilustração técnica de painéis solares de alta durabilidade',
   },
   {
     icon: Wrench,
-    title: 'Assistência próxima na região',
+    title: 'Compromisso e suporte total no RS',
     detail:
-      'Delegação em Castelo Branco e sede em Pinhel para resposta rápida, manutenção preventiva e acompanhamento pós-venda direto.',
-    meta: 'Castelo Branco & Beira Interior',
+      'Sede em Novo Hamburgo com atendimento personalizado do orçamento à aprovação na concessionária, além de limpeza e check-up pós-instalação.',
+    meta: 'Novo Hamburgo & RS',
     illustration: '/images/monitoring.png',
-    illustrationAlt: 'Ilustração técnica de monitorização e acompanhamento técnico residente',
+    illustrationAlt: 'Ilustração técnica de monitoramento e suporte contínuo',
   },
 ] as const;
 
@@ -48,24 +48,24 @@ export function AboutAndTestimonials() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <Reveal className="lg:col-span-7">
             <h2 className="text-3xl font-medium tracking-tight text-[#0F1412] sm:text-5xl lg:text-[3.35rem] leading-[1.05]">
-              Raízes na Beira Interior, rigor técnico em cada telhado.
+              Raízes em Novo Hamburgo, excelência em cada telhado do RS.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-[14.5px] leading-[1.6] text-[#4C5B53] sm:text-[16.5px] sm:leading-[1.68]">
               <span className="sm:hidden">
-                Desde 2011 na Beira Interior, executamos soluções solares
-                inovadoras, rápidas e sustentáveis para habitações e empresas.
+                Sediada em Novo Hamburgo – RS, entregamos projetos solares com
+                equipe própria, sem terceirização e 100% avaliações 5 estrelas.
               </span>
               <span className="hidden sm:inline">
-                Constituída em 2011, a{' '}
+                Sediada em Novo Hamburgo – RS, a{' '}
                 <strong className="font-semibold text-[#0F1412]">
-                  {COMPANY.legalName}
+                  {COMPANY.brand}
                 </strong>{' '}
-                atua em Castelo Branco e em toda a Beira Interior com uma missão
-                clara: executar com rigor, rapidez e qualidade soluções de
-                energias renováveis economicamente e ambientalmente sustentáveis.
+                leva soluções eficientes, renováveis e lucrativas para
+                residências, comércios, escolas e indústrias — com equipe
+                própria, tecnologia de ponta e aprovação máxima no Google.
               </span>
             </p>
           </Reveal>
@@ -91,7 +91,7 @@ export function AboutAndTestimonials() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#F57A23] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1.5px_0_rgba(15,20,18,0.16)]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#F5AE00] text-[#042A47] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-1.5px_0_rgba(145,84,0,0.22)]">
                         <Icon weight="bold" className="h-[18px] w-[18px]" />
                       </span>
                       <span className="font-mono text-[11px] font-medium text-[#7A8880]">

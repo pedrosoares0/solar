@@ -1,6 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios — adapted with warm beige & orange surface support for SpeedSun.
+// Market Card by Louis Studios — adapted with warm beige & solar gold surface support for Starlux Energia Solar.
 
 import * as React from "react";
 
@@ -932,23 +932,23 @@ function fmtDelta(d: number) {
 
 export function MarketCard({
   data = DEFAULT_DATA,
-  value = "€1.332",
+  value = "R$ 7.680",
   format,
-  label = "Poupança Anual",
-  deltaLabel = "de redução na fatura.",
+  label = "Economia Anual",
+  deltaLabel = "de redução na conta de luz.",
   deltaOverride,
   deltaMode = "previous",
-  deltaWords = { up: "de poupança", down: "de variação", flat: "estável" },
+  deltaWords = { up: "de economia", down: "de variação", flat: "estável" },
   index,
   defaultIndex,
   onIndexChange,
   onHoverChange,
-  accent = "#F57A23",
+  accent = "#F5AE00",
   cardColor = "#F4ECE2",
-  textColor = "#0F1412",
-  lineColor = "#F7401B",
-  downColor = "#F7401B",
-  upColor = "#F57A23",
+  textColor = "#042A47",
+  lineColor = "#D48400",
+  downColor = "#D48400",
+  upColor = "#F5AE00",
   background = "transparent",
   theme = "light",
   fill = 1,

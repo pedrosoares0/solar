@@ -1484,7 +1484,7 @@ export default function FlexCarousel({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Galeria SpeedSun em Castelo Branco"
+      aria-label="Galeria Starlux Energia Solar em Novo Hamburgo e Rio Grande do Sul"
       tabIndex={0}
     >
       {captions && current && revealed && (
