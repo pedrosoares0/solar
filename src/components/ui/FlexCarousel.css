@@ -25,7 +25,7 @@
 }
 
 .flex-carousel:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(229, 184, 59, 0.45);
+  box-shadow: inset 0 0 0 2px rgba(242, 183, 5, 0.55);
 }
 
 .flex-carousel__caption {
@@ -40,7 +40,7 @@
   padding: 0 16px;
   pointer-events: none;
   text-align: center;
-  color: #f5f2eb;
+  color: #ffffff;
   animation: flex-carousel-reveal 900ms ease both;
 }
 
@@ -61,7 +61,7 @@
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 400;
-  color: #9fa49c;
+  color: #94a6bf;
   margin-top: 2px;
 }
 
@@ -73,7 +73,7 @@
   font-size: 11.5px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: #e5b83b;
+  color: #f2b705;
   margin-top: 4px;
   transition: opacity 400ms ease;
 }

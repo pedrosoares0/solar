@@ -1,6 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios — adapted with obsidian & brushed metallic gold surface support for W Upper Energy.
+// Market Card by Louis Studios — adapted with dark navy & gold yellow surface support for Sunnyclouds Energias Renováveis.
 
 import * as React from "react";
 
@@ -334,11 +334,11 @@ class Field {
         this.lut[i * 3 + 2] = c[2];
       }
     } else {
-      // Silky brushed-gold ambient glow on dark obsidian: preserves high-contrast white text
-      // and dissolves completely into `card` so there is never a harsh vertical edge.
-      const deepGold = mixRgb(card, accent, 0.36);
-      const warmMid = mixRgb(card, accent, 0.21);
-      const softFade = mixRgb(card, accent, 0.08);
+      // Controlled gold-yellow ambient wash on dark navy: preserves crisp white text
+      // and dissolves smoothly into `card` with zero harsh vertical edge.
+      const deepGold = mixRgb(card, accent, 0.3);
+      const warmMid = mixRgb(card, accent, 0.16);
+      const softFade = mixRgb(card, accent, 0.06);
       const stops: RGB[] = [deepGold, warmMid, softFade, card];
       for (let i = 0; i < N; i++) {
         const f = (i / (N - 1)) * (stops.length - 1);
@@ -891,24 +891,24 @@ function fmtDelta(d: number) {
 
 export function MarketCard({
   data = DEFAULT_DATA,
-  value = "R$ 7.680",
+  value = "1.800 €",
   format,
-  label = "Economia Anual",
+  label = "Poupança Anual",
   prefixLabel,
-  deltaLabel = "de redução na conta de luz.",
+  deltaLabel = "de redução na fatura elétrica.",
   deltaOverride,
   deltaMode = "previous",
-  deltaWords = { up: "de economia", down: "de variação", flat: "estável" },
+  deltaWords = { up: "de poupança", down: "de variação", flat: "estável" },
   index,
   defaultIndex,
   onIndexChange,
   onHoverChange,
-  accent = "#E5B83B",
-  cardColor = "#161815",
-  textColor = "#F5F2EB",
-  lineColor = "#E5B83B",
-  downColor = "#B88616",
-  upColor = "#E5B83B",
+  accent = "#F2B705",
+  cardColor = "#11223B",
+  textColor = "#FFFFFF",
+  lineColor = "#F2B705",
+  downColor = "#D9A100",
+  upColor = "#F2B705",
   background = "transparent",
   theme = "dark",
   fill = 1,

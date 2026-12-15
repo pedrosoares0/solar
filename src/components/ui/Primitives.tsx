@@ -97,8 +97,8 @@ interface PrimaryCtaProps {
 }
 
 /**
- * Tactile Soft-3D architectural CTA button with concentric rounded-rectangle geometry,
- * layered specular bevels, and crisp physical press response.
+ * Crisp architectural CTA button — matte dark navy, crisp white, or solid gold yellow
+ * with zero heavy glow or soft blur halos.
  */
 export function PrimaryCta({
   label,
@@ -111,32 +111,28 @@ export function PrimaryCta({
   disabled = false,
 }: PrimaryCtaProps) {
   const styles = cn(
-    'group inline-flex items-center justify-between gap-3 rounded-[11px] font-display font-semibold tracking-[-0.01em] whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B83B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C0B] disabled:opacity-60 disabled:pointer-events-none',
+    'group inline-flex items-center justify-between gap-3 rounded-[11px] font-display font-semibold tracking-[-0.01em] whitespace-nowrap transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1628] disabled:opacity-60 disabled:pointer-events-none',
     size === 'sm' && 'pl-3.5 pr-1.5 py-1.5 text-[13.5px]',
     size === 'md' && 'pl-4 pr-1.5 py-1.5 text-[14.5px]',
     size === 'lg' && 'pl-5 pr-2 py-2 text-[15px]',
     variant === 'dark' &&
-      'bg-[#131412] text-[#F5F2EB] border border-[#E5B83B]/30 shadow-[inset_0_1px_0_rgba(252,224,139,0.22),inset_0_-2px_0_rgba(0,0,0,0.6),0_12px_28px_-10px_rgba(0,0,0,0.65)] hover:border-[#E5B83B]/65 hover:bg-[#1A1C19]',
+      'bg-[#0A1628] text-white border border-white/15 shadow-sm hover:bg-[#142947]',
     variant === 'glass' &&
-      'border border-white/20 bg-white/10 text-[#F5F2EB] backdrop-blur-xl hover:bg-white/15',
+      'border border-white/20 bg-white/10 text-white backdrop-blur-xl hover:bg-white/15',
     variant === 'light' &&
-      'border border-[#E5B83B]/30 bg-[#F5F2EB] text-[#0B0C0B] hover:bg-white',
+      'border border-[#0A1628]/15 bg-white text-[#0A1628] shadow-sm hover:bg-[#F4F7FB]',
     variant === 'solar' &&
-      'bg-gradient-to-r from-[#D4A024] via-[#F2CE63] to-[#E5B83B] text-[#0B0C0B] border border-[#FCE08B]/75 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.65),inset_0_-2px_0_rgba(128,88,8,0.38),0_14px_34px_-10px_rgba(229,184,59,0.48),0_2px_8px_rgba(0,0,0,0.28)] hover:brightness-105 hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75),0_18px_40px_-8px_rgba(229,184,59,0.58)]',
+      'bg-[#F2B705] text-[#0A1628] border border-[#D9A100] shadow-sm hover:bg-[#E5AC00]',
     className
   );
 
   const badgeStyles = cn(
     'flex items-center justify-center rounded-[7px] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
     size === 'sm' ? 'h-7 w-7' : 'h-8 w-8',
-    variant === 'dark' &&
-      'bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]',
-    variant === 'glass' &&
-      'bg-[#E5B83B] text-[#0B0C0B]',
-    variant === 'light' &&
-      'bg-[#0B0C0B] text-[#E5B83B]',
-    variant === 'solar' &&
-      'bg-[#0B0C0B] text-[#F2CE63] shadow-[inset_0_1px_0_rgba(252,224,139,0.25)]'
+    variant === 'dark' && 'bg-[#F2B705] text-[#0A1628]',
+    variant === 'glass' && 'bg-[#F2B705] text-[#0A1628]',
+    variant === 'light' && 'bg-[#0A1628] text-[#F2B705]',
+    variant === 'solar' && 'bg-[#0A1628] text-[#F2B705]'
   );
 
   const content = (

@@ -84,9 +84,11 @@ export default function App() {
   const handleApplySimulation = (summary: SimulationSummary) => {
     setSimulation(summary);
     setSelectedService(
-      summary.profile === 'Empresa'
-        ? 'Empresas & BIPV'
-        : 'Energia Solar Residencial / Rural'
+      summary.withBattery
+        ? 'Sistemas Híbridos & Baterias'
+        : summary.profile === 'Empresa'
+        ? 'Instalações Elétricas & Solar Empresarial'
+        : 'Autoconsumo Solar Fotovoltaico'
     );
   };
 
@@ -97,7 +99,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0B0C0B] text-[#F5F2EB]">
+      <div className="min-h-screen bg-[#0A1628] text-white">
         <Navbar onOpenContact={() => {}} />
 
         <main>

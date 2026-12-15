@@ -1,6 +1,6 @@
-# W Upper Energy — Energia Solar Fotovoltaica e Geradores (Camaquã – RS)
+# Sunnyclouds Energias Renováveis — Energia Solar e Instalações DGEG (Almada, Portugal)
 
-Landing page arrojada (Preto Obsidiana + Dourado Metálico + *Space Grotesk*) e simulador de economia em Reais (`R$`) para a **W Upper Energy** (*W. de A. da Costa W. Upper Energy*, Camaquã – RS).
+Landing page arquitetónica (Azul Marinho `#0A1628` + Branco Limpo `#FFFFFF` / `#F4F7FB` + Amarelo Dourado `#F2B705` + *Space Grotesk*) e simulador de poupança em Euros (`€`) para a **Sunnyclouds Energias Renováveis, Unipessoal, Lda.** (Pragal, Almada — Margem Sul & Grande Lisboa).
 
 ## Stack
 
@@ -14,12 +14,12 @@ Landing page arrojada (Preto Obsidiana + Dourado Metálico + *Space Grotesk*) e 
 
 ```text
 ├── public/
-│   ├── favicon-upper.svg         # Favicon metálico dourado da marca
+│   ├── favicon-sunnyclouds.svg   # Favicon monograma SC em azul marinho e amarelo dourado
 │   └── images/                   # Fotografias e ilustrações técnicas
 ├── src/
-│   ├── components/               # Seções dark-luxury da landing page
-│   │   └── ui/                   # UpperEnergyLogo, MarketCard, FlexCarousel, Primitives...
-│   ├── data/upperenergy.ts       # Dados oficiais, obra real, etapas e FAQs
+│   ├── components/               # Secções alternadas azul marinho e branco limpo
+│   │   └── ui/                   # SunnycloudsLogo, MarketCard, FlexCarousel, Primitives...
+│   ├── data/sunnyclouds.ts       # Dados verificados, serviços PT-PT, etapas e FAQs
 │   ├── lib/cn.ts                 # Utilitário de classes Tailwind
 │   ├── App.tsx
 │   ├── index.css

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0A1628" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" stroke="#F2B705" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- Architectural solar bar accent -->
+  <rect x="12" y="13" width="40" height="4" rx="2" fill="#F2B705" />
+  <!-- Crisp SC monogram -->
+  <text
+    x="32"
+    y="45"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="'Space Grotesk', system-ui, -apple-system, sans-serif"
+    font-size="27"
+    font-weight="700"
+    letter-spacing="-1.5"
+  >
+    SC
+  </text>
+  <rect x="12" y="51" width="16" height="2.5" rx="1.25" fill="#F2B705" />
+</svg>

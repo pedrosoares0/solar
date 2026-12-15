@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/sunnyclouds';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
 
 interface HeroProps {
@@ -24,7 +24,7 @@ export function Hero({ onOpenContact }: HeroProps) {
     <section
       id="topo"
       ref={sectionRef}
-      className="relative flex w-full flex-col justify-between overflow-x-clip overflow-y-hidden bg-[#0B0C0B]"
+      className="relative flex w-full flex-col justify-between overflow-x-clip overflow-y-hidden bg-[#0A1628]"
     >
       {/* Extended Sky Backdrop (ceu2.webp) with fine photographic grainy texture */}
       <motion.div
@@ -38,10 +38,10 @@ export function Hero({ onOpenContact }: HeroProps) {
           className="h-full w-full object-cover object-top"
         />
         {/* Crisp analog film grain overlay over ceu2.webp */}
-        <div className="sky-grain absolute inset-0 opacity-[0.26] mix-blend-overlay" />
-        <div className="sky-grain absolute inset-0 opacity-[0.10] mix-blend-multiply" />
+        <div className="sky-grain absolute inset-0 opacity-[0.24] mix-blend-overlay" />
+        <div className="sky-grain absolute inset-0 opacity-[0.08] mix-blend-multiply" />
 
-        {/* Subtle GPU-composited diagonal morning sunlight & optical flare from top-left */}
+        {/* Subtle GPU-composited diagonal morning sunlight from top-left */}
         <div className="animate-sun-drift pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen">
           <svg
             viewBox="0 0 1440 960"
@@ -50,34 +50,29 @@ export function Hero({ onOpenContact }: HeroProps) {
             aria-hidden="true"
           >
             <defs>
-              {/* Soft warm sun origin bloom */}
               <radialGradient id="hero-sun-core" cx="4%" cy="-2%" r="46%">
                 <stop offset="0%" stopColor="#FFFDF4" stopOpacity="0.82" />
-                <stop offset="28%" stopColor="#FFF3CE" stopOpacity="0.42" />
-                <stop offset="62%" stopColor="#FFE7A8" stopOpacity="0.11" />
+                <stop offset="28%" stopColor="#FFF3CE" stopOpacity="0.4" />
+                <stop offset="62%" stopColor="#FFE7A8" stopOpacity="0.1" />
                 <stop offset="100%" stopColor="#FFE7A8" stopOpacity="0" />
               </radialGradient>
 
-              {/* Soft optical shaft falloff — smooth on all edges with zero filter blur cost */}
               <radialGradient id="hero-ray-soft" cx="24%" cy="50%" r="76%">
-                <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.45" />
-                <stop offset="45%" stopColor="#FFF6D8" stopOpacity="0.18" />
+                <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.42" />
+                <stop offset="45%" stopColor="#FFF6D8" stopOpacity="0.16" />
                 <stop offset="80%" stopColor="#FFF6D8" stopOpacity="0.04" />
                 <stop offset="100%" stopColor="#FFF6D8" stopOpacity="0" />
               </radialGradient>
 
-              {/* Soft optical bokeh flare */}
               <radialGradient id="hero-flare-dot" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
-                <stop offset="55%" stopColor="#FFF4D1" stopOpacity="0.12" />
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.3" />
+                <stop offset="55%" stopColor="#FFF4D1" stopOpacity="0.1" />
                 <stop offset="100%" stopColor="#FFF4D1" stopOpacity="0" />
               </radialGradient>
             </defs>
 
-            {/* Warm upper-left sun bloom */}
             <rect width="1440" height="960" fill="url(#hero-sun-core)" />
 
-            {/* Soft-feathered diagonal sunlight beams descending toward the solar roof */}
             <ellipse
               cx="310"
               cy="220"
@@ -85,7 +80,7 @@ export function Hero({ onOpenContact }: HeroProps) {
               ry="135"
               transform="rotate(34 310 220)"
               fill="url(#hero-ray-soft)"
-              opacity="0.72"
+              opacity="0.7"
             />
             <ellipse
               cx="235"
@@ -94,7 +89,7 @@ export function Hero({ onOpenContact }: HeroProps) {
               ry="62"
               transform="rotate(38 235 170)"
               fill="url(#hero-ray-soft)"
-              opacity="0.6"
+              opacity="0.58"
             />
             <ellipse
               cx="275"
@@ -103,65 +98,61 @@ export function Hero({ onOpenContact }: HeroProps) {
               ry="48"
               transform="rotate(28 275 135)"
               fill="url(#hero-ray-soft)"
-              opacity="0.5"
+              opacity="0.48"
             />
 
-            {/* Whisper-subtle optical lens flare circles along the diagonal axis */}
-            <circle cx="290" cy="215" r="56" fill="url(#hero-flare-dot)" opacity="0.52" />
-            <circle cx="430" cy="322" r="24" fill="url(#hero-flare-dot)" opacity="0.58" />
+            <circle cx="290" cy="215" r="56" fill="url(#hero-flare-dot)" opacity="0.48" />
+            <circle cx="430" cy="322" r="24" fill="url(#hero-flare-dot)" opacity="0.52" />
           </svg>
         </div>
       </motion.div>
 
-      {/* Clean Minimalist Sky Stage — calibrated so the solar roofline & upper facade peek inside 100dvh */}
+      {/* Clean Minimalist Sky Stage — calibrated so the solar roofline & top facade peek inside 100dvh */}
       <motion.div
         style={{ y: copyY, opacity: copyOpacity }}
-        className="relative z-10 mx-auto flex min-h-[65dvh] w-full max-w-[780px] flex-col items-center justify-center px-5 pt-28 pb-10 text-center sm:min-h-[68dvh] sm:pt-32 sm:pb-12 md:min-h-[70dvh]"
+        className="relative z-10 mx-auto flex min-h-[65dvh] w-full max-w-[820px] flex-col items-center justify-center px-5 pt-28 pb-10 text-center sm:min-h-[68dvh] sm:pt-32 sm:pb-12 md:min-h-[70dvh]"
       >
-        {/* 1. Compact Solaris-style Dual-Tone Pill */}
+        {/* Clean Architectural Location Line (zero pill clutter) */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05, ease: SNAPPY_EASE }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/45 bg-[#0B0C0B] p-[3px] pr-3.5 text-[12px] font-medium text-[#F5F2EB] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.42)]"
+          className="inline-flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0A1628]/85 sm:text-[11.5px]"
         >
-          <span className="rounded-full bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] px-2.5 py-[2px] font-mono text-[11px] font-bold uppercase tracking-tight text-[#0B0C0B]">
-            Camaquã · RS
-          </span>
-          <span className="font-display text-white/92">Solar Fotovoltaica &amp; Geradores</span>
+          <span className="h-[2px] w-6 bg-[#D9A100]" aria-hidden="true" />
+          <span>Almada · Margem Sul &amp; Grande Lisboa</span>
+          <span className="h-[2px] w-6 bg-[#D9A100]" aria-hidden="true" />
         </motion.div>
 
-        {/* 2. Bold Kinetic Space Grotesk Headline */}
+        {/* Bold Architectural Space Grotesk Headline — crisp matte dark navy + solid gold highlight */}
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
-          className="mt-6 text-[2.55rem] font-bold leading-[1.03] tracking-[-0.04em] text-[#0B0C0B] sm:text-[3.65rem] md:text-[4.45rem]"
+          className="mt-5 text-[2.5rem] font-bold leading-[1.03] tracking-[-0.04em] text-[#0A1628] sm:text-[3.65rem] md:text-[4.45rem]"
         >
-          A energia solar{' '}
-          <span className="animate-gold-shimmer inline-block bg-gradient-to-r from-[#9E6D08] via-[#E5B83B] to-[#9E6D08] bg-clip-text pb-[0.04em] text-transparent">
-            de alta potência
-          </span>
+          Energia solar com{' '}
+          <span className="text-[#C48F00]">rigor elétrico</span>
           <br />
-          para a sua vida
+          para a sua moradia
         </motion.h1>
 
-        {/* 3. Bold Direct Subtext */}
+        {/* Direct PT-PT Subtext */}
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
-          className="mt-4 max-w-[540px] text-[14.5px] leading-[1.6] text-[#111311]/78 sm:text-[15.5px]"
+          className="mt-4 max-w-[560px] text-[14.5px] leading-[1.6] text-[#0A1628]/80 sm:text-[15.5px]"
         >
-          Projetos fotovoltaicos, estruturas de solo, geradores e arquitetura
-          BIPV em Camaquã e Costa Doce.
+          Autoconsumo fotovoltaico, sistemas híbridos com baterias e instalações
+          elétricas certificadas DGEG em Almada e Grande Lisboa.
           <span className="hidden sm:inline">
             {' '}
-            Autonomia real, engenharia industrial e máxima performance.
+            Poupança real na fatura com acompanhamento técnico direto.
           </span>
         </motion.p>
 
-        {/* 4. Single Focused Primary CTA */}
+        {/* Single Focused Primary CTA */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -187,7 +178,7 @@ export function Hero({ onOpenContact }: HeroProps) {
       >
         <img
           src="/images/casa.webp"
-          alt="Residência contemporânea equipada com energia solar fotovoltaica W Upper Energy"
+          alt="Moradia contemporânea equipada com energia solar fotovoltaica Sunnyclouds Energias Renováveis"
           className="block w-full min-w-[130%] -translate-x-[11.5%] select-none object-cover object-bottom sm:min-w-full sm:translate-x-0"
         />
       </motion.div>

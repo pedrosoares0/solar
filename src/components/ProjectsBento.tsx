@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
-import { PROJECTS, type ProjectCase } from '../data/upperenergy';
+import { PROJECTS, type ProjectCase } from '../data/sunnyclouds';
 import { Reveal } from './ui/Primitives';
 
-const GROUND = '#0B0C0B';
+const GROUND = '#F4F7FB';
 const ENTER = 0.74;
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -20,9 +20,9 @@ const ACCENT_BY_CATEGORY: Record<
   ProjectCase['category'],
   { bg: string; icon: string }
 > = {
-  'Estrutura Solo': { bg: '#E5B83B', icon: '#0B0C0B' },
-  'Geradores & Autonomia': { bg: '#E5B83B', icon: '#0B0C0B' },
-  'Empresarial & BIPV': { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Moradias & Autoconsumo': { bg: '#F2B705', icon: '#0A1628' },
+  'Híbrido & Baterias': { bg: '#F2B705', icon: '#0A1628' },
+  'Empresas & DGEG': { bg: '#F2B705', icon: '#0A1628' },
 };
 
 interface ProjectsBentoProps {
@@ -62,7 +62,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
     const update = () => {
       rafId = 0;
       const rect = deck.getBoundingClientRect();
-      // Skip DOM writes completely when section is far offscreen
       if (rect.bottom < -stageH || rect.top > stageH * 1.5) return;
 
       const v = clamp01((stickyTop - rect.top) / scrollableH);
@@ -76,7 +75,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
 
         const a = arrived(i, v, count);
 
-        // Cull offscreen cards below the viewport so the GPU doesn't composite them
         if (a <= 0.001) {
           cardEl.style.visibility = 'hidden';
           cardEl.style.transform = `translate3d(0, ${stageH}px, 0)`;
@@ -103,11 +101,10 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
         const rx = -(1 - a) * 22 + above * 4;
         const sc = 0.92 + 0.08 * a - above * 0.042;
 
-        // Single GPU-composited transform matrix per card (no blur, no backdrop-filter)
         cardEl.style.transform = `perspective(1800px) translate3d(0, ${yPx.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
 
         if (dimEl) {
-          const d = above * 0.28;
+          const d = above * 0.24;
           dimEl.style.opacity = d > 0.004 ? d.toFixed(3) : '0';
         }
       }
@@ -140,26 +137,25 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
   return (
     <section
       id="projetos"
-      className="relative bg-[#0B0C0B] pt-12 pb-6 text-[#F5F2EB] sm:pt-24 sm:pb-8"
-      aria-label="Projetos e obras da W Upper Energy em Camaquã e Rio Grande do Sul"
+      className="relative bg-[#F4F7FB] pt-12 pb-6 text-[#0A1628] sm:pt-24 sm:pb-8"
+      aria-label="Soluções e projetos Sunnyclouds em Almada, Margem Sul e Grande Lisboa"
     >
       {/* Clean Editorial Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
         <div className="flex flex-col gap-3.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
-            <h2 className="text-[1.75rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.06] sm:text-[2.75rem] sm:leading-[1.04]">
-              Obras de{' '}
-              <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                alta potência
-              </span>{' '}
-              em solo, telhado e indústria.
+            <h2 className="text-[1.75rem] font-bold tracking-tight text-[#0A1628] leading-[1.06] sm:text-[2.75rem] sm:leading-[1.04]">
+              Projetos de{' '}
+              <span className="text-[#C48F00]">autoconsumo</span> em moradias,
+              baterias e empresas.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="hidden max-w-md sm:block md:text-right">
-            <p className="text-[14px] leading-relaxed text-[#9FA49C] sm:text-[14.5px]">
-              Role para explorar nossas frentes de engenharia: estruturas de
-              solo, geradores, sistemas híbridos, BIPV e montagem industrial.
+            <p className="text-[14px] leading-relaxed text-[#475569] sm:text-[14.5px]">
+              Deslize para explorar as nossas frentes técnicas em Almada,
+              Margem Sul e Grande Lisboa — sempre com certificação elétrica
+              DGEG.
             </p>
           </Reveal>
         </div>
@@ -188,7 +184,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
               }}
             >
               <div
-                className="relative overflow-hidden rounded-[24px] border border-[#E5B83B]/20 shadow-[0_26px_60px_-24px_rgba(0,0,0,0.85)] sm:rounded-[26px]"
+                className="relative overflow-hidden rounded-[24px] border border-[#0A1628]/12 shadow-[0_24px_50px_-24px_rgba(10,22,40,0.3)] sm:rounded-[26px]"
                 style={{ background: GROUND }}
               >
                 {/* Full-bleed architectural project photography */}
@@ -200,10 +196,10 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   className="block h-[64svh] max-h-[510px] min-h-[400px] w-full object-cover object-center sm:aspect-[16/9] sm:h-auto sm:max-h-none sm:min-h-0"
                 />
 
-                {/* Mobile-only subtle legibility vignette so pure white text pops without any box */}
+                {/* Mobile-only subtle legibility vignette so pure white text pops cleanly */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[54%] bg-[#070807]/68 sm:hidden"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[54%] bg-[#0A1628]/72 sm:hidden"
                   style={{
                     maskImage:
                       'linear-gradient(to top, black 0%, rgba(0,0,0,0.78) 54%, transparent 100%)',
@@ -212,30 +208,30 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   }}
                 />
 
-                {/* Bottom-Left Copy: pure white text over photo on mobile, dark obsidian card on desktop */}
-                <div className="absolute right-4 bottom-[74px] left-4 z-10 p-0 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:rounded-[20px] sm:border sm:border-[#E5B83B]/25 sm:bg-[#121311]/94 sm:p-6 sm:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.8)] lg:max-w-[46%]">
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)] sm:text-[#B3B8B0] sm:drop-shadow-none">
+                {/* Bottom-Left Copy: pure white over photo on mobile, crisp white card on desktop */}
+                <div className="absolute right-4 bottom-[74px] left-4 z-10 p-0 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:rounded-[20px] sm:border sm:border-[#0A1628]/10 sm:bg-white/95 sm:p-6 sm:shadow-[0_14px_30px_-16px_rgba(10,22,40,0.28)] lg:max-w-[46%]">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 sm:text-[#475569]">
                     <MapPin
                       weight="fill"
-                      className="h-3.5 w-3.5 text-[#E5B83B]"
+                      className="h-3.5 w-3.5 text-[#F2B705] sm:text-[#C48F00]"
                     />
                     <span>{project.location}</span>
                   </div>
 
-                  <h3 className="mt-1 font-display text-[21px] font-bold tracking-tight text-white leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:mt-2 sm:text-[23px] sm:text-[#F5F2EB] sm:drop-shadow-none lg:text-[26px]">
+                  <h3 className="mt-1 font-display text-[21px] font-bold tracking-tight text-white leading-[1.14] sm:mt-2 sm:text-[23px] sm:text-[#0A1628] lg:text-[26px]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2 hidden text-[14.5px] leading-relaxed text-[#A3A8A0] sm:block">
+                  <p className="mt-2 hidden text-[14.5px] leading-relaxed text-[#475569] sm:block">
                     {project.summary}
                   </p>
 
-                  <div className="mt-4 hidden items-center gap-2 border-t border-white/[0.08] pt-3.5 font-mono text-[11.5px] sm:flex">
-                    <span className="font-medium text-[#F5F2EB]">
+                  <div className="mt-4 hidden items-center gap-2 border-t border-[#0A1628]/10 pt-3.5 font-mono text-[11.5px] sm:flex">
+                    <span className="font-semibold text-[#0A1628]">
                       {project.capacity}
                     </span>
-                    <span className="text-[#E5B83B]">·</span>
-                    <span className="font-semibold text-[#E5B83B]">
+                    <span className="text-[#C48F00]">·</span>
+                    <span className="font-bold text-[#B88600]">
                       {project.saving}
                     </span>
                   </div>
@@ -254,7 +250,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                     dimRefs.current[index] = el;
                   }}
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-20 bg-[#050605] will-change-[opacity]"
+                  className="pointer-events-none absolute inset-0 z-20 bg-[#0A1628] will-change-[opacity]"
                   style={{ opacity: 0 }}
                 />
               </div>
@@ -305,21 +301,21 @@ function ProjectCutoutAction({
         onClick={() =>
           onSelectProject?.(`${project.category} · ${project.title}`)
         }
-        aria-label={`Solicitar orçamento semelhante a ${project.title}`}
-        className="group/btn flex items-center gap-2.5 rounded-tl-[16px] py-2 pr-1 pl-3.5 text-[#F5F2EB] outline-none sm:gap-5 sm:rounded-tl-[20px] sm:py-3.5 sm:pl-6"
+        aria-label={`Pedir estudo semelhante a ${project.title}`}
+        className="group/btn flex items-center gap-2.5 rounded-tl-[16px] py-2 pr-1 pl-3.5 text-[#0A1628] outline-none sm:gap-5 sm:rounded-tl-[20px] sm:py-3.5 sm:pl-6"
         style={{ background: ground }}
       >
         <span className="flex flex-col leading-tight">
-          <span className="font-display text-[13px] font-bold tracking-[-0.015em] text-[#F5F2EB] sm:text-[18px]">
+          <span className="font-display text-[13px] font-bold tracking-[-0.015em] text-[#0A1628] sm:text-[18px]">
             {project.category}
           </span>
-          <span className="text-[10.5px] text-[#B3B8B0] underline-offset-4 group-hover/btn:text-[#FCE08B] group-hover/btn:underline group-focus-visible/btn:underline sm:text-[13.5px]">
-            Solicitar orçamento parecido
+          <span className="text-[10.5px] text-[#475569] underline-offset-4 group-hover/btn:text-[#0A1628] group-hover/btn:underline group-focus-visible/btn:underline sm:text-[13.5px]">
+            Pedir estudo semelhante
           </span>
         </span>
 
         <span
-          className="grid size-9 place-items-center rounded-full shadow-[0_6px_18px_-4px_rgba(229,184,59,0.5)] transition-transform duration-200 ease-out group-hover/btn:rotate-45 group-active/btn:scale-90 group-focus-visible/btn:outline-2 group-focus-visible/btn:outline-offset-2 sm:size-[50px]"
+          className="grid size-9 place-items-center rounded-full transition-transform duration-200 ease-out group-hover/btn:rotate-45 group-active/btn:scale-90 group-focus-visible/btn:outline-2 group-focus-visible/btn:outline-offset-2 sm:size-[50px]"
           style={{
             background: accent.bg,
             color: accent.icon,

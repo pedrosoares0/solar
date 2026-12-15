@@ -2,12 +2,12 @@ import { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Buildings,
-  Factory,
-  Gauge,
+  BatteryCharging,
+  ChartLineUp,
+  Fan,
   HouseLine,
   Lightning,
-  Wrench,
+  ShieldCheck,
 } from '@phosphor-icons/react';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
@@ -21,57 +21,57 @@ interface BenefitSolutionItem {
   title: string;
   description: string;
   image: string;
-  icon: typeof Gauge;
+  icon: typeof HouseLine;
 }
 
 const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   {
-    id: 'fotovoltaico',
-    title: 'Energia Solar Residencial & Rural',
+    id: 'autoconsumo',
+    title: 'Autoconsumo Solar Fotovoltaico',
     description:
-      'Kits fotovoltaicos de alta eficiência dimensionados para cortar até 90% da conta de luz em residências, sítios e propriedades rurais.',
+      'Dimensionamento e instalação de painéis solares para moradias e empresas em Almada, Margem Sul e Grande Lisboa, focados na máxima poupança na fatura.',
     image: '/images/service-fotovoltaico.jpg',
     icon: HouseLine,
   },
   {
-    id: 'geradores',
-    title: 'Geradores de Energia & Autonomia Total',
+    id: 'baterias',
+    title: 'Sistemas Híbridos & Armazenamento com Baterias',
     description:
-      'Soluções em geradores e sistemas híbridos para garantir energia contínua e proteção contra quedas da rede no campo, comércio e indústria.',
+      'Inversores híbridos e baterias de lítio que armazenam a energia solar excedente do dia para utilização noturna e maior independência da rede elétrica.',
     image: '/images/service-aerotermia.jpg',
+    icon: BatteryCharging,
+  },
+  {
+    id: 'eletrica-dgeg',
+    title: 'Instalações Elétricas Certificadas DGEG',
+    description:
+      'Execução e remodelação de quadros elétricos, redes de distribuição e projetos elétricos com qualificação técnica perante a DGEG.',
+    image: '/images/project-industria.jpg',
     icon: Lightning,
   },
   {
-    id: 'estrutura-solo',
-    title: 'Usinas & Estruturas Metálicas de Solo',
+    id: 'consultoria',
+    title: 'Consultoria & Análise Detalhada de Fatura',
     description:
-      'Fabricação e montagem de estruturas metálicas de solo sob medida — como nossa obra de 16 módulos e inversor 10 kW em Galpões.',
-    image: '/images/project-moradia.jpg',
-    icon: Gauge,
-  },
-  {
-    id: 'bipv',
-    title: 'Arquitetura Solar BIPV',
-    description:
-      'Integração direta de painéis solares à arquitetura de fachadas e coberturas modernas, unindo estética arrojada e geração limpa.',
-    image: '/images/service-climatizacao.jpg',
-    icon: Buildings,
-  },
-  {
-    id: 'industrial',
-    title: 'Montagem Industrial & Redes Elétricas',
-    description:
-      'Projetos empresariais de alta potência, obras de montagem industrial, adequação de quadros e redes de distribuição elétrica.',
-    image: '/images/project-industria.jpg',
-    icon: Factory,
-  },
-  {
-    id: 'manutencao',
-    title: 'Engenharia, Homologação & Manutenção',
-    description:
-      'Planejamento técnico, aprovação completa na concessionária, monitoramento e suporte especializado em Camaquã e Costa Doce.',
+      'Estudo minucioso dos seus consumos horários, potência contratada e retorno em euros antes de avançar — sem sobredimensionamentos nem surpresas.',
     image: '/images/about-engineering.jpg',
-    icon: Wrench,
+    icon: ChartLineUp,
+  },
+  {
+    id: 'climatizacao',
+    title: 'Climatização & Eficiência Energética',
+    description:
+      'Integração de soluções de climatização eficientes com a sua produção solar, reduzindo custos de aquecimento e arrefecimento ao longo de todo o ano.',
+    image: '/images/service-climatizacao.jpg',
+    icon: Fan,
+  },
+  {
+    id: 'licenciamento',
+    title: 'Licenciamento DGEG, E-REDES & Manutenção',
+    description:
+      'Registo completo de UPAC na DGEG, articulação com a E-REDES para contagem bidirecional e manutenção preventiva para proteger o seu investimento.',
+    image: '/images/project-moradia.jpg',
+    icon: ShieldCheck,
   },
 ];
 
@@ -81,25 +81,23 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
   return (
     <section
       id="solucoes"
-      className="gold-grid-bg relative flex min-h-[92dvh] flex-col justify-center bg-[#0B0C0B] py-14 text-[#F5F2EB] sm:py-16 lg:py-20"
+      className="relative flex min-h-[92dvh] flex-col justify-center bg-white py-14 text-[#0A1628] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.7rem] leading-[1.04]">
-            Engenharia solar e{' '}
-            <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-              geradores
-            </span>{' '}
-            sem meio-termo.
+          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-[#0A1628] sm:text-[2.7rem] leading-[1.04]">
+            Soluções solares e elétricas com{' '}
+            <span className="text-[#C48F00]">rigor DGEG.</span>
           </h2>
-          <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
-            Do kit fotovoltaico residencial e estrutura de solo até geradores,
-            tecnologia BIPV e montagem industrial em Camaquã – RS.
+          <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#475569] sm:block">
+            Do autoconsumo fotovoltaico e baterias até quadros elétricos
+            certificados, climatização e licenciamento completo em Almada e
+            Grande Lisboa.
           </p>
         </Reveal>
 
-        {/* Bold Obsidian + Metallic Gold Split Showcase */}
-        <div className="mt-7 rounded-[28px] border border-[#E5B83B]/18 bg-[#121311] p-2.5 shadow-[0_32px_70px_-34px_rgba(0,0,0,0.85)] sm:p-3">
+        {/* Crisp White & Dark Navy Architectural Split Showcase */}
+        <div className="mt-7 rounded-[24px] border border-[#DCE4F0] bg-[#F4F7FB] p-2.5 sm:p-3">
           <div className="grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-12 lg:gap-3">
             {/* Left Vertical Interactive Stack (6 cols) */}
             <div className="flex flex-col gap-2 lg:col-span-6">
@@ -117,10 +115,10 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       onSelectService(item.title);
                     }}
                     className={cn(
-                      'group w-full rounded-[16px] border px-5 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B83B]',
+                      'group w-full rounded-[16px] border px-5 py-3.5 text-left transition-[border-color,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]',
                       isActive
-                        ? 'border-[#E5B83B]/45 bg-[#1B1D19] shadow-[0_14px_34px_-22px_rgba(229,184,59,0.28)]'
-                        : 'border-white/[0.06] bg-[#161715] hover:border-[#E5B83B]/25 hover:bg-[#1A1C18]'
+                        ? 'border-[#0A1628] bg-[#0A1628] text-white'
+                        : 'border-[#DCE4F0] bg-white text-[#0A1628] hover:border-[#0A1628]/35'
                     )}
                   >
                     <div className="flex items-center justify-between gap-4">
@@ -129,8 +127,8 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                           className={cn(
                             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
                             isActive
-                              ? 'bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B] shadow-[0_0_16px_rgba(229,184,59,0.35)]'
-                              : 'bg-white/[0.06] text-[#D8DCD5] group-hover:text-[#FCE08B]'
+                              ? 'bg-[#F2B705] text-[#0A1628]'
+                              : 'bg-[#F4F7FB] text-[#0A1628] group-hover:bg-[#0A1628] group-hover:text-[#F2B705]'
                           )}
                         >
                           <Icon weight="bold" className="h-[17px] w-[17px]" />
@@ -138,7 +136,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                         <span
                           className={cn(
                             'font-display text-[15.5px] font-semibold tracking-[-0.015em] transition-colors sm:text-[16.5px]',
-                            isActive ? 'text-[#F5F2EB]' : 'text-[#D6D9D2]'
+                            isActive ? 'text-white' : 'text-[#0A1628]'
                           )}
                         >
                           {item.title}
@@ -149,8 +147,8 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                         className={cn(
                           'flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-200',
                           isActive
-                            ? 'text-[#E5B83B]'
-                            : 'text-[#7C827A] group-hover:text-[#E5B83B]'
+                            ? 'text-[#F2B705]'
+                            : 'text-[#64748B] group-hover:text-[#0A1628]'
                         )}
                         aria-hidden="true"
                       >
@@ -172,11 +170,11 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       )}
                     >
                       <div className="min-h-0 overflow-hidden">
-                        <p className="pt-2 pr-4 text-[13.5px] leading-relaxed text-[#A3A8A0] lg:pr-6">
+                        <p className="pt-2 pr-4 text-[13.5px] leading-relaxed text-[#B6C4D8] lg:pr-6">
                           {item.description}
                         </p>
 
-                        <div className="mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#0E100E] lg:hidden">
+                        <div className="mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#0F2038] lg:hidden">
                           <img
                             src={item.image}
                             alt={item.title}
@@ -199,7 +197,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
             </div>
 
             {/* Right Clean Full-Height Photography — Desktop only */}
-            <div className="relative hidden overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0E100E] lg:col-span-6 lg:block lg:min-h-full">
+            <div className="relative hidden overflow-hidden rounded-[18px] border border-[#DCE4F0] bg-[#0A1628] lg:col-span-6 lg:block lg:min-h-full">
               {BENEFIT_ITEMS.map((item, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (

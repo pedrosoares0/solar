@@ -6,15 +6,18 @@
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
-  /* W Upper Energy Palette — Obsidian Black & Brushed Metallic Gold */
-  --color-obsidian: #0B0C0B;
-  --color-carbon: #131412;
-  --color-surface: #1A1B18;
-  --color-cream: #F5F2EB;
+  /* Sunnyclouds Palette — Dark Navy Blue, Crisp White & Gold Yellow */
+  --color-navy: #0A1628;
+  --color-navy-elevated: #0F2038;
+  --color-navy-card: #11223B;
+  --color-navy-border: #142947;
 
-  --color-gold-light: #FCE08B;
-  --color-gold: #E5B83B;
-  --color-gold-deep: #B88616;
+  --color-white-pure: #FFFFFF;
+  --color-white-soft: #F4F7FB;
+
+  --color-gold: #F2B705;
+  --color-gold-deep: #D9A100;
+  --color-gold-ink: #B88600;
 
   /* Easing tokens */
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -24,8 +27,8 @@
 @layer base {
   html {
     scroll-behavior: auto; /* Lenis manages smooth scrolling */
-    background-color: var(--color-obsidian);
-    color: var(--color-cream);
+    background-color: var(--color-navy);
+    color: var(--color-white-pure);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -48,15 +51,15 @@
   background-size: 220px 220px;
 }
 
-/* Subtle architectural gold micro-grid background */
-.gold-grid-bg {
+/* Subtle architectural blueprint grid for dark navy sections */
+.navy-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(229, 184, 59, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(229, 184, 59, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Range slider styling for Savings Simulator — metallic gold knob over obsidian track */
+/* Range slider styling for Savings Simulator — crisp matte gold knob over deep navy track */
 input[type="range"].solar-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -76,22 +79,16 @@ input[type="range"].solar-slider::-webkit-slider-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #0B0C0B;
-  border: 3.5px solid #E5B83B;
-  box-shadow:
-    0 0 18px rgba(229, 184, 59, 0.42),
-    0 6px 14px -3px rgba(0, 0, 0, 0.65),
-    inset 0 1.5px 0 rgba(252, 224, 139, 0.45);
+  background: #0A1628;
+  border: 3.5px solid #F2B705;
+  box-shadow: 0 4px 10px -2px rgba(4, 10, 20, 0.55);
   margin-top: -6px;
-  transition: transform 160ms var(--ease-snappy), box-shadow 160ms var(--ease-snappy);
+  transition: transform 160ms var(--ease-snappy), border-color 160ms var(--ease-snappy);
 }
 
 input[type="range"].solar-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  box-shadow:
-    0 0 24px rgba(229, 184, 59, 0.62),
-    0 8px 18px -3px rgba(0, 0, 0, 0.72),
-    inset 0 1.5px 0 rgba(252, 224, 139, 0.6);
+  transform: scale(1.1);
+  border-color: #FFD13B;
 }
 
 input[type="range"].solar-slider::-webkit-slider-thumb:active {
@@ -108,13 +105,10 @@ input[type="range"].solar-slider::-moz-range-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #0B0C0B;
-  border: 3.5px solid #E5B83B;
-  box-shadow:
-    0 0 18px rgba(229, 184, 59, 0.42),
-    0 6px 14px -3px rgba(0, 0, 0, 0.65),
-    inset 0 1.5px 0 rgba(252, 224, 139, 0.45);
-  transition: transform 160ms var(--ease-snappy);
+  background: #0A1628;
+  border: 3.5px solid #F2B705;
+  box-shadow: 0 4px 10px -2px rgba(4, 10, 20, 0.55);
+  transition: transform 160ms var(--ease-snappy), border-color 160ms var(--ease-snappy);
 }
 
 /* GPU-only diagonal sunlight breathing */
@@ -132,24 +126,6 @@ input[type="range"].solar-slider::-moz-range-thumb {
 .animate-sun-drift {
   animation: sun-drift 12s ease-in-out infinite;
   will-change: transform, opacity;
-}
-
-/* Kinetic metallic gold sweep on bold display text */
-@keyframes gold-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gold-shimmer {
-  background-size: 220% 220%;
-  animation: gold-shimmer 7s ease-in-out infinite;
 }
 
 /* Ultra-smooth GPU marquee ticker */
