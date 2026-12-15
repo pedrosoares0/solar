@@ -102,20 +102,6 @@ const GLOW_T = [
   -0.017, -0.013, 0.046, 0.121, 0.369, 0.442, 0.595, 0.659, 0.736, 0.809, 0.931,
 ];
 
-const DARK_RAMP = [
-  [-18.9, 1.328, 1.248],
-  [-13.8, 1.357, 1.165],
-  [-6.9, 1.315, 1.15],
-  [-2.4, 1.27, 1.08],
-  [0, 1.08, 0.98],
-  [1.5, 0.93, 0.9],
-  [3.5, 0.86, 0.8],
-  [4, 0.751, 0.657],
-  [5.3, 0.731, 0.478],
-  [4.6, 0.624, 0.362],
-  [8.6, 0.434, 0.279],
-];
-
 const T_END = 1.65;
 const BREATH_PERIOD = 5.4;
 const HALO_PERIOD = 2.6;
@@ -148,47 +134,6 @@ function parseColor(input: string, fallback: RGB): RGB {
       return [p[0], p[1], p[2]];
   }
   return fallback;
-}
-
-function rgbToHsl([r, g, b]: RGB): [number, number, number] {
-  const R = r / 255,
-    G = g / 255,
-    B = b / 255;
-  const mx = Math.max(R, G, B),
-    mn = Math.min(R, G, B);
-  const l = (mx + mn) / 2;
-  if (mx === mn) return [0, 0, l];
-  const d = mx - mn;
-  const s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
-  const h =
-    mx === R
-      ? (G - B) / d + (G < B ? 6 : 0)
-      : mx === G
-      ? (B - R) / d + 2
-      : (R - G) / d + 4;
-  return [h * 60, s, l];
-}
-
-function hslToRgb(h: number, s: number, l: number): RGB {
-  h = ((h % 360) + 360) % 360;
-  s = Math.min(1, Math.max(0, s));
-  l = Math.min(1, Math.max(0, l));
-  const c = (1 - Math.abs(2 * l - 1)) * s;
-  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-  const m = l - c / 2;
-  const [r, g, b] =
-    h < 60
-      ? [c, x, 0]
-      : h < 120
-      ? [x, c, 0]
-      : h < 180
-      ? [0, c, x]
-      : h < 240
-      ? [0, x, c]
-      : h < 300
-      ? [x, 0, c]
-      : [c, 0, x];
-  return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
 }
 
 const mixRgb = (a: RGB, b: RGB, t: number): RGB => [
@@ -389,10 +334,12 @@ class Field {
         this.lut[i * 3 + 2] = c[2];
       }
     } else {
-      const [h, s, l] = rgbToHsl(accent);
-      const stops = DARK_RAMP.map(([dh, ks, kl]) =>
-        hslToRgb(h + dh, s * ks, l * kl)
-      );
+      // Silky brushed-gold ambient glow on dark obsidian: preserves high-contrast white text
+      // and dissolves completely into `card` so there is never a harsh vertical edge.
+      const deepGold = mixRgb(card, accent, 0.36);
+      const warmMid = mixRgb(card, accent, 0.21);
+      const softFade = mixRgb(card, accent, 0.08);
+      const stops: RGB[] = [deepGold, warmMid, softFade, card];
       for (let i = 0; i < N; i++) {
         const f = (i / (N - 1)) * (stops.length - 1);
         const j = Math.min(stops.length - 2, Math.floor(f));
@@ -461,7 +408,10 @@ class Field {
       for (let x = 0; x < w; x++) {
         const px0 = (x / w) * CW,
           px1 = ((x + 1) / w) * CW;
-        const cov = clamp01((mx - px0) / (px1 - px0));
+        const pxMid = (px0 + px1) * 0.5;
+        const cov = this.isLight
+          ? clamp01((mx - px0) / (px1 - px0))
+          : smooth(mx + 6, mx - 56, pxMid);
         let r = s0,
           g = s1,
           b = s2;
@@ -1436,7 +1386,7 @@ export function MarketCard({
           background: cardColor,
           boxShadow: isLight
             ? `0 0 0 1px rgba(15, 20, 18, 0.08), 0 ${24 * s}px ${56 * s}px -${18 * s}px rgba(15, 20, 18, 0.14)`
-            : `0 0 0 1px rgba(0, 0, 0, 0.65), 0 ${18 * s}px ${48 * s}px rgba(0, 0, 0, 0.35)`,
+            : `inset 0 0 0 1px rgba(229, 184, 59, 0.22), 0 ${18 * s}px ${48 * s}px rgba(0, 0, 0, 0.45)`,
           isolation: "isolate",
           visibility: cw > 0 ? "visible" : "hidden",
         }}

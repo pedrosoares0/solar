@@ -185,7 +185,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
         <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 lg:grid-cols-12 lg:items-stretch lg:gap-6">
           {/* Right Column on Desktop / Top on Mobile: Economia Mensal stacked over Economia Anual */}
           <div className="order-1 flex flex-col justify-between gap-3.5 sm:gap-4 lg:order-2 lg:col-span-6">
-            <div className="w-full aspect-[499/206] overflow-hidden rounded-[22px] border border-[#E5B83B]/25 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)]">
+            <div className="w-full aspect-[499/206]">
               <MarketCard
                 theme="dark"
                 data={calc.monthlySeries}
@@ -208,7 +208,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
               />
             </div>
 
-            <div className="w-full aspect-[499/206] overflow-hidden rounded-[22px] border border-[#E5B83B]/20 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)]">
+            <div className="w-full aspect-[499/206]">
               <MarketCard
                 theme="dark"
                 data={calc.annualSeries}
@@ -219,11 +219,11 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 prefixLabel="economia de"
                 deltaOverride={`-${calc.coveragePercent}%`}
                 deltaLabel="acumulados em 1 ano."
-                accent="#FCE08B"
+                accent="#D49B24"
                 cardColor="#161815"
                 textColor="#F5F2EB"
-                lineColor="#FCE08B"
-                upColor="#E5B83B"
+                lineColor="#F2C94C"
+                upColor="#F2C94C"
                 downColor="#C69214"
                 background="transparent"
                 fill={1}
