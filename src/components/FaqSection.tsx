@@ -121,7 +121,7 @@ export function FaqSection() {
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FCE08B]">
                 Perguntas Frequentes
               </span>
-              <span className="rounded-full bg-gradient-to-br from-[#FCE08B] to-[#C69214] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0B0C0B] tabular-nums">
+              <span className="font-mono text-xs font-bold text-[#E5B83B] tabular-nums">
                 {String((lastImg ?? 0) + 1).padStart(2, '0')} /{' '}
                 {String(FAQ_ITEMS.length).padStart(2, '0')}
               </span>

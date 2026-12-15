@@ -147,11 +147,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
         <div className="flex flex-col gap-3.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/25 bg-[#161715] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#FCE08B] sm:text-[11px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E5B83B]" />
-              Portfólio · Camaquã &amp; Costa Doce · RS
-            </span>
-            <h2 className="mt-3 text-[1.75rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.06] sm:mt-4 sm:text-[2.75rem] sm:leading-[1.04]">
+            <h2 className="text-[1.75rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.06] sm:text-[2.75rem] sm:leading-[1.04]">
               Obras de{' '}
               <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
                 alta potência
@@ -216,26 +212,9 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   }}
                 />
 
-                {/* Top Floating Architectural Metadata */}
-                <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-2 sm:top-6 sm:left-6">
-                  <span className="rounded-full border border-[#E5B83B]/30 bg-[#0B0C0B]/92 px-3 py-1 text-[11.5px] font-semibold tracking-tight text-[#F5F2EB] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.75)] sm:px-3.5 sm:py-1.5 sm:text-[12px]">
-                    {project.category}
-                  </span>
-                  <span className="rounded-full border border-[#FCE08B]/70 bg-gradient-to-br from-[#FCE08B] via-[#E5B83B] to-[#C69214] px-2.5 py-1 font-mono text-[10.5px] font-bold text-[#0B0C0B] tabular-nums shadow-[0_8px_18px_-6px_rgba(229,184,59,0.5)] sm:py-1.5 sm:text-[11px]">
-                    {project.badge}
-                  </span>
-                  <span className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-[#0B0C0B]/90 px-3 py-1.5 text-[12px] font-medium text-[#D8DCD5] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.75)] sm:inline-flex">
-                    <MapPin
-                      weight="fill"
-                      className="h-3.5 w-3.5 text-[#E5B83B]"
-                    />
-                    {project.location}
-                  </span>
-                </div>
-
                 {/* Bottom-Left Copy: pure white text over photo on mobile, dark obsidian card on desktop */}
                 <div className="absolute right-4 bottom-[74px] left-4 z-10 p-0 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:rounded-[20px] sm:border sm:border-[#E5B83B]/25 sm:bg-[#121311]/94 sm:p-6 sm:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.8)] lg:max-w-[46%]">
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)] sm:hidden">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)] sm:text-[#B3B8B0] sm:drop-shadow-none">
                     <MapPin
                       weight="fill"
                       className="h-3.5 w-3.5 text-[#E5B83B]"
@@ -243,7 +222,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                     <span>{project.location}</span>
                   </div>
 
-                  <h3 className="mt-1 font-display text-[21px] font-bold tracking-tight text-white leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:mt-0 sm:text-[23px] sm:text-[#F5F2EB] sm:drop-shadow-none lg:text-[26px]">
+                  <h3 className="mt-1 font-display text-[21px] font-bold tracking-tight text-white leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:mt-2 sm:text-[23px] sm:text-[#F5F2EB] sm:drop-shadow-none lg:text-[26px]">
                     {project.title}
                   </h3>
 
@@ -251,11 +230,12 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                     {project.summary}
                   </p>
 
-                  <div className="mt-4 hidden flex-wrap items-center gap-2 sm:flex">
-                    <span className="rounded-full border border-white/12 bg-[#1B1D19] px-3 py-1 font-mono text-[11.5px] font-medium text-[#F5F2EB]">
+                  <div className="mt-4 hidden items-center gap-2 border-t border-white/[0.08] pt-3.5 font-mono text-[11.5px] sm:flex">
+                    <span className="font-medium text-[#F5F2EB]">
                       {project.capacity}
                     </span>
-                    <span className="rounded-full bg-gradient-to-br from-[#FCE08B] to-[#C69214] px-3 py-1 font-mono text-[11.5px] font-bold text-[#0B0C0B]">
+                    <span className="text-[#E5B83B]">·</span>
+                    <span className="font-semibold text-[#E5B83B]">
                       {project.saving}
                     </span>
                   </div>

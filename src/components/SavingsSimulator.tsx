@@ -312,20 +312,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
                 </span>
 
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[13px] font-semibold text-[#F5F2EB] sm:text-[13.5px]">
-                      Backup Híbrido / Gerador ({calc.suggestedBatteryKwh} kWh)
-                    </span>
-                    <span
-                      className={cn(
-                        'rounded-full px-2 py-0.5 font-mono text-[10px] font-bold',
-                        withBattery
-                          ? 'bg-[#E5B83B] text-[#0B0C0B]'
-                          : 'bg-white/[0.08] text-[#B3B8B0]'
-                      )}
-                    >
-                      {withBattery ? 'Com Autonomia' : 'On-Grid'}
-                    </span>
+                  <div className="text-[13px] font-semibold text-[#F5F2EB] sm:text-[13.5px]">
+                    Backup Híbrido / Gerador ({calc.suggestedBatteryKwh} kWh)
                   </div>
                   <p className="mt-0.5 text-[11.5px] leading-snug text-[#9FA49C] sm:text-[12.5px]">
                     {withBattery

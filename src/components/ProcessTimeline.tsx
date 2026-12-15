@@ -98,11 +98,7 @@ export function ProcessTimeline() {
           {/* Left Sticky Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/25 bg-[#161715] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#FCE08B] sm:text-[11px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E5B83B]" />
-                Método W Upper Energy
-              </span>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.45rem] leading-[1.05]">
+              <h2 className="text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.45rem] leading-[1.05]">
                 Do diagnóstico técnico ao sistema{' '}
                 <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
                   em plena potência.
@@ -139,7 +135,7 @@ export function ProcessTimeline() {
                 {/* Dark Frosted Glass Caption Bar */}
                 <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-[#E5B83B]/25 bg-[#0B0C0B]/74 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.8)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full bg-gradient-to-br from-[#FCE08B] to-[#C69214] px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#0B0C0B]">
+                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#E5B83B]">
                       Etapa {currentStep.step}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#D8DCD5]">
@@ -197,10 +193,6 @@ export function ProcessTimeline() {
                           )}
                         >
                           {item.step}
-                        </span>
-
-                        <span className="rounded-full border border-[#E5B83B]/25 bg-[#0B0C0B]/80 px-3 py-1 font-mono text-[11px] font-medium text-[#FCE08B]">
-                          {item.duration}
                         </span>
                       </div>
 
