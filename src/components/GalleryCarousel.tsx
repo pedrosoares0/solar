@@ -5,52 +5,52 @@ import { Reveal } from './ui/Primitives';
 
 const GALLERY_ITEMS: FlexCarouselItem[] = [
   {
-    src: '/images/project-industria.jpg',
-    alt: 'Usina solar empresarial e rural de grande porte instalada pela Starlux',
-    title: 'Granja Ovos Asi',
-    subtitle: '350 módulos · 14.000 kWh/mês · Economia de R$ 8.300/mês',
-  },
-  {
-    src: '/images/service-fotovoltaico.jpg',
-    alt: 'Instalação solar institucional em cobertura inclinada no RS',
-    title: 'Colégio Sinodal',
-    subtitle: '90 módulos · 2.940 kWh/mês · Economia de R$ 2.320/mês',
-  },
-  {
     src: '/images/project-moradia.jpg',
-    alt: 'Residência contemporânea equipada com energia solar fotovoltaica Starlux',
-    title: 'Residência Regis Bender',
-    subtitle: '20 módulos · 800 kWh/mês · Economia de R$ 632/mês',
-  },
-  {
-    src: '/images/gallery-solar-detail.jpg',
-    alt: 'Detalhe de painéis monocristalinos sob luz solar no Rio Grande do Sul',
-    title: 'Redefort Sbardelotto',
-    subtitle: '108 módulos · 4.300 kWh/mês · Economia de R$ 3.400/mês',
-  },
-  {
-    src: '/images/about-engineering.jpg',
-    alt: 'Engenheiro da equipe própria Starlux verificando desempenho solar',
-    title: 'Equipe Própria Starlux',
-    subtitle: 'Sem terceirizações · 100% avaliações 5 estrelas no Google',
+    alt: 'Sistema fotovoltaico em estrutura de solo instalado pela W Upper Energy',
+    title: 'Família Konrad · Galpões',
+    subtitle: '16 módulos fotovoltaicos · Inversor 10 kW · Estrutura de Solo',
   },
   {
     src: '/images/service-aerotermia.jpg',
-    alt: 'Equipamentos de alta eficiência e acabamento limpo em residência',
-    title: 'Pousada Mares do Sul',
-    subtitle: 'Posicionamento solar preciso e acabamento impecável',
+    alt: 'Geradores de energia e sistemas de backup para autonomia energética',
+    title: 'Geradores & Autonomia',
+    subtitle: 'Segurança energética contínua contra quedas da rede',
+  },
+  {
+    src: '/images/project-industria.jpg',
+    alt: 'Usina solar empresarial e montagem industrial no Rio Grande do Sul',
+    title: 'Montagem Industrial & Elétrica',
+    subtitle: 'Projetos comerciais, industriais e redes de alta demanda',
   },
   {
     src: '/images/service-climatizacao.jpg',
-    alt: 'Check-up e manutenção preventiva de sistemas fotovoltaicos',
-    title: 'Manutenção & Limpeza Técnica',
-    subtitle: 'Limpeza de painéis e check-up completo de inversores e cabos',
+    alt: 'Arquitetura solar integrada BIPV em coberturas e fachadas modernas',
+    title: 'Arquitetura Solar BIPV',
+    subtitle: 'Módulos integrados à estética do imóvel com alta eficiência',
+  },
+  {
+    src: '/images/service-fotovoltaico.jpg',
+    alt: 'Sistema fotovoltaico residencial instalado em cobertura inclinada',
+    title: 'Fotovoltaico Residencial',
+    subtitle: 'Geração própria de alto rendimento sob o sol do RS',
+  },
+  {
+    src: '/images/gallery-solar-detail.jpg',
+    alt: 'Detalhe de painéis monocristalinos de alta potência da W Upper Energy',
+    title: 'Alta Performance',
+    subtitle: 'Módulos certificados com 25 anos de garantia de geração',
+  },
+  {
+    src: '/images/about-engineering.jpg',
+    alt: 'Engenharia técnica e comissionamento da W Upper Energy em Camaquã',
+    title: 'Engenharia em Camaquã – RS',
+    subtitle: 'Do diagnóstico no local à homologação na concessionária',
   },
   {
     src: '/images/gallery-rs-region.jpg',
-    alt: 'Atuação regional a partir de Novo Hamburgo para todo o Rio Grande do Sul',
-    title: 'Novo Hamburgo & Todo o RS',
-    subtitle: 'Centenas de projetos entregues em residências e empresas',
+    alt: 'Atuação da W Upper Energy em Camaquã, Costa Doce e Rio Grande do Sul',
+    title: 'Costa Doce & Rio Grande do Sul',
+    subtitle: 'Sede no Centro de Camaquã atendendo cidade e campo',
   },
 ];
 
@@ -71,23 +71,26 @@ export function GalleryCarousel() {
 
   return (
     <section
-      aria-label="Galeria de cases e instalações da Starlux Energia Solar no RS"
-      className="relative overflow-hidden bg-[#FCF7F2] py-8 sm:py-14 lg:py-16"
+      aria-label="Galeria de frentes e instalações da W Upper Energy em Camaquã e RS"
+      className="relative overflow-hidden bg-[#0B0C0B] py-8 text-[#F5F2EB] sm:py-14 lg:py-16"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-10 lg:px-12">
         <Reveal>
-          <h2 className="text-[1.6rem] font-medium tracking-tight text-[#0F1412] leading-[1.1] sm:text-3xl">
-            No telhado, de Novo Hamburgo para todo o Rio Grande do Sul.
+          <h2 className="text-[1.6rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.08] sm:text-3xl">
+            No campo, na cidade e na indústria —{' '}
+            <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
+              energia de verdade.
+            </span>
           </h2>
         </Reveal>
 
-        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#5B6B62]">
-          <ArrowsHorizontal weight="regular" className="h-4 w-4 text-[#0F1412]" />
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#9FA49C]">
+          <ArrowsHorizontal weight="regular" className="h-4 w-4 text-[#E5B83B]" />
           <span>Arraste ou clique numa imagem para ampliar</span>
         </div>
       </div>
 
-      {/* Full-Bleed WebGL2 Liquid FlexCarousel — portrait & gentler bend on mobile, unchanged on desktop */}
+      {/* Full-Bleed WebGL2 Liquid FlexCarousel */}
       <div className="relative -mt-2 h-[440px] w-full sm:mt-4 sm:h-[540px] lg:h-[580px]">
         <FlexCarousel
           items={GALLERY_ITEMS}

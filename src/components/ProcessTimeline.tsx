@@ -6,7 +6,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { Check, Clock } from '@phosphor-icons/react';
-import { PROCESS_STEPS } from '../data/starlux';
+import { PROCESS_STEPS } from '../data/upperenergy';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -19,34 +19,34 @@ interface StepVisualMeta {
 const STEP_VISUALS: StepVisualMeta[] = [
   {
     image: '/images/about-engineering.jpg',
-    caption: 'Análise da conta de luz, telhado e irradiação no Rio Grande do Sul',
+    caption: 'Levantamento de consumo, área de telhado/solo e demanda de backup',
     deliverables: [
-      'Estudo detalhado do consumo mensal em kWh e reais',
-      'Avaliação técnica da cobertura e sombreamento',
+      'Estudo detalhado da conta de luz e picos de carga',
+      'Avaliação técnica de cobertura, terreno para solo ou gerador',
     ],
   },
   {
     image: '/images/service-fotovoltaico.jpg',
-    caption: 'Projeto sob medida com estimativa clara de economia e retorno',
+    caption: 'Projeto transparente com potência exata e retorno financeiro em reais',
     deliverables: [
-      'Melhor custo-benefício com equipamentos certificados',
-      'Simulação transparente de economia e financiamento',
+      'Dimensionamento sob medida com equipamentos certificados',
+      'Proposta clara de economia mensal, anual e payback real',
     ],
   },
   {
     image: '/images/project-moradia.jpg',
-    caption: 'Instalação ágil e limpa com equipe própria Starlux (sem terceiros)',
+    caption: 'Montagem solar, estrutura metálica de solo ou gerador em alto padrão',
     deliverables: [
-      'Time próprio de engenharia e instaladores treinados',
-      'Acabamento cuidadoso e cumprimento rigoroso do prazo',
+      'Execução limpa em telhados, solo metálico e quadros industriais',
+      'Acabamento técnico rigoroso e comissionamento completo',
     ],
   },
   {
     image: '/images/service-climatizacao.jpg',
-    caption: 'Aprovação na concessionária, monitoramento e manutenção preventiva',
+    caption: 'Homologação na concessionária, monitoramento e suporte em Camaquã',
     deliverables: [
-      'Homologação completa na RGE / CEEE Equatorial',
-      'Acompanhamento no celular + suporte e check-up contínuo',
+      'Aprovação completa junto à CEEE Equatorial / RGE',
+      'Acompanhamento no celular + manutenção técnica contínua',
     ],
   },
 ];
@@ -91,25 +91,32 @@ export function ProcessTimeline() {
     <section
       id="processo"
       ref={sectionRef}
-      className="relative border-y border-[#042A47]/10 bg-[#F5AE00] py-16 text-[#042A47] sm:py-20 lg:py-24"
+      className="gold-grid-bg relative border-y border-[#E5B83B]/15 bg-[#10110F] py-16 text-[#F5F2EB] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* Left Sticky Column — compact vertical proportions so 100% fits cleanly above bottom edge */}
+          {/* Left Sticky Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
-              <h2 className="text-3xl font-medium tracking-tight text-[#042A47] sm:text-[2.35rem] leading-[1.06]">
-                Do primeiro estudo ao sistema gerando economia.
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/25 bg-[#161715] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#FCE08B] sm:text-[11px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E5B83B]" />
+                Método W Upper Energy
+              </span>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.45rem] leading-[1.05]">
+                Do diagnóstico técnico ao sistema{' '}
+                <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
+                  em plena potência.
+                </span>
               </h2>
-              <p className="mt-2.5 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#042A47]/80 sm:block">
-                Um processo claro, pontual e executado 100% pela nossa equipe
-                própria em Novo Hamburgo e todo o Rio Grande do Sul.
+              <p className="mt-3 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
+                Execução direta, cronograma fechado e engenharia de precisão em
+                Camaquã, Costa Doce e todo o Rio Grande do Sul.
               </p>
             </Reveal>
 
-            {/* Desktop-only Sticky Visual Frame (each chapter has its own inline photo below on mobile) */}
-            <div className="mt-5 hidden overflow-hidden rounded-[22px] border border-[#0F1412]/12 bg-[#FCF7F2] p-2 shadow-[0_24px_54px_-32px_rgba(15,20,18,0.26)] lg:block">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#E8E0D5]">
+            {/* Desktop-only Sticky Visual Frame */}
+            <div className="mt-5 hidden overflow-hidden rounded-[22px] border border-[#E5B83B]/25 bg-[#161715] p-2 shadow-[0_28px_60px_-30px_rgba(0,0,0,0.85)] lg:block">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#0B0C0B]">
                 {STEP_VISUALS.map((visual, i) => {
                   const isCurrent = i === activeIndex;
                   return (
@@ -129,29 +136,29 @@ export function ProcessTimeline() {
                   );
                 })}
 
-                {/* Frosted Translucent Glass Caption Bar */}
-                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/55 bg-white/48 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_30px_-14px_rgba(15,20,18,0.28),inset_0_1px_0_rgba(255,255,255,0.65)]">
+                {/* Dark Frosted Glass Caption Bar */}
+                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-[#E5B83B]/25 bg-[#0B0C0B]/74 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.8)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[#F5AE00] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#042A47]">
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-br from-[#FCE08B] to-[#C69214] px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#0B0C0B]">
                       Etapa {currentStep.step}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#0F1412]/80">
-                      <Clock weight="regular" className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#D8DCD5]">
+                      <Clock weight="regular" className="h-3 w-3 text-[#E5B83B]" />
                       {currentStep.duration}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[13px] font-medium text-[#0F1412] line-clamp-1">
+                  <p className="mt-1.5 text-[13px] font-medium text-[#F5F2EB] line-clamp-1">
                     {currentVisual.caption}
                   </p>
                 </div>
               </div>
 
-              {/* Minimal Continuous Progress Bar */}
+              {/* Minimal Continuous Metallic Gold Progress Bar */}
               <div className="mt-2.5 px-1 pb-0.5">
-                <div className="h-1 w-full overflow-hidden rounded-full bg-[#0F1412]/10">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                   <motion.div
                     style={{ scaleX: smoothProgress }}
-                    className="h-full w-full origin-left rounded-full bg-[#042A47]"
+                    className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#C69214] via-[#E5B83B] to-[#FCE08B]"
                   />
                 </div>
               </div>
@@ -175,49 +182,49 @@ export function ProcessTimeline() {
                     className={cn(
                       'relative flex cursor-pointer flex-col justify-between rounded-[24px] border p-6 transition-[background-color,border-color,opacity,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 lg:min-h-[36vh]',
                       isActive
-                        ? 'border-[#042A47]/12 bg-[#FCF7F2] opacity-100 shadow-[0_24px_54px_-32px_rgba(4,42,71,0.24)]'
-                        : 'border-[#042A47]/14 bg-[#FCF7F2]/42 opacity-60 hover:opacity-88'
+                        ? 'border-[#E5B83B]/45 bg-[#181A16] opacity-100 shadow-[0_24px_54px_-32px_rgba(229,184,59,0.22)]'
+                        : 'border-white/[0.07] bg-[#131412]/70 opacity-60 hover:border-[#E5B83B]/25 hover:opacity-90'
                     )}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4">
                         <span
                           className={cn(
-                            'inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 font-mono text-xs font-semibold transition-colors duration-300',
+                            'inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 font-mono text-xs font-bold transition-colors duration-300',
                             isActive
-                              ? 'bg-[#042A47] text-[#F5AE00]'
-                              : 'bg-[#042A47]/12 text-[#042A47]'
+                              ? 'bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B] shadow-[0_0_16px_rgba(229,184,59,0.35)]'
+                              : 'bg-white/[0.08] text-[#B3B8B0]'
                           )}
                         >
                           {item.step}
                         </span>
 
-                        <span className="rounded-full border border-[#042A47]/12 bg-white/80 px-3 py-1 font-mono text-[11px] font-medium text-[#042A47]">
+                        <span className="rounded-full border border-[#E5B83B]/25 bg-[#0B0C0B]/80 px-3 py-1 font-mono text-[11px] font-medium text-[#FCE08B]">
                           {item.duration}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 font-display text-2xl font-medium tracking-tight text-[#042A47] sm:text-[1.75rem] leading-tight">
+                      <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-[1.75rem] leading-tight">
                         {item.title}
                       </h3>
 
-                      <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.55] text-[#22323D] sm:mt-2.5 sm:text-[15px] sm:leading-[1.6]">
+                      <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.55] text-[#A3A8A0] sm:mt-2.5 sm:text-[15px] sm:leading-[1.6]">
                         {item.description}
                       </p>
                     </div>
 
                     <ul
                       className={cn(
-                        'mt-5 hidden space-y-2 border-t border-[#042A47]/10 pt-4 transition-opacity duration-500 sm:block',
+                        'mt-5 hidden space-y-2 border-t border-white/[0.08] pt-4 transition-opacity duration-500 sm:block',
                         isActive ? 'opacity-100' : 'opacity-65'
                       )}
                     >
                       {visual.deliverables.map((d) => (
                         <li
                           key={d}
-                          className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#042A47]"
+                          className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#E8E4DB]"
                         >
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5AE00] text-[#042A47]">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B]">
                             <Check weight="bold" className="h-3 w-3" />
                           </span>
                           <span>{d}</span>
@@ -226,7 +233,7 @@ export function ProcessTimeline() {
                     </ul>
 
                     {/* Mobile-only inline photo below each chapter with smooth scroll-focus de-blur */}
-                    <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#E8E0D5] lg:hidden">
+                    <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#0B0C0B] lg:hidden">
                       <img
                         src={visual.image}
                         alt={item.title}

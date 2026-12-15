@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { COMPANY } from '../data/starlux';
+import { COMPANY } from '../data/upperenergy';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
 
 interface HeroProps {
@@ -24,7 +24,7 @@ export function Hero({ onOpenContact }: HeroProps) {
     <section
       id="topo"
       ref={sectionRef}
-      className="relative flex w-full flex-col justify-between overflow-x-clip overflow-y-hidden bg-[#FCF7F2]"
+      className="relative flex w-full flex-col justify-between overflow-x-clip overflow-y-hidden bg-[#0B0C0B]"
     >
       {/* Extended Sky Backdrop (ceu2.webp) with fine photographic grainy texture */}
       <motion.div
@@ -123,44 +123,41 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05, ease: SNAPPY_EASE }}
-          className="inline-flex items-center gap-2 rounded-full bg-[#042A47] p-[3px] pr-3.5 text-[12px] font-medium text-white shadow-[0_8px_24px_-10px_rgba(4,42,71,0.38)]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/45 bg-[#0B0C0B] p-[3px] pr-3.5 text-[12px] font-medium text-[#F5F2EB] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.42)]"
         >
-          <span className="rounded-full bg-[#F5AE00] px-2.5 py-[2px] text-[11.5px] font-semibold tracking-tight text-[#042A47]">
-            100% 5★ Google
+          <span className="rounded-full bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] px-2.5 py-[2px] font-mono text-[11px] font-bold uppercase tracking-tight text-[#0B0C0B]">
+            Camaquã · RS
           </span>
-          <span className="text-white/90">Novo Hamburgo · RS · Equipe Própria</span>
+          <span className="font-display text-white/92">Solar Fotovoltaica &amp; Geradores</span>
         </motion.div>
 
-        {/* 2. Pure Sculptural Host Grotesk Headline (2 tight lines) */}
+        {/* 2. Bold Kinetic Space Grotesk Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
-          className="mt-6 text-[2.5rem] font-medium leading-[1.06] tracking-[-0.035em] text-[#042A47] sm:text-[3.5rem] md:text-[4.25rem]"
+          className="mt-6 text-[2.55rem] font-bold leading-[1.03] tracking-[-0.04em] text-[#0B0C0B] sm:text-[3.65rem] md:text-[4.45rem]"
         >
-          Energia solar{' '}
-          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pr-[0.06em] pb-[0.04em] font-serif text-[1.12em] font-normal italic tracking-[-0.015em] text-transparent">
-            que move
+          A energia solar{' '}
+          <span className="animate-gold-shimmer inline-block bg-gradient-to-r from-[#9E6D08] via-[#E5B83B] to-[#9E6D08] bg-clip-text pb-[0.04em] text-transparent">
+            de alta potência
           </span>
           <br />
-          <span className="inline-block bg-gradient-to-r from-[#D48400] to-[#F5AE00] bg-clip-text pr-[0.06em] pb-[0.04em] font-serif text-[1.12em] font-normal italic tracking-[-0.015em] text-transparent">
-            o futuro
-          </span>{' '}
-          da sua casa
+          para a sua vida
         </motion.h1>
 
-        {/* 3. Understated Inter Subtext (1 crisp sentence on mobile, full copy on desktop) */}
+        {/* 3. Bold Direct Subtext */}
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
-          className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-[#17211C]/75 sm:text-[15.5px]"
+          className="mt-4 max-w-[540px] text-[14.5px] leading-[1.6] text-[#111311]/78 sm:text-[15.5px]"
         >
-          Projetos fotovoltaicos residenciais, empresariais e manutenção em Novo
-          Hamburgo e todo o RS.
+          Projetos fotovoltaicos, estruturas de solo, geradores e arquitetura
+          BIPV em Camaquã e Costa Doce.
           <span className="hidden sm:inline">
             {' '}
-            Equipe própria sem terceirização e economia real na conta de luz.
+            Autonomia real, engenharia industrial e máxima performance.
           </span>
         </motion.p>
 
@@ -190,7 +187,7 @@ export function Hero({ onOpenContact }: HeroProps) {
       >
         <img
           src="/images/casa.webp"
-          alt="Residência contemporânea equipada com painéis solares fotovoltaicos Starlux Energia Solar"
+          alt="Residência contemporânea equipada com energia solar fotovoltaica W Upper Energy"
           className="block w-full min-w-[130%] -translate-x-[11.5%] select-none object-cover object-bottom sm:min-w-full sm:translate-x-0"
         />
       </motion.div>

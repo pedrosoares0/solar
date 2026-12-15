@@ -3,10 +3,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Buildings,
-  ChartLineUp,
+  Factory,
   Gauge,
   HouseLine,
-  ShieldCheck,
+  Lightning,
   Wrench,
 } from '@phosphor-icons/react';
 import { Reveal } from './ui/Primitives';
@@ -26,52 +26,52 @@ interface BenefitSolutionItem {
 
 const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   {
-    id: 'residencial',
-    title: 'Energia Solar Residencial',
+    id: 'fotovoltaico',
+    title: 'Energia Solar Residencial & Rural',
     description:
-      'Projetos fotovoltaicos personalizados para reduzir até 90% da sua conta de luz, com acabamento limpo e retorno rápido.',
+      'Kits fotovoltaicos de alta eficiência dimensionados para cortar até 90% da conta de luz em residências, sítios e propriedades rurais.',
     image: '/images/service-fotovoltaico.jpg',
     icon: HouseLine,
   },
   {
-    id: 'empresarial',
-    title: 'Energia Solar para Empresas & Indústrias',
+    id: 'geradores',
+    title: 'Geradores de Energia & Autonomia Total',
     description:
-      'Análise, engenharia, instalação e homologação sob medida para comércios, escolas e indústrias reduzirem custos fixos.',
-    image: '/images/project-industria.jpg',
-    icon: Buildings,
+      'Soluções em geradores e sistemas híbridos para garantir energia contínua e proteção contra quedas da rede no campo, comércio e indústria.',
+    image: '/images/service-aerotermia.jpg',
+    icon: Lightning,
   },
   {
-    id: 'agronegocio',
-    title: 'Usinas Solares & Agronegócio',
+    id: 'estrutura-solo',
+    title: 'Usinas & Estruturas Metálicas de Solo',
     description:
-      'Projetos de grande porte como a Granja Ovos Asi (350 módulos e 14.000 kWh/mês), garantindo alta produtividade no campo.',
+      'Fabricação e montagem de estruturas metálicas de solo sob medida — como nossa obra de 16 módulos e inversor 10 kW em Galpões.',
     image: '/images/project-moradia.jpg',
     icon: Gauge,
   },
   {
-    id: 'manutencao',
-    title: 'Manutenção & Limpeza de Painéis',
+    id: 'bipv',
+    title: 'Arquitetura Solar BIPV',
     description:
-      'Limpeza técnica especializada e check-up completo de inversores, cabos, conexões e estrutura para máxima geração anual.',
+      'Integração direta de painéis solares à arquitetura de fachadas e coberturas modernas, unindo estética arrojada e geração limpa.',
+    image: '/images/service-climatizacao.jpg',
+    icon: Buildings,
+  },
+  {
+    id: 'industrial',
+    title: 'Montagem Industrial & Redes Elétricas',
+    description:
+      'Projetos empresariais de alta potência, obras de montagem industrial, adequação de quadros e redes de distribuição elétrica.',
+    image: '/images/project-industria.jpg',
+    icon: Factory,
+  },
+  {
+    id: 'manutencao',
+    title: 'Engenharia, Homologação & Manutenção',
+    description:
+      'Planejamento técnico, aprovação completa na concessionária, monitoramento e suporte especializado em Camaquã e Costa Doce.',
     image: '/images/about-engineering.jpg',
     icon: Wrench,
-  },
-  {
-    id: 'valorizacao',
-    title: 'Valorização do Imóvel & Financiamento',
-    description:
-      'Imóveis com geração própria valorizam na hora — e você pode financiar com parcelas próximas ao valor economizado na conta.',
-    image: '/images/service-aerotermia.jpg',
-    icon: ChartLineUp,
-  },
-  {
-    id: 'suporte',
-    title: 'Equipe Própria & Aprovação Completa',
-    description:
-      'Sem terceirizações: engenharia própria da Starlux do primeiro contato à aprovação na concessionária e pós-instalação.',
-    image: '/images/service-climatizacao.jpg',
-    icon: ShieldCheck,
   },
 ];
 
@@ -81,22 +81,25 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
   return (
     <section
       id="solucoes"
-      className="relative flex min-h-[92dvh] flex-col justify-center bg-[#FCF7F2] py-14 sm:py-16 lg:py-20"
+      className="gold-grid-bg relative flex min-h-[92dvh] flex-col justify-center bg-[#0B0C0B] py-14 text-[#F5F2EB] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="max-w-2xl text-3xl font-medium tracking-tight text-[#0F1412] sm:text-[2.6rem] leading-[1.06]">
-            Engenharia solar para gerar economia real todos os meses.
+          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.7rem] leading-[1.04]">
+            Engenharia solar e{' '}
+            <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
+              geradores
+            </span>{' '}
+            sem meio-termo.
           </h2>
-          <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#4C5B53] sm:block">
-            Soluções completas em energia solar residencial, empresarial, rural
-            e manutenção preventiva executadas pela equipe própria da Starlux no
-            Rio Grande do Sul.
+          <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
+            Do kit fotovoltaico residencial e estrutura de solo até geradores,
+            tecnologia BIPV e montagem industrial em Camaquã – RS.
           </p>
         </Reveal>
 
-        {/* Solaris Benefits-inspired Split Architectural Showcase */}
-        <div className="mt-7 rounded-[28px] border border-[#E8E0D5] bg-[#F3EFE8] p-2.5 sm:p-3">
+        {/* Bold Obsidian + Metallic Gold Split Showcase */}
+        <div className="mt-7 rounded-[28px] border border-[#E5B83B]/18 bg-[#121311] p-2.5 shadow-[0_32px_70px_-34px_rgba(0,0,0,0.85)] sm:p-3">
           <div className="grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-12 lg:gap-3">
             {/* Left Vertical Interactive Stack (6 cols) */}
             <div className="flex flex-col gap-2 lg:col-span-6">
@@ -114,10 +117,10 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       onSelectService(item.title);
                     }}
                     className={cn(
-                      'group w-full rounded-[16px] bg-white px-5 py-3.5 text-left transition-[box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5AE00]',
+                      'group w-full rounded-[16px] border px-5 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B83B]',
                       isActive
-                        ? 'shadow-[0_12px_28px_-20px_rgba(15,20,18,0.22)] ring-1 ring-[#0F1412]/8'
-                        : 'hover:bg-[#FDFBF8]'
+                        ? 'border-[#E5B83B]/45 bg-[#1B1D19] shadow-[0_14px_34px_-22px_rgba(229,184,59,0.28)]'
+                        : 'border-white/[0.06] bg-[#161715] hover:border-[#E5B83B]/25 hover:bg-[#1A1C18]'
                     )}
                   >
                     <div className="flex items-center justify-between gap-4">
@@ -126,13 +129,18 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                           className={cn(
                             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
                             isActive
-                              ? 'bg-[#F5AE00] text-[#042A47] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)]'
-                              : 'bg-transparent text-[#2B3730] group-hover:bg-[#F5EFE7]'
+                              ? 'bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B] shadow-[0_0_16px_rgba(229,184,59,0.35)]'
+                              : 'bg-white/[0.06] text-[#D8DCD5] group-hover:text-[#FCE08B]'
                           )}
                         >
-                          <Icon weight="regular" className="h-[18px] w-[18px]" />
+                          <Icon weight="bold" className="h-[17px] w-[17px]" />
                         </span>
-                        <span className="font-display text-[15.5px] font-medium tracking-[-0.015em] text-[#0F1412] sm:text-[16.5px]">
+                        <span
+                          className={cn(
+                            'font-display text-[15.5px] font-semibold tracking-[-0.015em] transition-colors sm:text-[16.5px]',
+                            isActive ? 'text-[#F5F2EB]' : 'text-[#D6D9D2]'
+                          )}
+                        >
                           {item.title}
                         </span>
                       </div>
@@ -141,23 +149,22 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                         className={cn(
                           'flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-200',
                           isActive
-                            ? 'text-[#0F1412]'
-                            : 'text-[#6A7770] group-hover:text-[#0F1412]'
+                            ? 'text-[#E5B83B]'
+                            : 'text-[#7C827A] group-hover:text-[#E5B83B]'
                         )}
                         aria-hidden="true"
                       >
                         {isActive ? (
-                          <ArrowUpRight weight="regular" className="h-4 w-4" />
+                          <ArrowUpRight weight="bold" className="h-4 w-4" />
                         ) : (
                           <ArrowRight
-                            weight="regular"
+                            weight="bold"
                             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                           />
                         )}
                       </span>
                     </div>
 
-                    {/* Smooth pure-CSS grid-row accordion expansion matching FAQ */}
                     <div
                       className={cn(
                         'grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -165,12 +172,11 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       )}
                     >
                       <div className="min-h-0 overflow-hidden">
-                        <p className="pt-2 pr-4 text-[13.5px] leading-relaxed text-[#55645C] lg:pr-6">
+                        <p className="pt-2 pr-4 text-[13.5px] leading-relaxed text-[#A3A8A0] lg:pr-6">
                           {item.description}
                         </p>
 
-                        {/* Mobile-only inline photo right below its respective solution */}
-                        <div className="mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#E8E0D5] lg:hidden">
+                        <div className="mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#0E100E] lg:hidden">
                           <img
                             src={item.image}
                             alt={item.title}
@@ -192,8 +198,8 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
               })}
             </div>
 
-            {/* Right Clean Full-Height Architectural Photography — Desktop only (inline per item on mobile) */}
-            <div className="relative hidden overflow-hidden rounded-[20px] bg-[#E8E0D5] lg:col-span-6 lg:block lg:min-h-full">
+            {/* Right Clean Full-Height Photography — Desktop only */}
+            <div className="relative hidden overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0E100E] lg:col-span-6 lg:block lg:min-h-full">
               {BENEFIT_ITEMS.map((item, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (

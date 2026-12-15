@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
-import { PROJECTS, type ProjectCase } from '../data/starlux';
+import { PROJECTS, type ProjectCase } from '../data/upperenergy';
 import { Reveal } from './ui/Primitives';
 
-const GROUND = '#FCF7F2';
+const GROUND = '#0B0C0B';
 const ENTER = 0.74;
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -20,9 +20,9 @@ const ACCENT_BY_CATEGORY: Record<
   ProjectCase['category'],
   { bg: string; icon: string }
 > = {
-  'Empresarial & Rural': { bg: '#F5AE00', icon: '#042A47' },
-  Institucional: { bg: '#F5AE00', icon: '#042A47' },
-  Residencial: { bg: '#F5AE00', icon: '#042A47' },
+  'Estrutura Solo': { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Geradores & Autonomia': { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Empresarial & BIPV': { bg: '#E5B83B', icon: '#0B0C0B' },
 };
 
 interface ProjectsBentoProps {
@@ -107,7 +107,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
         cardEl.style.transform = `perspective(1800px) translate3d(0, ${yPx.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
 
         if (dimEl) {
-          const d = above * 0.22;
+          const d = above * 0.28;
           dimEl.style.opacity = d > 0.004 ? d.toFixed(3) : '0';
         }
       }
@@ -140,26 +140,30 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
   return (
     <section
       id="projetos"
-      className="relative bg-[#FCF7F2] pt-12 pb-6 sm:pt-24 sm:pb-8"
-      aria-label="Cases reais instalados pela Starlux Energia Solar no Rio Grande do Sul"
+      className="relative bg-[#0B0C0B] pt-12 pb-6 text-[#F5F2EB] sm:pt-24 sm:pb-8"
+      aria-label="Projetos e obras da W Upper Energy em Camaquã e Rio Grande do Sul"
     >
       {/* Clean Editorial Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
         <div className="flex flex-col gap-3.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#F4ECE2] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4C5B53] sm:text-[11px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D48400]" />
-              Portfólio · Novo Hamburgo &amp; Rio Grande do Sul
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/25 bg-[#161715] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#FCE08B] sm:text-[11px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E5B83B]" />
+              Portfólio · Camaquã &amp; Costa Doce · RS
             </span>
-            <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-[#0F1412] leading-[1.08] sm:mt-4 sm:text-[2.75rem] sm:leading-[1.06]">
-              Cases reais que já geram economia todos os meses.
+            <h2 className="mt-3 text-[1.75rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.06] sm:mt-4 sm:text-[2.75rem] sm:leading-[1.04]">
+              Obras de{' '}
+              <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
+                alta potência
+              </span>{' '}
+              em solo, telhado e indústria.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="hidden max-w-md sm:block md:text-right">
-            <p className="text-[14px] leading-relaxed text-[#4C5B53] sm:text-[14.5px]">
-              Role a página para explorar projetos reais entregues pela equipe
-              própria da Starlux em residências, escolas, comércios e granjas.
+            <p className="text-[14px] leading-relaxed text-[#9FA49C] sm:text-[14.5px]">
+              Role para explorar nossas frentes de engenharia: estruturas de
+              solo, geradores, sistemas híbridos, BIPV e montagem industrial.
             </p>
           </Reveal>
         </div>
@@ -188,10 +192,10 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
               }}
             >
               <div
-                className="relative overflow-hidden rounded-[24px] shadow-[0_20px_42px_-24px_rgba(15,20,18,0.28)] sm:rounded-[26px]"
+                className="relative overflow-hidden rounded-[24px] border border-[#E5B83B]/20 shadow-[0_26px_60px_-24px_rgba(0,0,0,0.85)] sm:rounded-[26px]"
                 style={{ background: GROUND }}
               >
-                {/* Full-bleed architectural project photography (centered medium-tall on mobile, 16:9 on desktop) */}
+                {/* Full-bleed architectural project photography */}
                 <img
                   src={project.image}
                   alt={project.title}
@@ -203,55 +207,55 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                 {/* Mobile-only subtle legibility vignette so pure white text pops without any box */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[52%] bg-[#0B100D]/58 sm:hidden"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[54%] bg-[#070807]/68 sm:hidden"
                   style={{
                     maskImage:
-                      'linear-gradient(to top, black 0%, rgba(0,0,0,0.75) 52%, transparent 100%)',
+                      'linear-gradient(to top, black 0%, rgba(0,0,0,0.78) 54%, transparent 100%)',
                     WebkitMaskImage:
-                      'linear-gradient(to top, black 0%, rgba(0,0,0,0.75) 52%, transparent 100%)',
+                      'linear-gradient(to top, black 0%, rgba(0,0,0,0.78) 54%, transparent 100%)',
                   }}
                 />
 
-                {/* Top Floating Architectural Metadata (tactile soft-3D pills, zero backdrop-filter cost) */}
+                {/* Top Floating Architectural Metadata */}
                 <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-2 sm:top-6 sm:left-6">
-                  <span className="rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1 text-[11.5px] font-semibold tracking-tight text-[#0F1412] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:px-3.5 sm:py-1.5 sm:text-[12px]">
+                  <span className="rounded-full border border-[#E5B83B]/30 bg-[#0B0C0B]/92 px-3 py-1 text-[11.5px] font-semibold tracking-tight text-[#F5F2EB] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.75)] sm:px-3.5 sm:py-1.5 sm:text-[12px]">
                     {project.category}
                   </span>
-                  <span className="rounded-full border border-[#FFD666]/80 bg-[#F5AE00] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#042A47] tabular-nums shadow-[inset_0_1.5px_0_rgba(255,255,255,0.55),inset_0_-2px_0_rgba(145,84,0,0.22),0_8px_16px_-6px_rgba(212,132,0,0.32),0_2px_4px_rgba(4,42,71,0.12)] sm:py-1.5 sm:text-[11px]">
+                  <span className="rounded-full border border-[#FCE08B]/70 bg-gradient-to-br from-[#FCE08B] via-[#E5B83B] to-[#C69214] px-2.5 py-1 font-mono text-[10.5px] font-bold text-[#0B0C0B] tabular-nums shadow-[0_8px_18px_-6px_rgba(229,184,59,0.5)] sm:py-1.5 sm:text-[11px]">
                     {project.badge}
                   </span>
-                  <span className="hidden items-center gap-1.5 rounded-full border border-white/95 bg-[#FCF7F2] px-3 py-1.5 text-[12px] font-medium text-[#3E4C44] shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_0_rgba(15,20,18,0.12),0_8px_16px_-6px_rgba(15,20,18,0.28),0_2px_4px_rgba(15,20,18,0.12)] sm:inline-flex">
+                  <span className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-[#0B0C0B]/90 px-3 py-1.5 text-[12px] font-medium text-[#D8DCD5] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.75)] sm:inline-flex">
                     <MapPin
                       weight="fill"
-                      className="h-3.5 w-3.5 text-[#D48400]"
+                      className="h-3.5 w-3.5 text-[#E5B83B]"
                     />
                     {project.location}
                   </span>
                 </div>
 
-                {/* Bottom-Left Copy: pure white text directly over photo on mobile, full editorial ivory card on desktop */}
-                <div className="absolute right-4 bottom-[74px] left-4 z-10 p-0 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:rounded-[20px] sm:border sm:border-[#E8E0D6] sm:bg-[#FCF7F2]/96 sm:p-6 sm:shadow-[0_12px_28px_-18px_rgba(15,20,18,0.22)] lg:max-w-[46%]">
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] sm:hidden">
+                {/* Bottom-Left Copy: pure white text over photo on mobile, dark obsidian card on desktop */}
+                <div className="absolute right-4 bottom-[74px] left-4 z-10 p-0 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:rounded-[20px] sm:border sm:border-[#E5B83B]/25 sm:bg-[#121311]/94 sm:p-6 sm:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.8)] lg:max-w-[46%]">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)] sm:hidden">
                     <MapPin
                       weight="fill"
-                      className="h-3.5 w-3.5 text-[#F5AE00]"
+                      className="h-3.5 w-3.5 text-[#E5B83B]"
                     />
                     <span>{project.location}</span>
                   </div>
 
-                  <h3 className="mt-1 font-display text-[21px] font-medium tracking-tight text-white leading-[1.15] drop-shadow-[0_2px_12px_rgba(0,0,0,0.48)] sm:mt-0 sm:text-[23px] sm:text-[#0F1412] sm:drop-shadow-none lg:text-[26px]">
+                  <h3 className="mt-1 font-display text-[21px] font-bold tracking-tight text-white leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:mt-0 sm:text-[23px] sm:text-[#F5F2EB] sm:drop-shadow-none lg:text-[26px]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2 hidden text-[14.5px] leading-relaxed text-[#3E4C44] sm:block">
+                  <p className="mt-2 hidden text-[14.5px] leading-relaxed text-[#A3A8A0] sm:block">
                     {project.summary}
                   </p>
 
                   <div className="mt-4 hidden flex-wrap items-center gap-2 sm:flex">
-                    <span className="rounded-full border border-[#E5DDD2] bg-white px-3 py-1 font-mono text-[11.5px] font-medium text-[#0F1412]">
+                    <span className="rounded-full border border-white/12 bg-[#1B1D19] px-3 py-1 font-mono text-[11.5px] font-medium text-[#F5F2EB]">
                       {project.capacity}
                     </span>
-                    <span className="rounded-full bg-[#F5AE00] px-3 py-1 font-mono text-[11.5px] font-semibold text-[#042A47]">
+                    <span className="rounded-full bg-gradient-to-br from-[#FCE08B] to-[#C69214] px-3 py-1 font-mono text-[11.5px] font-bold text-[#0B0C0B]">
                       {project.saving}
                     </span>
                   </div>
@@ -270,7 +274,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                     dimRefs.current[index] = el;
                   }}
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-20 bg-[#0F1412] will-change-[opacity]"
+                  className="pointer-events-none absolute inset-0 z-20 bg-[#050605] will-change-[opacity]"
                   style={{ opacity: 0 }}
                 />
               </div>
@@ -322,20 +326,20 @@ function ProjectCutoutAction({
           onSelectProject?.(`${project.category} · ${project.title}`)
         }
         aria-label={`Solicitar orçamento semelhante a ${project.title}`}
-        className="group/btn flex items-center gap-2.5 rounded-tl-[16px] py-2 pr-1 pl-3.5 text-[#0F1412] outline-none sm:gap-5 sm:rounded-tl-[20px] sm:py-3.5 sm:pl-6"
+        className="group/btn flex items-center gap-2.5 rounded-tl-[16px] py-2 pr-1 pl-3.5 text-[#F5F2EB] outline-none sm:gap-5 sm:rounded-tl-[20px] sm:py-3.5 sm:pl-6"
         style={{ background: ground }}
       >
         <span className="flex flex-col leading-tight">
-          <span className="font-display text-[13px] font-semibold tracking-[-0.015em] text-[#0F1412] sm:text-[18px]">
+          <span className="font-display text-[13px] font-bold tracking-[-0.015em] text-[#F5F2EB] sm:text-[18px]">
             {project.category}
           </span>
-          <span className="text-[10.5px] text-[#4C5B53] underline-offset-4 group-hover/btn:underline group-focus-visible/btn:underline sm:text-[13.5px]">
+          <span className="text-[10.5px] text-[#B3B8B0] underline-offset-4 group-hover/btn:text-[#FCE08B] group-hover/btn:underline group-focus-visible/btn:underline sm:text-[13.5px]">
             Solicitar orçamento parecido
           </span>
         </span>
 
         <span
-          className="grid size-9 place-items-center rounded-full transition-transform duration-200 ease-out group-hover/btn:rotate-45 group-active/btn:scale-90 group-focus-visible/btn:outline-2 group-focus-visible/btn:outline-offset-2 sm:size-[50px]"
+          className="grid size-9 place-items-center rounded-full shadow-[0_6px_18px_-4px_rgba(229,184,59,0.5)] transition-transform duration-200 ease-out group-hover/btn:rotate-45 group-active/btn:scale-90 group-focus-visible/btn:outline-2 group-focus-visible/btn:outline-offset-2 sm:size-[50px]"
           style={{
             background: accent.bg,
             color: accent.icon,

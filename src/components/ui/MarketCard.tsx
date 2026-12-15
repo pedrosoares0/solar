@@ -1,6 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios — adapted with warm beige & solar gold surface support for Starlux Energia Solar.
+// Market Card by Louis Studios — adapted with obsidian & brushed metallic gold surface support for W Upper Energy.
 
 import * as React from "react";
 
@@ -953,14 +953,14 @@ export function MarketCard({
   defaultIndex,
   onIndexChange,
   onHoverChange,
-  accent = "#F5AE00",
-  cardColor = "#F4ECE2",
-  textColor = "#042A47",
-  lineColor = "#D48400",
-  downColor = "#D48400",
-  upColor = "#F5AE00",
+  accent = "#E5B83B",
+  cardColor = "#161815",
+  textColor = "#F5F2EB",
+  lineColor = "#E5B83B",
+  downColor = "#B88616",
+  upColor = "#E5B83B",
   background = "transparent",
-  theme = "light",
+  theme = "dark",
   fill = 1,
   interactive = false,
   revealed = true,
