@@ -1,39 +1,42 @@
 import { motion } from 'motion/react';
 import {
-  Buildings,
+  Gauge,
   Lightning,
   Wrench,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/clr';
 import { Reveal, SNAPPY_EASE } from './ui/Primitives';
 
 const PILLARS = [
   {
-    icon: Lightning,
-    title: 'Solar Fotovoltaica & Geradores',
+    icon: Gauge,
+    title: 'Dimensionamento & Engenharia Real',
     detail:
-      'Soluções completas que unem geração fotovoltaica de alta performance e geradores de energia para casas, propriedades rurais e empresas.',
+      'Estudo personalizado da conta de luz e do telhado para casas, sobrados, lojas, pavilhões, escritórios e indústrias com retorno comprovado.',
     meta: `CNPJ ${COMPANY.cnpj}`,
     illustration: '/images/battery-storage.png',
-    illustrationAlt: 'Ilustração técnica de geração solar fotovoltaica e autonomia energética',
+    illustrationAlt:
+      'Ilustração técnica de dimensionamento solar fotovoltaico e economia energética',
   },
   {
-    icon: Buildings,
-    title: 'Estruturas de Solo & Arquitetura BIPV',
+    icon: Lightning,
+    title: 'Instalação Elétrica & Homologação',
     detail:
-      'Montagem de estruturas metálicas de solo de alta resistência e integração arquitetônica BIPV em coberturas e fachadas modernas.',
-    meta: 'Solo · BIPV · Industrial',
+      'Montagem de quadros, proteções CC/CA, aterramento, adequação de padrão, emissão de ART e aprovação completa na RGE ou CEEE Equatorial.',
+    meta: 'RGE · CEEE Equatorial',
     illustration: '/images/commercial-solar.png',
-    illustrationAlt: 'Ilustração técnica de módulos fotovoltaicos e estrutura metálica de solo',
+    illustrationAlt:
+      'Ilustração técnica de sistema solar fotovoltaico residencial e comercial',
   },
   {
     icon: Wrench,
-    title: 'Montagem Industrial & Base em Camaquã',
+    title: 'Base em Gravataí & Pós-Venda Próximo',
     detail:
-      'Sede no Centro de Camaquã – RS com suporte próximo, obras elétricas industriais, homologação na concessionária e pós-venda ágil.',
-    meta: 'Camaquã & Costa Doce',
+      'Sede na Rua Olinda em Gravataí – RS, com atendimento ágil na Região Metropolitana, limpeza de módulos, manutenção preventiva e suporte técnico.',
+    meta: 'Gravataí · Região Metrop.',
     illustration: '/images/monitoring.png',
-    illustrationAlt: 'Ilustração técnica de monitoramento energético e suporte técnico',
+    illustrationAlt:
+      'Ilustração técnica de monitoramento de geração solar e suporte técnico',
   },
 ] as const;
 
@@ -48,29 +51,29 @@ export function AboutAndTestimonials() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <Reveal className="lg:col-span-7">
             <h2 className="text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl lg:text-[3.3rem] leading-[1.04]">
-              Raízes em Camaquã, engenharia solar e{' '}
+              Base em Gravataí,{' '}
               <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                geradores
+                engenharia solar
               </span>{' '}
-              de alto impacto.
+              e atendimento direto.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-[14.5px] leading-[1.6] text-[#9FA49C] sm:text-[16.5px] sm:leading-[1.68]">
               <span className="sm:hidden">
-                Base no Centro de Camaquã – RS, levando energia solar,
-                estruturas de solo, geradores e montagem industrial para toda a
-                região.
+                Sede na Rua Olinda em Gravataí – RS, levando energia solar
+                residencial e empresarial com projeto, instalação e homologação
+                completa.
               </span>
               <span className="hidden sm:inline">
-                Com sede no Centro de Camaquã – RS, a{' '}
+                Com base na Rua Olinda em Gravataí – RS, a{' '}
                 <strong className="font-semibold text-[#FCE08B]">
                   {COMPANY.brand}
                 </strong>{' '}
-                entrega a energia que você precisa para a sua vida: projetos
-                fotovoltaicos, estruturas metálicas de solo, geradores, BIPV e
-                montagem industrial com rigor técnico.
+                atende Gravataí, Cachoeirinha, Porto Alegre e Região
+                Metropolitana com dimensionamento honesto, instalação elétrica
+                segura, homologação na concessionária e pós-venda próximo.
               </span>
             </p>
           </Reveal>

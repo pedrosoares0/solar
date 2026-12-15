@@ -7,7 +7,7 @@ import {
   HouseLine,
   Sun,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/clr';
 import { PrimaryCta, Reveal } from './ui/Primitives';
 import MarketCard from './ui/MarketCard';
 import { cn } from '../lib/cn';
@@ -78,7 +78,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
       55,
       Math.round(monthlyBill * (1 - coverageRatio))
     );
-    // Média tarifária RS (~R$ 0,88/kWh) e geração na Costa Doce / RS (~1.440 kWh/kWp/ano)
+    // Média tarifária RS (~R$ 0,88/kWh) e geração na Região Metropolitana de Porto Alegre / RS (~1.440 kWh/kWp/ano)
     const annualKwhOffset = annualSavings / 0.88;
     const recommendedKwp = Math.max(
       2.5,
@@ -282,7 +282,7 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
               </div>
             </div>
 
-            {/* Optional Hybrid Backup / Generator Toggle */}
+            {/* Optional Hybrid Battery Storage Toggle */}
             <button
               type="button"
               role="switch"
@@ -313,12 +313,12 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
 
                 <div className="min-w-0">
                   <div className="text-[13px] font-semibold text-[#F5F2EB] sm:text-[13.5px]">
-                    Backup Híbrido / Gerador ({calc.suggestedBatteryKwh} kWh)
+                    Sistema Híbrido com Bateria ({calc.suggestedBatteryKwh} kWh)
                   </div>
                   <p className="mt-0.5 text-[11.5px] leading-snug text-[#9FA49C] sm:text-[12.5px]">
                     {withBattery
-                      ? `Energia contínua mesmo em quedas da rede e até ${calc.withBatteryPercent}% de economia.`
-                      : `Ative para incluir reserva contra quedas da rede (${calc.noBatteryPercent}% → ${calc.withBatteryPercent}%).`}
+                      ? `Armazenamento para uso noturno e até ${calc.withBatteryPercent}% de economia estimada.`
+                      : `Ative para simular armazenamento solar com maior autonomia (${calc.noBatteryPercent}% → ${calc.withBatteryPercent}%).`}
                   </p>
                 </div>
               </div>
@@ -394,8 +394,8 @@ export function SavingsSimulator({ onApplySimulation }: SavingsSimulatorProps) {
             {/* Disclaimer + CTA */}
             <div className="flex flex-col gap-3 px-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-1">
               <p className="text-[11.5px] text-[#9FA49C] sm:max-w-[34ch] sm:text-xs">
-                Estimativa para Camaquã e Rio Grande do Sul — confirmada pela
-                engenharia W Upper Energy sem compromisso.
+                Estimativa para Gravataí e Região Metropolitana do RS — confirmada pela
+                engenharia da CLR Energia Solar sem compromisso.
               </p>
 
               <PrimaryCta

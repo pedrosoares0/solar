@@ -85,8 +85,8 @@ export default function App() {
     setSimulation(summary);
     setSelectedService(
       summary.profile === 'Empresa'
-        ? 'Empresas & BIPV'
-        : 'Energia Solar Residencial / Rural'
+        ? 'Energia Solar Comercial & Empresarial'
+        : 'Energia Solar Residencial'
     );
   };
 

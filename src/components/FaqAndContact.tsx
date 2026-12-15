@@ -6,9 +6,9 @@ import {
   Check,
   CheckCircle,
   Copy,
-  EnvelopeSimple,
   Gauge,
   HouseLine,
+  InstagramLogo,
   Lightning,
   MapPin,
   Phone,
@@ -16,7 +16,7 @@ import {
   Wrench,
   X,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/clr';
 import { PrimaryCta, Reveal, SNAPPY_EASE } from './ui/Primitives';
 import type { SimulationSummary } from './SavingsSimulator';
 import { cn } from '../lib/cn';
@@ -30,8 +30,8 @@ interface FaqAndContactProps {
 interface FormValues {
   name: string;
   phone: string;
-  email: string;
   location: string;
+  monthlyBill: string;
   service: string;
   message: string;
 }
@@ -40,48 +40,48 @@ type FormStatus = 'idle' | 'submitting' | 'success';
 
 const SOLUTION_OPTIONS = [
   {
-    id: 'Energia Solar Residencial / Rural',
-    label: 'Solar Residencial / Rural',
+    id: 'Energia Solar Residencial',
+    label: 'Solar Residencial',
     icon: HouseLine,
   },
   {
-    id: 'Geradores & Backup',
-    label: 'Geradores & Backup',
-    icon: Lightning,
-  },
-  {
-    id: 'Estrutura de Solo',
-    label: 'Estrutura de Solo',
-    icon: Gauge,
-  },
-  {
-    id: 'Empresas & BIPV',
-    label: 'Empresas & BIPV',
+    id: 'Energia Solar Comercial & Empresarial',
+    label: 'Comercial & Empresarial',
     icon: Buildings,
   },
   {
-    id: 'Montagem Industrial / Manutenção',
-    label: 'Montagem / Manutenção',
+    id: 'Dimensionamento & Engenharia',
+    label: 'Dimensionamento',
+    icon: Gauge,
+  },
+  {
+    id: 'Instalação Elétrica & Homologação',
+    label: 'Adequação & Homologação',
+    icon: Lightning,
+  },
+  {
+    id: 'Manutenção Preventiva & Limpeza',
+    label: 'Manutenção / Limpeza',
     icon: Wrench,
   },
 ] as const;
 
 function resolveSolutionId(incoming: string | null): string {
-  if (!incoming) return 'Energia Solar Residencial / Rural';
+  if (!incoming) return 'Energia Solar Residencial';
   const lower = incoming.toLowerCase();
-  if (lower.includes('gerador') || lower.includes('autonomia') || lower.includes('backup')) {
-    return 'Geradores & Backup';
+  if (lower.includes('comerc') || lower.includes('empresar') || lower.includes('indústr') || lower.includes('pavilh')) {
+    return 'Energia Solar Comercial & Empresarial';
   }
-  if (lower.includes('solo') || lower.includes('konrad') || lower.includes('usina')) {
-    return 'Estrutura de Solo';
+  if (lower.includes('dimension')) {
+    return 'Dimensionamento & Engenharia';
   }
-  if (lower.includes('bipv') || lower.includes('empresar') || lower.includes('comerc')) {
-    return 'Empresas & BIPV';
+  if (lower.includes('elétrica') || lower.includes('padrão') || lower.includes('homolog')) {
+    return 'Instalação Elétrica & Homologação';
   }
-  if (lower.includes('montagem') || lower.includes('industrial') || lower.includes('manuten')) {
-    return 'Montagem Industrial / Manutenção';
+  if (lower.includes('manuten') || lower.includes('limpeza') || lower.includes('suporte')) {
+    return 'Manutenção Preventiva & Limpeza';
   }
-  return 'Energia Solar Residencial / Rural';
+  return 'Energia Solar Residencial';
 }
 
 export function FaqAndContact({
@@ -91,16 +91,16 @@ export function FaqAndContact({
 }: FaqAndContactProps) {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [showNotesMobile, setShowNotesMobile] = useState(false);
-  const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>(
     {}
   );
   const [values, setValues] = useState<FormValues>({
     name: '',
     phone: '',
-    email: '',
     location: '',
-    service: 'Energia Solar Residencial / Rural',
+    monthlyBill: '',
+    service: 'Energia Solar Residencial',
     message: '',
   });
 
@@ -113,13 +113,13 @@ export function FaqAndContact({
     }
   }, [selectedService]);
 
-  const handleCopy = (field: 'phone' | 'email', text: string) => {
+  const handleCopyPhone = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(text).catch(() => {});
+      navigator.clipboard.writeText(COMPANY.phone).catch(() => {});
     }
-    setCopiedField(field);
+    setCopiedPhone(true);
     window.setTimeout(() => {
-      setCopiedField((curr) => (curr === field ? null : curr));
+      setCopiedPhone(false);
     }, 1800);
   };
 
@@ -130,9 +130,6 @@ export function FaqAndContact({
     }
     if (values.phone.trim().length < 10) {
       nextErrors.phone = 'Informe seu WhatsApp ou telefone com DDD.';
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-      nextErrors.email = 'Informe um endereço de e-mail válido.';
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -151,9 +148,9 @@ export function FaqAndContact({
     setValues({
       name: '',
       phone: '',
-      email: '',
       location: '',
-      service: 'Energia Solar Residencial / Rural',
+      monthlyBill: '',
+      service: 'Energia Solar Residencial',
       message: '',
     });
     setErrors({});
@@ -180,28 +177,28 @@ export function FaqAndContact({
           <div className="lg:col-span-5">
             <Reveal>
               <h2 className="text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl leading-[1.04]">
-                Solicite seu projeto gratuito em{' '}
+                Solicite seu orçamento grátis em{' '}
                 <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                  Camaquã e RS.
+                  Gravataí e região.
                 </span>
               </h2>
 
               <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.6] text-[#9FA49C] sm:mt-4 sm:text-[15.5px] sm:leading-[1.65]">
                 <span className="sm:hidden">
-                  Proposta sob medida de energia solar, estrutura de solo ou
-                  gerador — direto com nossa engenharia.
+                  Orçamento gratuito sob medida para sua casa ou empresa —
+                  direto com a equipe técnica da CLR Energia Solar.
                 </span>
                 <span className="hidden sm:inline">
-                  Analisamos seu consumo e estruturamos uma proposta técnica e
-                  financeira clara pelo WhatsApp — seja para telhado, estrutura
-                  de solo, gerador ou projeto industrial.
+                  Analisamos sua conta de luz e montamos uma proposta técnica e
+                  financeira transparente pelo WhatsApp — com atendimento em
+                  Gravataí, Cachoeirinha, Porto Alegre e Região Metropolitana.
                 </span>
               </p>
             </Reveal>
 
-            {/* Framed Dark Obsidian Contact Channels Tray */}
+            {/* Framed Dark Obsidian Contact Channels Tray (Verified Channels Only) */}
             <div className="mt-8 space-y-2 rounded-[24px] border border-[#E5B83B]/18 bg-[#121311] p-2">
-              {/* Direct WhatsApp / Phone */}
+              {/* Direct WhatsApp / Phone with Copy Button */}
               <div className="group flex items-center justify-between gap-3 rounded-[17px] border border-white/[0.08] bg-[#161715] p-3.5 transition-colors hover:border-[#E5B83B]/35">
                 <a
                   href={COMPANY.whatsappHref}
@@ -224,11 +221,11 @@ export function FaqAndContact({
 
                 <button
                   type="button"
-                  onClick={() => handleCopy('phone', COMPANY.phone)}
+                  onClick={handleCopyPhone}
                   aria-label="Copiar número de WhatsApp"
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-[#0E100E] px-2.5 py-1.5 text-[11.5px] font-medium text-[#D8DCD5] transition-colors hover:border-[#E5B83B]/45 hover:text-[#FCE08B]"
                 >
-                  {copiedField === 'phone' ? (
+                  {copiedPhone ? (
                     <>
                       <Check weight="bold" className="h-3.5 w-3.5 text-[#E5B83B]" />
                       <span className="text-[#FCE08B]">Copiado</span>
@@ -242,46 +239,33 @@ export function FaqAndContact({
                 </button>
               </div>
 
-              {/* Official Email */}
-              <div className="group flex items-center justify-between gap-3 rounded-[17px] border border-white/[0.08] bg-[#161715] p-3.5 transition-colors hover:border-[#E5B83B]/35">
-                <a
-                  href={COMPANY.emailHref}
-                  className="flex min-w-0 flex-1 items-center gap-3.5"
-                >
+              {/* Official Instagram */}
+              <a
+                href={COMPANY.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-[17px] border border-white/[0.08] bg-[#161715] p-3.5 transition-colors hover:border-[#E5B83B]/35"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-white/[0.06] text-[#E5B83B]">
-                    <EnvelopeSimple weight="fill" className="h-[18px] w-[18px]" />
+                    <InstagramLogo weight="fill" className="h-[19px] w-[19px]" />
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11.5px] font-medium text-[#9FA49C]">
-                      E-mail direto · Projetos &amp; Orçamentos
+                      Instagram Oficial · Instalações &amp; Novidades
                     </div>
-                    <div className="truncate text-[14px] font-semibold text-[#F5F2EB]">
-                      {COMPANY.email}
+                    <div className="truncate text-[14.5px] font-semibold text-[#F5F2EB]">
+                      {COMPANY.instagramHandle}
                     </div>
                   </div>
-                </a>
+                </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopy('email', COMPANY.email)}
-                  aria-label="Copiar endereço de e-mail"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-[#0E100E] px-2.5 py-1.5 text-[11.5px] font-medium text-[#D8DCD5] transition-colors hover:border-[#E5B83B]/45 hover:text-[#FCE08B]"
-                >
-                  {copiedField === 'email' ? (
-                    <>
-                      <Check weight="bold" className="h-3.5 w-3.5 text-[#E5B83B]" />
-                      <span className="text-[#FCE08B]">Copiado</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy weight="regular" className="h-3.5 w-3.5" />
-                      <span>Copiar</span>
-                    </>
-                  )}
-                </button>
-              </div>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#0E100E] text-[#D8DCD5] transition-transform duration-200 group-hover:rotate-45 group-hover:border-[#E5B83B]/45 group-hover:text-[#FCE08B]">
+                  <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
+                </span>
+              </a>
 
-              {/* Camaquã Office / Google Maps */}
+              {/* Gravataí Office / Google Maps */}
               <a
                 href={COMPANY.mapsUrl}
                 target="_blank"
@@ -294,10 +278,10 @@ export function FaqAndContact({
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11.5px] font-medium text-[#9FA49C]">
-                      Sede · Centro, Camaquã – RS
+                      Sede em Gravataí – RS · Ver no Google Maps
                     </div>
                     <div className="text-[13.5px] font-medium leading-snug text-[#F5F2EB]">
-                      {COMPANY.address}, {COMPANY.postal}
+                      {COMPANY.address}
                     </div>
                   </div>
                 </div>
@@ -316,11 +300,11 @@ export function FaqAndContact({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check weight="bold" className="h-3.5 w-3.5 text-[#E5B83B]" />
-                Solar + Geradores
+                Homologação RGE / CEEE
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check weight="bold" className="h-3.5 w-3.5 text-[#E5B83B]" />
-                Sede em Camaquã – RS
+                Sede em Gravataí – RS
               </span>
             </div>
           </div>
@@ -329,7 +313,7 @@ export function FaqAndContact({
           <div className="lg:col-span-7">
             <div className="rounded-[24px] border border-[#E5B83B]/20 bg-[#121311] p-1.5 sm:rounded-[30px] sm:p-3">
               <div className="overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#161715] p-4 shadow-[0_28px_64px_-34px_rgba(0,0,0,0.9)] sm:rounded-[24px] sm:p-8 lg:p-9">
-                {/* Attached Simulator / Project Context Pill */}
+                {/* Attached Simulator / Project Context Banner */}
                 <AnimatePresence>
                   {hasRichContext && status !== 'success' && (
                     <motion.div
@@ -344,7 +328,7 @@ export function FaqAndContact({
                         </div>
                         <div className="mt-0.5 font-mono text-[11px] text-[#F5F2EB] sm:text-[11.5px]">
                           {simulation
-                            ? `${simulation.profile} · R$ ${simulation.monthlyBill.toLocaleString('pt-BR')}/mês · ~${simulation.recommendedKwp.toFixed(1).replace('.', ',')} kWp ${simulation.withBattery ? '+ Backup' : ''} (economia ~R$ ${simulation.annualSavings.toLocaleString('pt-BR')}/ano)`
+                            ? `${simulation.profile} · R$ ${simulation.monthlyBill.toLocaleString('pt-BR')}/mês · ~${simulation.recommendedKwp.toFixed(1).replace('.', ',')} kWp ${simulation.withBattery ? '+ Bateria' : ''} (economia ~R$ ${simulation.annualSavings.toLocaleString('pt-BR')}/ano)`
                             : selectedService}
                         </div>
                       </div>
@@ -380,8 +364,8 @@ export function FaqAndContact({
                       <strong className="font-semibold text-[#FCE08B]">
                         {values.name}
                       </strong>
-                      . A equipe técnica da W Upper Energy vai analisar seu
-                      projeto de{' '}
+                      . A equipe técnica da CLR Energia Solar vai analisar seu
+                      pedido de{' '}
                       <strong className="font-semibold text-[#FCE08B]">
                         {selectedSolutionLabel}
                       </strong>{' '}
@@ -456,7 +440,7 @@ export function FaqAndContact({
 
                     <div className="border-t border-white/[0.08] pt-4 sm:pt-5">
                       <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9FA49C] sm:text-[11px]">
-                        2. Seus dados para contato
+                        2. Seus dados para orçamento grátis
                       </span>
 
                       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
@@ -530,42 +514,10 @@ export function FaqAndContact({
                       <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
                         <div className="flex flex-col gap-1.5">
                           <label
-                            htmlFor="contact-email"
-                            className="text-[12.5px] font-medium text-[#F5F2EB] sm:text-[13px]"
-                          >
-                            E-mail <span className="text-[#E5B83B]">*</span>
-                          </label>
-                          <input
-                            id="contact-email"
-                            type="email"
-                            autoComplete="email"
-                            value={values.email}
-                            onChange={(e) => {
-                              setValues({ ...values, email: e.target.value });
-                              if (errors.email)
-                                setErrors({ ...errors, email: undefined });
-                            }}
-                            placeholder="voce@exemplo.com.br"
-                            className={cn(
-                              'w-full rounded-[13px] border bg-[#0E100E] px-3.5 py-2.5 text-[16px] text-[#F5F2EB] placeholder:text-[#6F756E] transition-[background-color,border-color,box-shadow] focus:border-[#E5B83B] focus:bg-[#121411] focus:outline-none focus:ring-4 focus:ring-[#E5B83B]/20 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]',
-                              errors.email
-                                ? 'border-[#E05245] focus:border-[#E05245] focus:ring-[#E05245]/20'
-                                : 'border-white/12'
-                            )}
-                          />
-                          {errors.email && (
-                            <p className="text-xs font-medium text-[#F27A6E]">
-                              {errors.email}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="flex flex-col gap-1.5">
-                          <label
                             htmlFor="contact-location"
                             className="text-[12.5px] font-medium text-[#F5F2EB] sm:text-[13px]"
                           >
-                            Cidade / Localidade{' '}
+                            Cidade / Bairro{' '}
                             <span className="font-normal text-[#8D928A]">
                               (opcional)
                             </span>
@@ -578,7 +530,32 @@ export function FaqAndContact({
                             onChange={(e) =>
                               setValues({ ...values, location: e.target.value })
                             }
-                            placeholder="Ex.: Camaquã, Cristal, Tapes, São Lourenço do Sul"
+                            placeholder="Ex.: Gravataí, Cachoeirinha, Porto Alegre"
+                            className="w-full rounded-[13px] border border-white/12 bg-[#0E100E] px-3.5 py-2.5 text-[16px] text-[#F5F2EB] placeholder:text-[#6F756E] transition-[background-color,border-color,box-shadow] focus:border-[#E5B83B] focus:bg-[#121411] focus:outline-none focus:ring-4 focus:ring-[#E5B83B]/20 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
+                          />
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="contact-bill"
+                            className="text-[12.5px] font-medium text-[#F5F2EB] sm:text-[13px]"
+                          >
+                            Valor médio da conta de luz{' '}
+                            <span className="font-normal text-[#8D928A]">
+                              (opcional)
+                            </span>
+                          </label>
+                          <input
+                            id="contact-bill"
+                            type="text"
+                            value={values.monthlyBill}
+                            onChange={(e) =>
+                              setValues({
+                                ...values,
+                                monthlyBill: e.target.value,
+                              })
+                            }
+                            placeholder="Ex.: R$ 550/mês"
                             className="w-full rounded-[13px] border border-white/12 bg-[#0E100E] px-3.5 py-2.5 text-[16px] text-[#F5F2EB] placeholder:text-[#6F756E] transition-[background-color,border-color,box-shadow] focus:border-[#E5B83B] focus:bg-[#121411] focus:outline-none focus:ring-4 focus:ring-[#E5B83B]/20 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
                           />
                         </div>
@@ -616,7 +593,7 @@ export function FaqAndContact({
                           onChange={(e) =>
                             setValues({ ...values, message: e.target.value })
                           }
-                          placeholder="Tipo de telhado ou terreno para solo, média da conta de luz ou necessidade de gerador."
+                          placeholder="Tipo de telhado, consumo mensal aproximado ou se é residência, loja, pavilhão ou escritório."
                           className="w-full resize-none rounded-[13px] border border-white/12 bg-[#0E100E] px-3.5 py-2.5 text-[16px] text-[#F5F2EB] placeholder:text-[#6F756E] transition-[background-color,border-color,box-shadow] focus:border-[#E5B83B] focus:bg-[#121411] focus:outline-none focus:ring-4 focus:ring-[#E5B83B]/20 sm:rounded-[14px] sm:px-4 sm:py-3 sm:text-[14.5px]"
                         />
                       </div>

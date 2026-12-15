@@ -1,6 +1,6 @@
-# W Upper Energy — Energia Solar Fotovoltaica e Geradores (Camaquã – RS)
+# CLR Energia Solar — Energia Solar Fotovoltaica (Gravataí – RS)
 
-Landing page arrojada (Preto Obsidiana + Dourado Metálico + *Space Grotesk*) e simulador de economia em Reais (`R$`) para a **W Upper Energy** (*W. de A. da Costa W. Upper Energy*, Camaquã – RS).
+Landing page em Preto Obsidiana & Dourado Metálico (*Space Grotesk*) com seção de método em destaque dourado e simulador de economia em Reais (`R$`) para a **CLR Energia Solar** (*Mauro Cristiano Dorneles Ribas — CLR Energia Solar*, Gravataí – RS).
 
 ## Stack
 
@@ -14,12 +14,12 @@ Landing page arrojada (Preto Obsidiana + Dourado Metálico + *Space Grotesk*) e 
 
 ```text
 ├── public/
-│   ├── favicon-upper.svg         # Favicon metálico dourado da marca
+│   ├── favicon-clr.svg           # Favicon geométrico dourado da CLR
 │   └── images/                   # Fotografias e ilustrações técnicas
 ├── src/
-│   ├── components/               # Seções dark-luxury da landing page
-│   │   └── ui/                   # UpperEnergyLogo, MarketCard, FlexCarousel, Primitives...
-│   ├── data/upperenergy.ts       # Dados oficiais, obra real, etapas e FAQs
+│   ├── components/               # Seções da landing page (incluindo ProcessTimeline dourada)
+│   │   └── ui/                   # ClrLogo, MarketCard, FlexCarousel, Primitives...
+│   ├── data/clr.ts               # Dados verificados da CLR Energia Solar, serviços, etapas e FAQs
 │   ├── lib/cn.ts                 # Utilitário de classes Tailwind
 │   ├── App.tsx
 │   ├── index.css

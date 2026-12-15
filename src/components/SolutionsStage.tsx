@@ -3,10 +3,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Buildings,
-  Factory,
   Gauge,
   HouseLine,
   Lightning,
+  ShieldCheck,
   Wrench,
 } from '@phosphor-icons/react';
 import { Reveal } from './ui/Primitives';
@@ -26,51 +26,51 @@ interface BenefitSolutionItem {
 
 const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   {
-    id: 'fotovoltaico',
-    title: 'Energia Solar Residencial & Rural',
+    id: 'residencial',
+    title: 'Energia Solar Residencial',
     description:
-      'Kits fotovoltaicos de alta eficiência dimensionados para cortar até 90% da conta de luz em residências, sítios e propriedades rurais.',
+      'Redução de até 90% na conta de luz em casas e sobrados com sistema fotovoltaico dimensionado para o consumo real da sua família.',
     image: '/images/service-fotovoltaico.jpg',
     icon: HouseLine,
   },
   {
-    id: 'geradores',
-    title: 'Geradores de Energia & Autonomia Total',
+    id: 'comercial',
+    title: 'Energia Solar Comercial & Empresarial',
     description:
-      'Soluções em geradores e sistemas híbridos para garantir energia contínua e proteção contra quedas da rede no campo, comércio e indústria.',
+      'Geração própria para lojas, pavilhões, escritórios e indústrias que buscam cortar custos fixos e ganhar previsibilidade energética.',
+    image: '/images/project-industria.jpg',
+    icon: Buildings,
+  },
+  {
+    id: 'dimensionamento',
+    title: 'Dimensionamento & Engenharia Fotovoltaica',
+    description:
+      'Estudo personalizado do histórico de consumo, orientação do telhado e irradiação local para entregar a potência exata sem desperdícios.',
+    image: '/images/about-engineering.jpg',
+    icon: Gauge,
+  },
+  {
+    id: 'instalacao-eletrica',
+    title: 'Instalação Elétrica & Adequação de Padrão',
+    description:
+      'Montagem de quadros elétricos, proteções CC/CA, aterramento e adequação do padrão de entrada dentro das normas técnicas vigentes.',
     image: '/images/service-aerotermia.jpg',
     icon: Lightning,
   },
   {
-    id: 'estrutura-solo',
-    title: 'Usinas & Estruturas Metálicas de Solo',
+    id: 'homologacao',
+    title: 'Homologação na Concessionária',
     description:
-      'Fabricação e montagem de estruturas metálicas de solo sob medida — como nossa obra de 16 módulos e inversor 10 kW em Galpões.',
+      'Elaboração do projeto técnico, emissão de ART e condução completa da aprovação junto à RGE ou CEEE Equatorial sem burocracia.',
     image: '/images/project-moradia.jpg',
-    icon: Gauge,
-  },
-  {
-    id: 'bipv',
-    title: 'Arquitetura Solar BIPV',
-    description:
-      'Integração direta de painéis solares à arquitetura de fachadas e coberturas modernas, unindo estética arrojada e geração limpa.',
-    image: '/images/service-climatizacao.jpg',
-    icon: Buildings,
-  },
-  {
-    id: 'industrial',
-    title: 'Montagem Industrial & Redes Elétricas',
-    description:
-      'Projetos empresariais de alta potência, obras de montagem industrial, adequação de quadros e redes de distribuição elétrica.',
-    image: '/images/project-industria.jpg',
-    icon: Factory,
+    icon: ShieldCheck,
   },
   {
     id: 'manutencao',
-    title: 'Engenharia, Homologação & Manutenção',
+    title: 'Manutenção Preventiva, Limpeza & Suporte Técnico',
     description:
-      'Planejamento técnico, aprovação completa na concessionária, monitoramento e suporte especializado em Camaquã e Costa Doce.',
-    image: '/images/about-engineering.jpg',
+      'Inspeção técnica de módulos, inversores, conectores e desempenho, além de limpeza especializada para preservar a geração ao longo dos anos.',
+    image: '/images/service-climatizacao.jpg',
     icon: Wrench,
   },
 ];
@@ -86,15 +86,16 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.7rem] leading-[1.04]">
-            Engenharia solar e{' '}
+            Soluções completas em{' '}
             <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-              geradores
+              energia solar
             </span>{' '}
-            sem meio-termo.
+            do projeto ao pós-venda.
           </h2>
           <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
-            Do kit fotovoltaico residencial e estrutura de solo até geradores,
-            tecnologia BIPV e montagem industrial em Camaquã – RS.
+            Do dimensionamento para casas e empresas até a instalação elétrica,
+            homologação na RGE / CEEE Equatorial e manutenção preventiva em
+            Gravataí – RS.
           </p>
         </Reveal>
 

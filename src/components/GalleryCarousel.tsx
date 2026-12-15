@@ -6,51 +6,51 @@ import { Reveal } from './ui/Primitives';
 const GALLERY_ITEMS: FlexCarouselItem[] = [
   {
     src: '/images/project-moradia.jpg',
-    alt: 'Sistema fotovoltaico em estrutura de solo instalado pela W Upper Energy',
-    title: 'Família Konrad · Galpões',
-    subtitle: '16 módulos fotovoltaicos · Inversor 10 kW · Estrutura de Solo',
-  },
-  {
-    src: '/images/service-aerotermia.jpg',
-    alt: 'Geradores de energia e sistemas de backup para autonomia energética',
-    title: 'Geradores & Autonomia',
-    subtitle: 'Segurança energética contínua contra quedas da rede',
+    alt: 'Sistema fotovoltaico residencial dimensionado pela CLR Energia Solar',
+    title: 'Energia Solar Residencial',
+    subtitle: 'Redução de até 90% na conta de luz em casas e sobrados',
   },
   {
     src: '/images/project-industria.jpg',
-    alt: 'Usina solar empresarial e montagem industrial no Rio Grande do Sul',
-    title: 'Montagem Industrial & Elétrica',
-    subtitle: 'Projetos comerciais, industriais e redes de alta demanda',
-  },
-  {
-    src: '/images/service-climatizacao.jpg',
-    alt: 'Arquitetura solar integrada BIPV em coberturas e fachadas modernas',
-    title: 'Arquitetura Solar BIPV',
-    subtitle: 'Módulos integrados à estética do imóvel com alta eficiência',
-  },
-  {
-    src: '/images/service-fotovoltaico.jpg',
-    alt: 'Sistema fotovoltaico residencial instalado em cobertura inclinada',
-    title: 'Fotovoltaico Residencial',
-    subtitle: 'Geração própria de alto rendimento sob o sol do RS',
-  },
-  {
-    src: '/images/gallery-solar-detail.jpg',
-    alt: 'Detalhe de painéis monocristalinos de alta potência da W Upper Energy',
-    title: 'Alta Performance',
-    subtitle: 'Módulos certificados com 25 anos de garantia de geração',
+    alt: 'Energia solar comercial e empresarial em pavilhões e indústrias no RS',
+    title: 'Comercial & Empresarial',
+    subtitle: 'Sistemas para lojas, pavilhões, escritórios e indústrias',
   },
   {
     src: '/images/about-engineering.jpg',
-    alt: 'Engenharia técnica e comissionamento da W Upper Energy em Camaquã',
-    title: 'Engenharia em Camaquã – RS',
-    subtitle: 'Do diagnóstico no local à homologação na concessionária',
+    alt: 'Dimensionamento e engenharia fotovoltaica da CLR Energia Solar em Gravataí',
+    title: 'Dimensionamento & Engenharia',
+    subtitle: 'Estudo personalizado do consumo e da estrutura do telhado',
+  },
+  {
+    src: '/images/service-aerotermia.jpg',
+    alt: 'Instalação elétrica, proteções CC/CA e adequação de padrão fotovoltaico',
+    title: 'Instalação Elétrica & Padrão',
+    subtitle: 'Quadros, proteções CC/CA, aterramento e normas técnicas',
+  },
+  {
+    src: '/images/service-fotovoltaico.jpg',
+    alt: 'Painéis fotovoltaicos de alto rendimento instalados em telhado residencial',
+    title: 'Homologação Completa',
+    subtitle: 'Projeto técnico, ART e aprovação junto à RGE / CEEE Equatorial',
+  },
+  {
+    src: '/images/gallery-solar-detail.jpg',
+    alt: 'Detalhe de módulos monocristalinos de alta eficiência da CLR Energia Solar',
+    title: 'Módulos de Alto Rendimento',
+    subtitle: 'Equipamentos selecionados com até 25 anos de garantia de geração',
+  },
+  {
+    src: '/images/service-climatizacao.jpg',
+    alt: 'Manutenção preventiva, limpeza de módulos e suporte técnico fotovoltaico',
+    title: 'Manutenção & Limpeza Técnica',
+    subtitle: 'Inspeção de módulos, inversores e desempenho contínuo',
   },
   {
     src: '/images/gallery-rs-region.jpg',
-    alt: 'Atuação da W Upper Energy em Camaquã, Costa Doce e Rio Grande do Sul',
-    title: 'Costa Doce & Rio Grande do Sul',
-    subtitle: 'Sede no Centro de Camaquã atendendo cidade e campo',
+    alt: 'Atuação da CLR Energia Solar em Gravataí, Cachoeirinha e Porto Alegre',
+    title: 'Gravataí & Região Metropolitana',
+    subtitle: 'Atendimento próximo em Gravataí, Cachoeirinha, Porto Alegre e entorno',
   },
 ];
 
@@ -71,15 +71,15 @@ export function GalleryCarousel() {
 
   return (
     <section
-      aria-label="Galeria de frentes e instalações da W Upper Energy em Camaquã e RS"
+      aria-label="Galeria de soluções da CLR Energia Solar em Gravataí e Região Metropolitana do RS"
       className="relative overflow-hidden bg-[#0B0C0B] py-8 text-[#F5F2EB] sm:py-14 lg:py-16"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-10 lg:px-12">
         <Reveal>
           <h2 className="text-[1.6rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.08] sm:text-3xl">
-            No campo, na cidade e na indústria —{' '}
+            Residências, comércios e empresas —{' '}
             <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-              energia de verdade.
+              energia solar que entrega.
             </span>
           </h2>
         </Reveal>

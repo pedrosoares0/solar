@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
-import { PROJECTS, type ProjectCase } from '../data/upperenergy';
+import { PROJECTS, type ProjectCase } from '../data/clr';
 import { Reveal } from './ui/Primitives';
 
 const GROUND = '#0B0C0B';
@@ -20,9 +20,9 @@ const ACCENT_BY_CATEGORY: Record<
   ProjectCase['category'],
   { bg: string; icon: string }
 > = {
-  'Estrutura Solo': { bg: '#E5B83B', icon: '#0B0C0B' },
-  'Geradores & Autonomia': { bg: '#E5B83B', icon: '#0B0C0B' },
-  'Empresarial & BIPV': { bg: '#E5B83B', icon: '#0B0C0B' },
+  Residencial: { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Comercial & Empresarial': { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Engenharia & Homologação': { bg: '#E5B83B', icon: '#0B0C0B' },
 };
 
 interface ProjectsBentoProps {
@@ -141,25 +141,26 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
     <section
       id="projetos"
       className="relative bg-[#0B0C0B] pt-12 pb-6 text-[#F5F2EB] sm:pt-24 sm:pb-8"
-      aria-label="Projetos e obras da W Upper Energy em Camaquã e Rio Grande do Sul"
+      aria-label="Projetos e soluções da CLR Energia Solar em Gravataí e Região Metropolitana do RS"
     >
       {/* Clean Editorial Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
         <div className="flex flex-col gap-3.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
             <h2 className="text-[1.75rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.06] sm:text-[2.75rem] sm:leading-[1.04]">
-              Obras de{' '}
+              Sistemas fotovoltaicos{' '}
               <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                alta potência
+                sob medida
               </span>{' '}
-              em solo, telhado e indústria.
+              para casas e empresas.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="hidden max-w-md sm:block md:text-right">
             <p className="text-[14px] leading-relaxed text-[#9FA49C] sm:text-[14.5px]">
-              Role para explorar nossas frentes de engenharia: estruturas de
-              solo, geradores, sistemas híbridos, BIPV e montagem industrial.
+              Role para explorar nossas frentes de atuação: solar residencial,
+              comercial e empresarial, adequação elétrica, homologação e
+              manutenção preventiva.
             </p>
           </Reveal>
         </div>

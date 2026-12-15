@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { List, X } from '@phosphor-icons/react';
-import { COMPANY, NAV_LINKS } from '../data/upperenergy';
+import { COMPANY, NAV_LINKS } from '../data/clr';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
-import { UpperEnergyLogo } from './ui/UpperEnergyLogo';
+import { ClrLogo } from './ui/ClrLogo';
 import { cn } from '../lib/cn';
 
 interface NavbarProps {
@@ -62,9 +62,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               ? 'border border-[#E5B83B]/25 bg-[#0E100E]/90 px-3 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.65)] backdrop-blur-xl'
               : 'border border-transparent bg-transparent px-0.5'
           )}
-          aria-label="W Upper Energy — Página inicial"
+          aria-label="CLR Energia Solar — Página inicial"
         >
-          <UpperEnergyLogo tone={scrolled ? 'gold' : 'dark'} />
+          <ClrLogo tone={scrolled ? 'gold' : 'dark'} />
         </a>
 
         {/* Clean Centered Desktop Links */}

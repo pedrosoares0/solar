@@ -1,6 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios — adapted with obsidian & brushed metallic gold surface support for W Upper Energy.
+// Market Card by Louis Studios — adapted with obsidian & brushed metallic gold surface support for CLR Energia Solar.
 
 import * as React from "react";
 

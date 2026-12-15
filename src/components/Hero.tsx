@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/clr';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
 
 interface HeroProps {
@@ -126,9 +126,9 @@ export function Hero({ onOpenContact }: HeroProps) {
           className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/45 bg-[#0B0C0B] p-[3px] pr-3.5 text-[12px] font-medium text-[#F5F2EB] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.42)]"
         >
           <span className="rounded-full bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] px-2.5 py-[2px] font-mono text-[11px] font-bold uppercase tracking-tight text-[#0B0C0B]">
-            Camaquã · RS
+            Gravataí · RS
           </span>
-          <span className="font-display text-white/92">Solar Fotovoltaica &amp; Geradores</span>
+          <span className="font-display text-white/92">Energia Solar Fotovoltaica</span>
         </motion.div>
 
         {/* 2. Bold Kinetic Space Grotesk Headline */}
@@ -138,12 +138,12 @@ export function Hero({ onOpenContact }: HeroProps) {
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
           className="mt-6 text-[2.55rem] font-bold leading-[1.03] tracking-[-0.04em] text-[#0B0C0B] sm:text-[3.65rem] md:text-[4.45rem]"
         >
-          A energia solar{' '}
+          Energia solar{' '}
           <span className="animate-gold-shimmer inline-block bg-gradient-to-r from-[#9E6D08] via-[#E5B83B] to-[#9E6D08] bg-clip-text pb-[0.04em] text-transparent">
-            de alta potência
+            sob medida
           </span>
           <br />
-          para a sua vida
+          para sua casa ou empresa
         </motion.h1>
 
         {/* 3. Bold Direct Subtext */}
@@ -151,13 +151,14 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
-          className="mt-4 max-w-[540px] text-[14.5px] leading-[1.6] text-[#111311]/78 sm:text-[15.5px]"
+          className="mt-4 max-w-[560px] text-[14.5px] leading-[1.6] text-[#111311]/78 sm:text-[15.5px]"
         >
-          Projetos fotovoltaicos, estruturas de solo, geradores e arquitetura
-          BIPV em Camaquã e Costa Doce.
+          Projetos fotovoltaicos residenciais e comerciais em Gravataí,
+          Cachoeirinha e Porto Alegre.
           <span className="hidden sm:inline">
             {' '}
-            Autonomia real, engenharia industrial e máxima performance.
+            Engenharia completa, instalação elétrica, homologação e até 90% de
+            economia na conta de luz.
           </span>
         </motion.p>
 
@@ -187,7 +188,7 @@ export function Hero({ onOpenContact }: HeroProps) {
       >
         <img
           src="/images/casa.webp"
-          alt="Residência contemporânea equipada com energia solar fotovoltaica W Upper Energy"
+          alt="Residência contemporânea equipada com energia solar fotovoltaica CLR Energia Solar"
           className="block w-full min-w-[130%] -translate-x-[11.5%] select-none object-cover object-bottom sm:min-w-full sm:translate-x-0"
         />
       </motion.div>
