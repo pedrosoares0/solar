@@ -81,7 +81,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-            className="block w-[78%] max-w-[290px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015] sm:w-[78%] sm:max-w-[520px]"
+            className="block w-[70%] max-w-[250px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015] sm:w-[70%] sm:max-w-[400px]"
           >
             <ClrLogo tone="monumental" />
           </motion.a>
