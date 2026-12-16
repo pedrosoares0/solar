@@ -49,22 +49,22 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         className={cn(
           'pointer-events-none mx-auto flex h-[56px] max-w-[1060px] items-center justify-between rounded-[14px] border border-transparent bg-transparent px-0.5 shadow-none transition-[max-width,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:pointer-events-auto lg:px-4',
           scrolled
-            ? 'lg:max-w-[1060px] lg:justify-between lg:border-white/12 lg:bg-[#0A1628]/92 lg:shadow-[0_14px_34px_-16px_rgba(4,10,20,0.7)] lg:backdrop-blur-2xl'
+            ? 'lg:max-w-[1060px] lg:justify-between lg:border-[#0A1628]/12 lg:bg-white/92 lg:shadow-[0_14px_34px_-16px_rgba(10,22,40,0.22)] lg:backdrop-blur-2xl'
             : 'lg:max-w-[820px] lg:justify-center lg:border-transparent lg:bg-transparent lg:shadow-none'
         )}
       >
-        {/* Brand Logo: Dark Navy Glass Island on mobile scroll, crisp navy over Hero sky */}
+        {/* Brand Logo: Crisp Frosted White Island on mobile scroll, clean over Hero sky */}
         <a
           href="#topo"
           className={cn(
-            'pointer-events-auto relative flex h-10 shrink-0 items-center rounded-[12px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] lg:h-8 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
+            'pointer-events-auto relative flex h-11 shrink-0 items-center rounded-[12px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] lg:h-9 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
             scrolled
-              ? 'border border-white/12 bg-[#0A1628]/92 px-3 shadow-[0_8px_20px_-8px_rgba(4,10,20,0.55)] backdrop-blur-xl'
+              ? 'border border-[#0A1628]/12 bg-white/94 px-3 shadow-[0_8px_20px_-8px_rgba(10,22,40,0.2)] backdrop-blur-xl'
               : 'border border-transparent bg-transparent px-0.5'
           )}
           aria-label="Sunnyclouds Energias Renováveis — Página inicial"
         >
-          <SunnycloudsLogo tone={scrolled ? 'light' : 'dark'} />
+          <SunnycloudsLogo tone="dark" />
         </a>
 
         {/* Clean Centered Desktop Links */}
@@ -81,7 +81,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                 className={cn(
                   'rounded-lg px-3.5 py-1.5 font-display text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]',
                   scrolled
-                    ? 'text-[#D6E0EE] hover:bg-white/[0.07] hover:text-[#F2B705]'
+                    ? 'text-[#0A1628]/82 hover:bg-[#0A1628]/[0.06] hover:text-[#0A1628]'
                     : 'text-[#0A1628]/85 hover:bg-white/45 hover:text-[#0A1628]'
                 )}
               >
@@ -124,7 +124,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             className={cn(
               'inline-flex h-10 w-10 items-center justify-center rounded-[12px] border transition-all active:scale-95 lg:hidden',
               scrolled
-                ? 'border-white/12 bg-[#0A1628]/92 text-[#F2B705] shadow-[0_8px_20px_-8px_rgba(4,10,20,0.55)] backdrop-blur-xl'
+                ? 'border-[#0A1628]/12 bg-white/94 text-[#0A1628] shadow-[0_8px_20px_-8px_rgba(10,22,40,0.2)] backdrop-blur-xl'
                 : 'border-[#0A1628]/15 bg-white/60 text-[#0A1628] backdrop-blur-md'
             )}
           >
