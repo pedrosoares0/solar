@@ -1,6 +1,6 @@
 "use client";
 
-// Market Card by Louis Studios — adapted with obsidian & brushed metallic gold surface support for W Upper Energy.
+// Market Card by Louis Studios — adapted with obsidian & brushed metallic gold surface support for EnergiCoimbra.
 
 import * as React from "react";
 
@@ -891,11 +891,11 @@ function fmtDelta(d: number) {
 
 export function MarketCard({
   data = DEFAULT_DATA,
-  value = "R$ 7.680",
+  value = "1.280 €",
   format,
   label = "Economia Anual",
   prefixLabel,
-  deltaLabel = "de redução na conta de luz.",
+  deltaLabel = "de poupança anual na fatura.",
   deltaOverride,
   deltaMode = "previous",
   deltaWords = { up: "de economia", down: "de variação", flat: "estável" },

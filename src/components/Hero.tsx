@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/energicoimbra';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
+import ParticleRays from './ui/ParticleRays';
 
 interface HeroProps {
   onOpenContact: () => void;
@@ -41,75 +42,24 @@ export function Hero({ onOpenContact }: HeroProps) {
         <div className="sky-grain absolute inset-0 opacity-[0.26] mix-blend-overlay" />
         <div className="sky-grain absolute inset-0 opacity-[0.10] mix-blend-multiply" />
 
-        {/* Subtle GPU-composited diagonal morning sunlight & optical flare from top-left */}
-        <div className="animate-sun-drift pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen">
-          <svg
-            viewBox="0 0 1440 960"
-            preserveAspectRatio="xMinYMin slice"
-            className="h-full w-full"
-            aria-hidden="true"
-          >
-            <defs>
-              {/* Soft warm sun origin bloom */}
-              <radialGradient id="hero-sun-core" cx="4%" cy="-2%" r="46%">
-                <stop offset="0%" stopColor="#FFFDF4" stopOpacity="0.82" />
-                <stop offset="28%" stopColor="#FFF3CE" stopOpacity="0.42" />
-                <stop offset="62%" stopColor="#FFE7A8" stopOpacity="0.11" />
-                <stop offset="100%" stopColor="#FFE7A8" stopOpacity="0" />
-              </radialGradient>
-
-              {/* Soft optical shaft falloff — smooth on all edges with zero filter blur cost */}
-              <radialGradient id="hero-ray-soft" cx="24%" cy="50%" r="76%">
-                <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.45" />
-                <stop offset="45%" stopColor="#FFF6D8" stopOpacity="0.18" />
-                <stop offset="80%" stopColor="#FFF6D8" stopOpacity="0.04" />
-                <stop offset="100%" stopColor="#FFF6D8" stopOpacity="0" />
-              </radialGradient>
-
-              {/* Soft optical bokeh flare */}
-              <radialGradient id="hero-flare-dot" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
-                <stop offset="55%" stopColor="#FFF4D1" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#FFF4D1" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-
-            {/* Warm upper-left sun bloom */}
-            <rect width="1440" height="960" fill="url(#hero-sun-core)" />
-
-            {/* Soft-feathered diagonal sunlight beams descending toward the solar roof */}
-            <ellipse
-              cx="310"
-              cy="220"
-              rx="620"
-              ry="135"
-              transform="rotate(34 310 220)"
-              fill="url(#hero-ray-soft)"
-              opacity="0.72"
-            />
-            <ellipse
-              cx="235"
-              cy="170"
-              rx="520"
-              ry="62"
-              transform="rotate(38 235 170)"
-              fill="url(#hero-ray-soft)"
-              opacity="0.6"
-            />
-            <ellipse
-              cx="275"
-              cy="135"
-              rx="480"
-              ry="48"
-              transform="rotate(28 275 135)"
-              fill="url(#hero-ray-soft)"
-              opacity="0.5"
-            />
-
-            {/* Whisper-subtle optical lens flare circles along the diagonal axis */}
-            <circle cx="290" cy="215" r="56" fill="url(#hero-flare-dot)" opacity="0.52" />
-            <circle cx="430" cy="322" r="24" fill="url(#hero-flare-dot)" opacity="0.58" />
-          </svg>
+        {/* Interactive WebGL2 Golden Sunbeam ParticleRays */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <ParticleRays
+            color="#ffd867"
+            particleColor="#ffd867"
+            angle={-36}
+            spread={1.35}
+            particleCount={6000}
+            sparkle={1}
+            rippleStrength={1}
+            intro={true}
+            length={1.45}
+            originX={0.8}
+            rayCount={6}
+            particleSize={1.2}
+            speed={0.45}
+            lightMode={true}
+          />
         </div>
       </motion.div>
 
@@ -126,9 +76,11 @@ export function Hero({ onOpenContact }: HeroProps) {
           className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/45 bg-[#0B0C0B] p-[3px] pr-3.5 text-[12px] font-medium text-[#F5F2EB] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.42)]"
         >
           <span className="rounded-full bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] px-2.5 py-[2px] font-mono text-[11px] font-bold uppercase tracking-tight text-[#0B0C0B]">
-            Camaquã · RS
+            Coimbra
           </span>
-          <span className="font-display text-white/92">Solar Fotovoltaica &amp; Geradores</span>
+          <span className="font-display text-white/92">
+            Solar · Instalações Elétricas · Climatização
+          </span>
         </motion.div>
 
         {/* 2. Bold Kinetic Space Grotesk Headline */}
@@ -138,12 +90,12 @@ export function Hero({ onOpenContact }: HeroProps) {
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
           className="mt-6 text-[2.55rem] font-bold leading-[1.03] tracking-[-0.04em] text-[#0B0C0B] sm:text-[3.65rem] md:text-[4.45rem]"
         >
-          A energia solar{' '}
+          Energia solar{' '}
           <span className="animate-gold-shimmer inline-block bg-gradient-to-r from-[#9E6D08] via-[#E5B83B] to-[#9E6D08] bg-clip-text pb-[0.04em] text-transparent">
-            de alta potência
+            e climatização
           </span>
           <br />
-          para a sua vida
+          com rigor em Coimbra
         </motion.h1>
 
         {/* 3. Bold Direct Subtext */}
@@ -153,11 +105,12 @@ export function Hero({ onOpenContact }: HeroProps) {
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
           className="mt-4 max-w-[540px] text-[14.5px] leading-[1.6] text-[#111311]/78 sm:text-[15.5px]"
         >
-          Projetos fotovoltaicos, estruturas de solo, geradores e arquitetura
-          BIPV em Camaquã e Costa Doce.
+          Autoconsumo fotovoltaico, coletores solares, bombas de calor, ar
+          condicionado e instalações elétricas em Coimbra.
           <span className="hidden sm:inline">
             {' '}
-            Autonomia real, engenharia industrial e máxima performance.
+            Equipa certificada em gases fluorados e elegível para apoios de
+            eficiência energética.
           </span>
         </motion.p>
 
@@ -187,7 +140,7 @@ export function Hero({ onOpenContact }: HeroProps) {
       >
         <img
           src="/images/casa.webp"
-          alt="Residência contemporânea equipada com energia solar fotovoltaica W Upper Energy"
+          alt="Moradia equipada com energia solar fotovoltaica e climatização EnergiCoimbra"
           className="block w-full min-w-[130%] -translate-x-[11.5%] select-none object-cover object-bottom sm:min-w-full sm:translate-x-0"
         />
       </motion.div>

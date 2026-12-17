@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
-import { PROJECTS, type ProjectCase } from '../data/upperenergy';
+import { PROJECTS, type ProjectCase } from '../data/energicoimbra';
 import { Reveal } from './ui/Primitives';
 
 const GROUND = '#0B0C0B';
@@ -9,7 +9,6 @@ const ENTER = 0.74;
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const easeOutCubic = (t: number) => 1 - (1 - t) * (1 - t) * (1 - t);
 
-/** How far card `j` has arrived (0 below viewport, 1 settled) at normalized progress `v`. */
 function arrived(j: number, v: number, count: number) {
   if (j <= 0) return 1;
   const span = Math.max(1, count - 1);
@@ -20,9 +19,9 @@ const ACCENT_BY_CATEGORY: Record<
   ProjectCase['category'],
   { bg: string; icon: string }
 > = {
-  'Estrutura Solo': { bg: '#E5B83B', icon: '#0B0C0B' },
-  'Geradores & Autonomia': { bg: '#E5B83B', icon: '#0B0C0B' },
-  'Empresarial & BIPV': { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Solar Fotovoltaico': { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Climatização & AQS': { bg: '#E5B83B', icon: '#0B0C0B' },
+  'Elétrica & Empresas': { bg: '#E5B83B', icon: '#0B0C0B' },
 };
 
 interface ProjectsBentoProps {
@@ -62,7 +61,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
     const update = () => {
       rafId = 0;
       const rect = deck.getBoundingClientRect();
-      // Skip DOM writes completely when section is far offscreen
       if (rect.bottom < -stageH || rect.top > stageH * 1.5) return;
 
       const v = clamp01((stickyTop - rect.top) / scrollableH);
@@ -76,7 +74,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
 
         const a = arrived(i, v, count);
 
-        // Cull offscreen cards below the viewport so the GPU doesn't composite them
         if (a <= 0.001) {
           cardEl.style.visibility = 'hidden';
           cardEl.style.transform = `translate3d(0, ${stageH}px, 0)`;
@@ -103,7 +100,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
         const rx = -(1 - a) * 22 + above * 4;
         const sc = 0.92 + 0.08 * a - above * 0.042;
 
-        // Single GPU-composited transform matrix per card (no blur, no backdrop-filter)
         cardEl.style.transform = `perspective(1800px) translate3d(0, ${yPx.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
 
         if (dimEl) {
@@ -141,25 +137,25 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
     <section
       id="projetos"
       className="relative bg-[#0B0C0B] pt-12 pb-6 text-[#F5F2EB] sm:pt-24 sm:pb-8"
-      aria-label="Projetos e obras da W Upper Energy em Camaquã e Rio Grande do Sul"
+      aria-label="Soluções e projetos da EnergiCoimbra em Coimbra"
     >
       {/* Clean Editorial Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12">
         <div className="flex flex-col gap-3.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
             <h2 className="text-[1.75rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.06] sm:text-[2.75rem] sm:leading-[1.04]">
-              Obras de{' '}
+              Soluções{' '}
               <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                alta potência
+                chave-na-mão
               </span>{' '}
-              em solo, telhado e indústria.
+              para moradias e empresas em Coimbra.
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="hidden max-w-md sm:block md:text-right">
             <p className="text-[14px] leading-relaxed text-[#9FA49C] sm:text-[14.5px]">
-              Role para explorar nossas frentes de engenharia: estruturas de
-              solo, geradores, sistemas híbridos, BIPV e montagem industrial.
+              Deslize para explorar as frentes da EnergiCoimbra: fotovoltaico,
+              coletores térmicos, bombas de calor, ar condicionado e elétrica.
             </p>
           </Reveal>
         </div>
@@ -191,7 +187,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                 className="relative overflow-hidden rounded-[24px] border border-[#E5B83B]/20 shadow-[0_26px_60px_-24px_rgba(0,0,0,0.85)] sm:rounded-[26px]"
                 style={{ background: GROUND }}
               >
-                {/* Full-bleed architectural project photography */}
                 <img
                   src={project.image}
                   alt={project.title}
@@ -200,7 +195,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   className="block h-[64svh] max-h-[510px] min-h-[400px] w-full object-cover object-center sm:aspect-[16/9] sm:h-auto sm:max-h-none sm:min-h-0"
                 />
 
-                {/* Mobile-only subtle legibility vignette so pure white text pops without any box */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[54%] bg-[#070807]/68 sm:hidden"
@@ -212,7 +206,7 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   }}
                 />
 
-                {/* Bottom-Left Copy: pure white text over photo on mobile, dark obsidian card on desktop */}
+                {/* Bottom-Left Copy */}
                 <div className="absolute right-4 bottom-[74px] left-4 z-10 p-0 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[54%] sm:rounded-[20px] sm:border sm:border-[#E5B83B]/25 sm:bg-[#121311]/94 sm:p-6 sm:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.8)] lg:max-w-[46%]">
                   <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)] sm:text-[#B3B8B0] sm:drop-shadow-none">
                     <MapPin
@@ -241,14 +235,12 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
                   </div>
                 </div>
 
-                {/* Bottom-Right Curved Cutout Action Notch */}
                 <ProjectCutoutAction
                   project={project}
                   ground={GROUND}
                   onSelectProject={onSelectProject}
                 />
 
-                {/* Soft Dimming Veil for Covered Cards Beneath */}
                 <div
                   ref={(el) => {
                     dimRefs.current[index] = el;
@@ -266,7 +258,6 @@ export function ProjectsBento({ onSelectProject }: ProjectsBentoProps) {
   );
 }
 
-/** Signature curved cutout button nestled into the bottom-right corner of each card. */
 function ProjectCutoutAction({
   project,
   ground,
@@ -305,7 +296,7 @@ function ProjectCutoutAction({
         onClick={() =>
           onSelectProject?.(`${project.category} · ${project.title}`)
         }
-        aria-label={`Solicitar orçamento semelhante a ${project.title}`}
+        aria-label={`Pedir estudo semelhante a ${project.title}`}
         className="group/btn flex items-center gap-2.5 rounded-tl-[16px] py-2 pr-1 pl-3.5 text-[#F5F2EB] outline-none sm:gap-5 sm:rounded-tl-[20px] sm:py-3.5 sm:pl-6"
         style={{ background: ground }}
       >
@@ -314,7 +305,7 @@ function ProjectCutoutAction({
             {project.category}
           </span>
           <span className="text-[10.5px] text-[#B3B8B0] underline-offset-4 group-hover/btn:text-[#FCE08B] group-hover/btn:underline group-focus-visible/btn:underline sm:text-[13.5px]">
-            Solicitar orçamento parecido
+            Pedir estudo semelhante
           </span>
         </span>
 

@@ -1484,7 +1484,7 @@ export default function FlexCarousel({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Galeria W Upper Energy em Camaquã e Rio Grande do Sul"
+      aria-label="Galeria EnergiCoimbra em Coimbra e Região Centro"
       tabIndex={0}
     >
       {captions && current && revealed && (

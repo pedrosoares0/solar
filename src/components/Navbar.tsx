@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { List, X } from '@phosphor-icons/react';
-import { COMPANY, NAV_LINKS } from '../data/upperenergy';
+import { COMPANY, NAV_LINKS } from '../data/energicoimbra';
 import { PrimaryCta, SNAPPY_EASE } from './ui/Primitives';
-import { UpperEnergyLogo } from './ui/UpperEnergyLogo';
+import { EnergicoimbraLogo } from './ui/EnergicoimbraLogo';
 import { cn } from '../lib/cn';
 
 interface NavbarProps {
@@ -50,7 +50,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           'pointer-events-none mx-auto flex h-[56px] max-w-[1060px] items-center justify-between rounded-[16px] border border-transparent bg-transparent px-0.5 shadow-none transition-[max-width,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:pointer-events-auto lg:px-4',
           scrolled
             ? 'lg:max-w-[1060px] lg:justify-between lg:border-[#E5B83B]/25 lg:bg-[#0E100E]/86 lg:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(252,224,139,0.14)] lg:backdrop-blur-2xl'
-            : 'lg:max-w-[780px] lg:justify-center lg:border-transparent lg:bg-transparent lg:shadow-none'
+            : 'lg:max-w-[820px] lg:justify-center lg:border-transparent lg:bg-transparent lg:shadow-none'
         )}
       >
         {/* Brand Logo: Obsidian Glass Island on mobile scroll, crisp dark over Hero sky */}
@@ -62,16 +62,16 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               ? 'border border-[#E5B83B]/25 bg-[#0E100E]/90 px-3 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.65)] backdrop-blur-xl'
               : 'border border-transparent bg-transparent px-0.5'
           )}
-          aria-label="W Upper Energy — Página inicial"
+          aria-label="EnergiCoimbra — Página inicial"
         >
-          <UpperEnergyLogo tone={scrolled ? 'gold' : 'dark'} />
+          <EnergicoimbraLogo tone={scrolled ? 'gold' : 'dark'} />
         </a>
 
         {/* Clean Centered Desktop Links */}
         <ul
           className={cn(
             'hidden items-center gap-1 transition-[margin] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:flex',
-            scrolled ? 'lg:ml-0' : 'lg:ml-10'
+            scrolled ? 'lg:ml-0' : 'lg:ml-9'
           )}
         >
           {NAV_LINKS.map((link) => (

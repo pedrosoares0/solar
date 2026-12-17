@@ -6,7 +6,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { Check, Clock } from '@phosphor-icons/react';
-import { PROCESS_STEPS } from '../data/upperenergy';
+import { PROCESS_STEPS } from '../data/energicoimbra';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
 
@@ -19,34 +19,34 @@ interface StepVisualMeta {
 const STEP_VISUALS: StepVisualMeta[] = [
   {
     image: '/images/about-engineering.jpg',
-    caption: 'Levantamento de consumo, área de telhado/solo e demanda de backup',
+    caption: 'Análise de fatura elétrica, telhado e necessidades térmicas no local',
     deliverables: [
-      'Estudo detalhado da conta de luz e picos de carga',
-      'Avaliação técnica de cobertura, terreno para solo ou gerador',
+      'Estudo detalhado de consumos mensais em kWh e euros',
+      'Avaliação técnica da cobertura, quadro elétrico e climatização',
     ],
   },
   {
     image: '/images/service-fotovoltaico.jpg',
-    caption: 'Projeto transparente com potência exata e retorno financeiro em reais',
+    caption: 'Dimensionamento rigoroso com produção estimada e retorno em Coimbra',
     deliverables: [
-      'Dimensionamento sob medida com equipamentos certificados',
-      'Proposta clara de economia mensal, anual e payback real',
+      'Proposta clara em euros com equipamentos certificados',
+      'Enquadramento de elegibilidade para apoios de eficiência energética',
     ],
   },
   {
     image: '/images/project-moradia.jpg',
-    caption: 'Montagem solar, estrutura metálica de solo ou gerador em alto padrão',
+    caption: 'Instalação solar, elétrica e AVAC por equipa certificada em gases fluorados',
     deliverables: [
-      'Execução limpa em telhados, solo metálico e quadros industriais',
-      'Acabamento técnico rigoroso e comissionamento completo',
+      'Montagem limpa em cobertura, quadro elétrico e bombas de calor/AVAC',
+      'Cumprimento rigoroso das normas técnicas e prazos acordados',
     ],
   },
   {
     image: '/images/service-climatizacao.jpg',
-    caption: 'Homologação na concessionária, monitoramento e suporte em Camaquã',
+    caption: 'Registo DGEG, ligação E-REDES e assistência técnica em Coimbra',
     deliverables: [
-      'Aprovação completa junto à CEEE Equatorial / RGE',
-      'Acompanhamento no celular + manutenção técnica contínua',
+      'Acompanhamento do registo UPAC e configuração de monitorização',
+      'Manutenção preventiva e apoio pós-venda local na Região Centro',
     ],
   },
 ];
@@ -56,7 +56,6 @@ export function ProcessTimeline() {
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Continuous, calm scroll-linked progression across the entire section
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start 22%', 'end 82%'],
@@ -99,14 +98,14 @@ export function ProcessTimeline() {
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
               <h2 className="text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.45rem] leading-[1.05]">
-                Do diagnóstico técnico ao sistema{' '}
+                Do primeiro estudo ao sistema{' '}
                 <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                  em plena potência.
+                  a produzir poupança.
                 </span>
               </h2>
               <p className="mt-3 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
-                Execução direta, cronograma fechado e engenharia de precisão em
-                Camaquã, Costa Doce e todo o Rio Grande do Sul.
+                Acompanhamento técnico direto em Coimbra e Região Centro — da
+                análise da fatura à instalação e assistência pós-obra.
               </p>
             </Reveal>
 
@@ -149,7 +148,6 @@ export function ProcessTimeline() {
                 </div>
               </div>
 
-              {/* Minimal Continuous Metallic Gold Progress Bar */}
               <div className="mt-2.5 px-1 pb-0.5">
                 <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                   <motion.div
@@ -224,7 +222,7 @@ export function ProcessTimeline() {
                       ))}
                     </ul>
 
-                    {/* Mobile-only inline photo below each chapter with smooth scroll-focus de-blur */}
+                    {/* Mobile-only inline photo */}
                     <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#0B0C0B] lg:hidden">
                       <img
                         src={visual.image}

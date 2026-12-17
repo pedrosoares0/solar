@@ -1,39 +1,39 @@
 import { motion } from 'motion/react';
 import {
-  Buildings,
+  Certificate,
   Lightning,
-  Wrench,
+  ShieldCheck,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/energicoimbra';
 import { Reveal, SNAPPY_EASE } from './ui/Primitives';
 
 const PILLARS = [
   {
     icon: Lightning,
-    title: 'Solar Fotovoltaica & Geradores',
+    title: 'Instalações Elétricas & Solar Integrados',
     detail:
-      'Soluções completas que unem geração fotovoltaica de alta performance e geradores de energia para casas, propriedades rurais e empresas.',
-    meta: `CNPJ ${COMPANY.cnpj}`,
+      'Especialistas em instalações elétricas (CAE 43210), autoconsumo fotovoltaico e coletores solares térmicos, eliminando falhas entre especialidades.',
+    meta: `NIF ${COMPANY.nif}`,
     illustration: '/images/battery-storage.png',
-    illustrationAlt: 'Ilustração técnica de geração solar fotovoltaica e autonomia energética',
+    illustrationAlt: 'Ilustração técnica de energia solar fotovoltaica e sistemas elétricos',
   },
   {
-    icon: Buildings,
-    title: 'Estruturas de Solo & Arquitetura BIPV',
+    icon: Certificate,
+    title: 'Certificação Gases Fluorados & AVAC',
     detail:
-      'Montagem de estruturas metálicas de solo de alta resistência e integração arquitetônica BIPV em coberturas e fachadas modernas.',
-    meta: 'Solo · BIPV · Industrial',
+      'Empresa certificada para o manuseamento de gases fluorados — garantia legal em bombas de calor, ar condicionado, ventilação e aquecimento central.',
+    meta: 'Gases Fluorados · AVAC',
     illustration: '/images/commercial-solar.png',
-    illustrationAlt: 'Ilustração técnica de módulos fotovoltaicos e estrutura metálica de solo',
+    illustrationAlt: 'Ilustração técnica de sistemas solares e climatização eficiente',
   },
   {
-    icon: Wrench,
-    title: 'Montagem Industrial & Base em Camaquã',
+    icon: ShieldCheck,
+    title: 'Fornecedor Elegível & Base em Coimbra',
     detail:
-      'Sede no Centro de Camaquã – RS com suporte próximo, obras elétricas industriais, homologação na concessionária e pós-venda ágil.',
-    meta: 'Camaquã & Costa Doce',
+      'Presença em listagens oficiais de fornecedores para apoios de eficiência energética (Fundo Ambiental), com loja e assistência técnica em Coimbra.',
+    meta: '3020-096 Coimbra',
     illustration: '/images/monitoring.png',
-    illustrationAlt: 'Ilustração técnica de monitoramento energético e suporte técnico',
+    illustrationAlt: 'Ilustração técnica de monitorização energética e assistência técnica',
   },
 ] as const;
 
@@ -48,35 +48,33 @@ export function AboutAndTestimonials() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <Reveal className="lg:col-span-7">
             <h2 className="text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-5xl lg:text-[3.3rem] leading-[1.04]">
-              Raízes em Camaquã, engenharia solar e{' '}
+              Raízes em Coimbra, rigor em{' '}
               <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                geradores
-              </span>{' '}
-              de alto impacto.
+                solar, elétrica e AVAC.
+              </span>
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-[14.5px] leading-[1.6] text-[#9FA49C] sm:text-[16.5px] sm:leading-[1.68]">
               <span className="sm:hidden">
-                Base no Centro de Camaquã – RS, levando energia solar,
-                estruturas de solo, geradores e montagem industrial para toda a
-                região.
+                Sediada em Coimbra, a EnergiCoimbra une instalações elétricas,
+                energia solar e climatização certificada numa única equipa.
               </span>
               <span className="hidden sm:inline">
-                Com sede no Centro de Camaquã – RS, a{' '}
+                Com sede em Coimbra, a{' '}
                 <strong className="font-semibold text-[#FCE08B]">
-                  {COMPANY.brand}
+                  {COMPANY.legalName}
                 </strong>{' '}
-                entrega a energia que você precisa para a sua vida: projetos
-                fotovoltaicos, estruturas metálicas de solo, geradores, BIPV e
-                montagem industrial com rigor técnico.
+                executa projetos de energia solar fotovoltaica e térmica,
+                bombas de calor, ar condicionado certificado em gases fluorados
+                e instalações elétricas com acompanhamento técnico próximo.
               </span>
             </p>
           </Reveal>
         </div>
 
-        {/* Framed Dark Obsidian 3-Column Pillar Cards with Luminous Line-Art Blueprints */}
+        {/* Framed Dark Obsidian 3-Column Pillar Cards */}
         <div className="mt-10 rounded-[28px] border border-[#E5B83B]/18 bg-[#121311] p-2.5 sm:p-3 lg:mt-12">
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3 sm:gap-3">
             {PILLARS.map((pillar, idx) => {
@@ -113,7 +111,7 @@ export function AboutAndTestimonials() {
                     </p>
                   </div>
 
-                  {/* Inverted Luminous Blueprint Line-Art over Dark Carbon */}
+                  {/* Inverted Luminous Blueprint Line-Art */}
                   <div className="mt-4 flex h-[200px] w-full items-end justify-center sm:h-[230px]">
                     <img
                       src={pillar.illustration}

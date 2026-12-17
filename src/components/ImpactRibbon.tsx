@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { IMPACT_METRICS, MARQUEE_ITEMS } from '../data/upperenergy';
+import { IMPACT_METRICS, MARQUEE_ITEMS } from '../data/energicoimbra';
 import { SNAPPY_EASE } from './ui/Primitives';
 
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
@@ -40,7 +40,7 @@ export function ImpactRibbon() {
 
   return (
     <section
-      aria-label="Indicadores W Upper Energy"
+      aria-label="Indicadores EnergiCoimbra"
       className="relative border-y border-[#E5B83B]/20 bg-[#0B0C0B]"
     >
       {/* Kinetic Brushed-Gold Ticker Ribbon */}

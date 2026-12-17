@@ -5,52 +5,52 @@ import { Reveal } from './ui/Primitives';
 
 const GALLERY_ITEMS: FlexCarouselItem[] = [
   {
-    src: '/images/project-moradia.jpg',
-    alt: 'Sistema fotovoltaico em estrutura de solo instalado pela W Upper Energy',
-    title: 'Família Konrad · Galpões',
-    subtitle: '16 módulos fotovoltaicos · Inversor 10 kW · Estrutura de Solo',
+    src: '/images/service-fotovoltaico.jpg',
+    alt: 'Instalação solar fotovoltaica residencial em cobertura inclinada',
+    title: 'Fotovoltaico Residencial',
+    subtitle: 'Autoconsumo solar dimensionado para moradias em Coimbra',
   },
   {
     src: '/images/service-aerotermia.jpg',
-    alt: 'Geradores de energia e sistemas de backup para autonomia energética',
-    title: 'Geradores & Autonomia',
-    subtitle: 'Segurança energética contínua contra quedas da rede',
-  },
-  {
-    src: '/images/project-industria.jpg',
-    alt: 'Usina solar empresarial e montagem industrial no Rio Grande do Sul',
-    title: 'Montagem Industrial & Elétrica',
-    subtitle: 'Projetos comerciais, industriais e redes de alta demanda',
+    alt: 'Bomba de calor e sistema de águas quentes sanitárias de alta eficiência',
+    title: 'Bombas de Calor & AQS',
+    subtitle: 'Aquecimento eficiente de águas e ambiente o ano inteiro',
   },
   {
     src: '/images/service-climatizacao.jpg',
-    alt: 'Arquitetura solar integrada BIPV em coberturas e fachadas modernas',
-    title: 'Arquitetura Solar BIPV',
-    subtitle: 'Módulos integrados à estética do imóvel com alta eficiência',
+    alt: 'Climatização e ar condicionado instalados por equipa certificada em gases fluorados',
+    title: 'Climatização Certificada',
+    subtitle: 'Ar condicionado e ventilação com certificação em gases fluorados',
   },
   {
-    src: '/images/service-fotovoltaico.jpg',
-    alt: 'Sistema fotovoltaico residencial instalado em cobertura inclinada',
-    title: 'Fotovoltaico Residencial',
-    subtitle: 'Geração própria de alto rendimento sob o sol do RS',
+    src: '/images/project-moradia.jpg',
+    alt: 'Moradia equipada com painéis solares e soluções térmicas integradas',
+    title: 'Coletores Solares Térmicos',
+    subtitle: 'Energia solar térmica para redução direta da fatura energética',
+  },
+  {
+    src: '/images/project-industria.jpg',
+    alt: 'Instalação elétrica e central fotovoltaica empresarial na Região Centro',
+    title: 'Empresas & Instalações Elétricas',
+    subtitle: 'CAE 43210 · Quadros, redes e autoconsumo comercial',
   },
   {
     src: '/images/gallery-solar-detail.jpg',
-    alt: 'Detalhe de painéis monocristalinos de alta potência da W Upper Energy',
-    title: 'Alta Performance',
-    subtitle: 'Módulos certificados com 25 anos de garantia de geração',
+    alt: 'Detalhe de módulos monocristalinos de elevado rendimento',
+    title: 'Máxima Eficiência',
+    subtitle: 'Equipamentos certificados e elegíveis para apoios Fundo Ambiental',
   },
   {
     src: '/images/about-engineering.jpg',
-    alt: 'Engenharia técnica e comissionamento da W Upper Energy em Camaquã',
-    title: 'Engenharia em Camaquã – RS',
-    subtitle: 'Do diagnóstico no local à homologação na concessionária',
+    alt: 'Engenharia técnica, comissionamento e assistência EnergiCoimbra',
+    title: 'Assistência em Coimbra',
+    subtitle: 'Do estudo da fatura à manutenção preventiva local',
   },
   {
     src: '/images/gallery-rs-region.jpg',
-    alt: 'Atuação da W Upper Energy em Camaquã, Costa Doce e Rio Grande do Sul',
-    title: 'Costa Doce & Rio Grande do Sul',
-    subtitle: 'Sede no Centro de Camaquã atendendo cidade e campo',
+    alt: 'Atuação EnergiCoimbra em Coimbra e Região Centro de Portugal',
+    title: 'Coimbra & Região Centro',
+    subtitle: 'Sede em 3020-096 Coimbra com resposta técnica próxima',
   },
 ];
 
@@ -71,15 +71,15 @@ export function GalleryCarousel() {
 
   return (
     <section
-      aria-label="Galeria de frentes e instalações da W Upper Energy em Camaquã e RS"
+      aria-label="Galeria de frentes e soluções EnergiCoimbra em Coimbra"
       className="relative overflow-hidden bg-[#0B0C0B] py-8 text-[#F5F2EB] sm:py-14 lg:py-16"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-10 lg:px-12">
         <Reveal>
           <h2 className="text-[1.6rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.08] sm:text-3xl">
-            No campo, na cidade e na indústria —{' '}
+            No telhado, no quadro e na climatização —{' '}
             <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-              energia de verdade.
+              rigor em Coimbra.
             </span>
           </h2>
         </Reveal>

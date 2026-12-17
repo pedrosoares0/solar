@@ -3,14 +3,14 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowUpRight,
   EnvelopeSimple,
-  InstagramLogo,
+  FacebookLogo,
   MapPin,
   Phone,
   WhatsappLogo,
 } from '@phosphor-icons/react';
-import { COMPANY } from '../data/upperenergy';
+import { COMPANY } from '../data/energicoimbra';
 import { SNAPPY_EASE } from './ui/Primitives';
-import { UpperEnergyLogo } from './ui/UpperEnergyLogo';
+import { EnergicoimbraLogo } from './ui/EnergicoimbraLogo';
 
 export function Footer() {
   const bannerRef = useRef<HTMLDivElement>(null);
@@ -23,7 +23,7 @@ export function Footer() {
 
   return (
     <footer className="relative bg-[#0B0C0B] text-[#F5F2EB]">
-      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental W Upper Energy Logo */}
+      {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental EnergiCoimbra Logo */}
       <div
         ref={bannerRef}
         className="relative flex min-h-[245px] w-full items-center justify-center overflow-hidden sm:min-h-[310px] lg:min-h-[350px]"
@@ -73,18 +73,18 @@ export function Footer() {
           />
         </motion.div>
 
-        {/* Centered Brand Stack: Monumental W Upper Energy Logo + Legal Info + Dev Credit */}
+        {/* Centered Brand Stack: Monumental EnergiCoimbra Logo + Legal Info + Dev Credit */}
         <div className="relative z-20 mx-auto flex w-full max-w-[920px] flex-col items-center px-5 pt-7 pb-12 text-center sm:px-6 sm:py-10">
           <motion.a
             href="#topo"
-            aria-label="W Upper Energy — Voltar ao topo"
+            aria-label="EnergiCoimbra — Voltar ao topo"
             initial={{ opacity: 0, y: 22, scale: 0.95, filter: 'blur(6px)' }}
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-            className="block w-[78%] max-w-[290px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015] sm:w-[78%] sm:max-w-[540px]"
+            className="inline-flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015]"
           >
-            <UpperEnergyLogo tone="monumental" />
+            <EnergicoimbraLogo tone="monumental" />
           </motion.a>
 
           {/* Compact Legal & Fiscal Line */}
@@ -99,7 +99,7 @@ export function Footer() {
               © {new Date().getFullYear()} {COMPANY.legalName}
             </p>
             <p className="font-mono text-[10px] text-[#0E100E]/78 tabular-nums sm:text-[11px]">
-              CNPJ {COMPANY.cnpj} · Camaquã – RS
+              NIF {COMPANY.nif} · CAE {COMPANY.cae} · Coimbra, Portugal
             </p>
           </motion.div>
 
@@ -194,16 +194,16 @@ export function Footer() {
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
               <a
-                href={COMPANY.instagramUrl}
+                href={COMPANY.facebookUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/12 bg-[#161715] px-3 py-1.5 text-[11.5px] font-medium text-[#F5F2EB] transition-colors hover:border-[#E5B83B]/55 hover:text-[#FCE08B] active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
-                <InstagramLogo
+                <FacebookLogo
                   weight="fill"
                   className="h-3.5 w-3.5 text-[#E5B83B]"
                 />
-                <span>{COMPANY.instagramHandle}</span>
+                <span>Facebook</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
             </div>

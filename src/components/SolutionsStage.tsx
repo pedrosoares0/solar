@@ -3,11 +3,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   Buildings,
-  Factory,
-  Gauge,
+  Drop,
+  Flame,
   HouseLine,
   Lightning,
-  Wrench,
+  Wind,
 } from '@phosphor-icons/react';
 import { Reveal } from './ui/Primitives';
 import { cn } from '../lib/cn';
@@ -21,57 +21,57 @@ interface BenefitSolutionItem {
   title: string;
   description: string;
   image: string;
-  icon: typeof Gauge;
+  icon: typeof HouseLine;
 }
 
 const BENEFIT_ITEMS: BenefitSolutionItem[] = [
   {
     id: 'fotovoltaico',
-    title: 'Energia Solar Residencial & Rural',
+    title: 'Energia Solar Fotovoltaica & Autoconsumo',
     description:
-      'Kits fotovoltaicos de alta eficiência dimensionados para cortar até 90% da conta de luz em residências, sítios e propriedades rurais.',
+      'Painéis solares dimensionados ao consumo real da sua moradia ou empresa, com opção de baterias híbridas, monitorização e registo DGEG.',
     image: '/images/service-fotovoltaico.jpg',
     icon: HouseLine,
   },
   {
-    id: 'geradores',
-    title: 'Geradores de Energia & Autonomia Total',
+    id: 'solar-termico',
+    title: 'Coletores Solares Térmicos & AQS',
     description:
-      'Soluções em geradores e sistemas híbridos para garantir energia contínua e proteção contra quedas da rede no campo, comércio e indústria.',
+      'Sistemas solares térmicos de alto rendimento para aquecimento de águas quentes sanitárias, reduzindo drasticamente o consumo de gás ou eletricidade.',
+    image: '/images/project-moradia.jpg',
+    icon: Drop,
+  },
+  {
+    id: 'bombas-calor',
+    title: 'Bombas de Calor & Aquecimento Central',
+    description:
+      'Equipamentos de elevada eficiência energética para aquecimento ambiente e AQS — soluções elegantes, silenciosas e elegíveis para apoios.',
     image: '/images/service-aerotermia.jpg',
+    icon: Flame,
+  },
+  {
+    id: 'climatizacao',
+    title: 'Ar Condicionado, Ventilação & AVAC',
+    description:
+      'Comercialização, instalação e manutenção de climatização e refrigeração por técnicos certificados para o manuseamento de gases fluorados.',
+    image: '/images/service-climatizacao.jpg',
+    icon: Wind,
+  },
+  {
+    id: 'eletrica',
+    title: 'Instalações Elétricas & Telecomunicações',
+    description:
+      'Execução e certificação de instalações elétricas (CAE 43210), quadros de proteção, redes interiores e infraestrutura técnica para edifícios.',
+    image: '/images/project-industria.jpg',
     icon: Lightning,
   },
   {
-    id: 'estrutura-solo',
-    title: 'Usinas & Estruturas Metálicas de Solo',
+    id: 'apoios-manutencao',
+    title: 'Projetos, Apoios & Manutenção Técnica',
     description:
-      'Fabricação e montagem de estruturas metálicas de solo sob medida — como nossa obra de 16 módulos e inversor 10 kW em Galpões.',
-    image: '/images/project-moradia.jpg',
-    icon: Gauge,
-  },
-  {
-    id: 'bipv',
-    title: 'Arquitetura Solar BIPV',
-    description:
-      'Integração direta de painéis solares à arquitetura de fachadas e coberturas modernas, unindo estética arrojada e geração limpa.',
-    image: '/images/service-climatizacao.jpg',
-    icon: Buildings,
-  },
-  {
-    id: 'industrial',
-    title: 'Montagem Industrial & Redes Elétricas',
-    description:
-      'Projetos empresariais de alta potência, obras de montagem industrial, adequação de quadros e redes de distribuição elétrica.',
-    image: '/images/project-industria.jpg',
-    icon: Factory,
-  },
-  {
-    id: 'manutencao',
-    title: 'Engenharia, Homologação & Manutenção',
-    description:
-      'Planejamento técnico, aprovação completa na concessionária, monitoramento e suporte especializado em Camaquã e Costa Doce.',
+      'Fornecedor elegível em programas de eficiência energética (Fundo Ambiental), com assistência técnica e manutenção preventiva em Coimbra.',
     image: '/images/about-engineering.jpg',
-    icon: Wrench,
+    icon: Buildings,
   },
 ];
 
@@ -86,15 +86,15 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.7rem] leading-[1.04]">
-            Engenharia solar e{' '}
+            Solar, elétrica e{' '}
             <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-              geradores
+              climatização
             </span>{' '}
-            sem meio-termo.
+            numa só equipa.
           </h2>
           <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
-            Do kit fotovoltaico residencial e estrutura de solo até geradores,
-            tecnologia BIPV e montagem industrial em Camaquã – RS.
+            Do autoconsumo fotovoltaico e coletores térmicos às bombas de calor,
+            ar condicionado certificado e instalações elétricas em Coimbra.
           </p>
         </Reveal>
 
