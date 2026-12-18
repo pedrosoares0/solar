@@ -42,22 +42,25 @@ export function Hero({ onOpenContact }: HeroProps) {
         <div className="sky-grain absolute inset-0 opacity-[0.26] mix-blend-overlay" />
         <div className="sky-grain absolute inset-0 opacity-[0.10] mix-blend-multiply" />
 
+        {/* Subtle sky-blue depth at top-left so translucent white rays & sparkles read cleanly */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_68%_58%_at_12%_0%,rgba(46,120,188,0.28)_0%,rgba(84,154,212,0.1)_48%,transparent_78%)]" />
+
         {/* Translucent White Sunbeam ParticleRays streaming softly from top-left */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-68">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-88">
           <ParticleRays
             color="#ffffff"
             particleColor="#ffffff"
-            intensity={0.55}
-            angle={36}
-            spread={1.75}
-            particleCount={4200}
+            intensity={1.18}
+            angle={34}
+            spread={1.6}
+            particleCount={5500}
             sparkle={1}
             rippleStrength={1}
             intro={true}
-            length={1.5}
-            originX={0.14}
+            length={1.55}
+            originX={0.18}
             rayCount={5}
-            particleSize={1.15}
+            particleSize={1.55}
             speed={0.45}
             lightMode={true}
           />
