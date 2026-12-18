@@ -46,14 +46,14 @@ export function Hero({ onOpenContact }: HeroProps) {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_68%_58%_at_12%_0%,rgba(46,120,188,0.28)_0%,rgba(84,154,212,0.1)_48%,transparent_78%)]" />
 
         {/* Warm Translucent Sunbeam ParticleRays streaming softly from top-left */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-82">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-84">
           <ParticleRays
-            color="#FFF1C2"
-            particleColor="#FFE89E"
-            intensity={0.92}
+            color="#FFDF73"
+            particleColor="#FFD44D"
+            intensity={1}
             angle={34}
             spread={1.5}
-            particleCount={5200}
+            particleCount={5400}
             sparkle={1}
             rippleStrength={1}
             intro={true}
