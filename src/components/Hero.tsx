@@ -25,7 +25,7 @@ export function Hero({ onOpenContact }: HeroProps) {
     <section
       id="topo"
       ref={sectionRef}
-      className="relative flex w-full flex-col justify-between overflow-x-clip overflow-y-hidden bg-[#0B0C0B]"
+      className="relative flex w-full flex-col justify-between overflow-x-clip overflow-y-hidden bg-[#010232]"
     >
       {/* Extended Sky Backdrop (ceu2.webp) with fine photographic grainy texture */}
       <motion.div
@@ -42,43 +42,44 @@ export function Hero({ onOpenContact }: HeroProps) {
         <div className="sky-grain absolute inset-0 opacity-[0.26] mix-blend-overlay" />
         <div className="sky-grain absolute inset-0 opacity-[0.10] mix-blend-multiply" />
 
-        {/* Interactive WebGL2 Golden Sunbeam ParticleRays */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Translucent White Sunbeam ParticleRays streaming softly from top-left */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-68">
           <ParticleRays
-            color="#ffd867"
-            particleColor="#ffd867"
-            angle={-36}
-            spread={1.35}
-            particleCount={6000}
+            color="#ffffff"
+            particleColor="#ffffff"
+            intensity={0.55}
+            angle={36}
+            spread={1.75}
+            particleCount={4200}
             sparkle={1}
             rippleStrength={1}
             intro={true}
-            length={1.45}
-            originX={0.8}
-            rayCount={6}
-            particleSize={1.2}
+            length={1.5}
+            originX={0.14}
+            rayCount={5}
+            particleSize={1.15}
             speed={0.45}
             lightMode={true}
           />
         </div>
       </motion.div>
 
-      {/* Clean Minimalist Sky Stage — calibrated so the solar roofline & upper facade peek inside 100dvh */}
+      {/* Clean Minimalist Sky Stage */}
       <motion.div
         style={{ y: copyY, opacity: copyOpacity }}
         className="relative z-10 mx-auto flex min-h-[65dvh] w-full max-w-[780px] flex-col items-center justify-center px-5 pt-28 pb-10 text-center sm:min-h-[68dvh] sm:pt-32 sm:pb-12 md:min-h-[70dvh]"
       >
-        {/* 1. Compact Solaris-style Dual-Tone Pill */}
+        {/* 1. Compact Dual-Tone Midnight + Glacial Mist Pill */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05, ease: SNAPPY_EASE }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#E5B83B]/45 bg-[#0B0C0B] p-[3px] pr-3.5 text-[12px] font-medium text-[#F5F2EB] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.42)]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#CCDADB]/45 bg-[#010232] p-[3px] pr-3.5 text-[12px] font-medium text-[#F4F8F8] shadow-[0_12px_28px_-10px_rgba(1,2,50,0.42)]"
         >
-          <span className="rounded-full bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] px-2.5 py-[2px] font-mono text-[11px] font-bold uppercase tracking-tight text-[#0B0C0B]">
+          <span className="rounded-full bg-[#CCDADB] px-2.5 py-[2px] font-mono text-[11px] font-bold uppercase tracking-tight text-[#010232]">
             Coimbra
           </span>
-          <span className="font-display text-white/92">
+          <span className="font-display text-[#F4F8F8]/95">
             Solar · Instalações Elétricas · Climatização
           </span>
         </motion.div>
@@ -88,10 +89,10 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12, ease: SNAPPY_EASE }}
-          className="mt-6 text-[2.55rem] font-bold leading-[1.03] tracking-[-0.04em] text-[#0B0C0B] sm:text-[3.65rem] md:text-[4.45rem]"
+          className="mt-6 text-[2.55rem] font-bold leading-[1.03] tracking-[-0.04em] text-[#010232] sm:text-[3.65rem] md:text-[4.45rem]"
         >
           Energia solar{' '}
-          <span className="animate-gold-shimmer inline-block bg-gradient-to-r from-[#9E6D08] via-[#E5B83B] to-[#9E6D08] bg-clip-text pb-[0.04em] text-transparent">
+          <span className="animate-gold-shimmer inline-block bg-gradient-to-r from-[#010232] via-[#2B4378] to-[#010232] bg-clip-text pb-[0.04em] text-transparent">
             e climatização
           </span>
           <br />
@@ -103,7 +104,7 @@ export function Hero({ onOpenContact }: HeroProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: SNAPPY_EASE }}
-          className="mt-4 max-w-[540px] text-[14.5px] leading-[1.6] text-[#111311]/78 sm:text-[15.5px]"
+          className="mt-4 max-w-[540px] text-[14.5px] leading-[1.6] text-[#010232]/78 sm:text-[15.5px]"
         >
           Autoconsumo fotovoltaico, coletores solares, bombas de calor, ar
           condicionado e instalações elétricas em Coimbra.
@@ -131,7 +132,7 @@ export function Hero({ onOpenContact }: HeroProps) {
         </motion.div>
       </motion.div>
 
-      {/* Full-Width Architectural Villa (casa.webp) — edge-to-edge 100% width anchored flush to bottom */}
+      {/* Full-Width Architectural Villa (casa.webp) */}
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}

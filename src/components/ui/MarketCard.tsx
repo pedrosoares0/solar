@@ -903,12 +903,12 @@ export function MarketCard({
   defaultIndex,
   onIndexChange,
   onHoverChange,
-  accent = "#E5B83B",
-  cardColor = "#161815",
-  textColor = "#F5F2EB",
-  lineColor = "#E5B83B",
-  downColor = "#B88616",
-  upColor = "#E5B83B",
+  accent = "#CCDADB",
+  cardColor = "#080B4A",
+  textColor = "#F4F8F8",
+  lineColor = "#CCDADB",
+  downColor = "#8FA5A8",
+  upColor = "#CCDADB",
   background = "transparent",
   theme = "dark",
   fill = 1,
@@ -1385,8 +1385,8 @@ export function MarketCard({
           overflow: "hidden",
           background: cardColor,
           boxShadow: isLight
-            ? `0 0 0 1px rgba(15, 20, 18, 0.08), 0 ${24 * s}px ${56 * s}px -${18 * s}px rgba(15, 20, 18, 0.14)`
-            : `inset 0 0 0 1px rgba(229, 184, 59, 0.22), 0 ${18 * s}px ${48 * s}px rgba(0, 0, 0, 0.45)`,
+            ? `0 0 0 1px rgba(1, 2, 50, 0.1), 0 ${24 * s}px ${56 * s}px -${18 * s}px rgba(1, 2, 50, 0.14)`
+            : `inset 0 0 0 1px rgba(204, 218, 219, 0.24), 0 ${18 * s}px ${48 * s}px rgba(1, 2, 50, 0.55)`,
           isolation: "isolate",
           visibility: cw > 0 ? "visible" : "hidden",
         }}

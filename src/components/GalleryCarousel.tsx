@@ -72,20 +72,20 @@ export function GalleryCarousel() {
   return (
     <section
       aria-label="Galeria de frentes e soluções EnergiCoimbra em Coimbra"
-      className="relative overflow-hidden bg-[#0B0C0B] py-8 text-[#F5F2EB] sm:py-14 lg:py-16"
+      className="relative overflow-hidden bg-[#010232] py-8 text-[#F4F8F8] sm:py-14 lg:py-16"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-10 lg:px-12">
         <Reveal>
-          <h2 className="text-[1.6rem] font-bold tracking-tight text-[#F5F2EB] leading-[1.08] sm:text-3xl">
+          <h2 className="text-[1.6rem] font-bold tracking-tight text-[#F4F8F8] leading-[1.08] sm:text-3xl">
             No telhado, no quadro e na climatização —{' '}
-            <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#EFF6F6] via-[#CCDADB] to-[#8FA5A8] bg-clip-text text-transparent">
               rigor em Coimbra.
             </span>
           </h2>
         </Reveal>
 
-        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#9FA49C]">
-          <ArrowsHorizontal weight="regular" className="h-4 w-4 text-[#E5B83B]" />
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#9AA7BD]">
+          <ArrowsHorizontal weight="regular" className="h-4 w-4 text-[#CCDADB]" />
           <span>Arraste ou clique numa imagem para ampliar</span>
         </div>
       </div>

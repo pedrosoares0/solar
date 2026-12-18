@@ -97,7 +97,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0B0C0B] text-[#F5F2EB]">
+      <div className="min-h-screen bg-[#010232] text-[#F4F8F8]">
         <Navbar onOpenContact={() => {}} />
 
         <main>

@@ -111,18 +111,18 @@ export function PrimaryCta({
   disabled = false,
 }: PrimaryCtaProps) {
   const styles = cn(
-    'group inline-flex items-center justify-between gap-3 rounded-[11px] font-display font-semibold tracking-[-0.01em] whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B83B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C0B] disabled:opacity-60 disabled:pointer-events-none',
+    'group inline-flex items-center justify-between gap-3 rounded-[11px] font-display font-semibold tracking-[-0.01em] whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCDADB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#010232] disabled:opacity-60 disabled:pointer-events-none',
     size === 'sm' && 'pl-3.5 pr-1.5 py-1.5 text-[13.5px]',
     size === 'md' && 'pl-4 pr-1.5 py-1.5 text-[14.5px]',
     size === 'lg' && 'pl-5 pr-2 py-2 text-[15px]',
     variant === 'dark' &&
-      'bg-[#131412] text-[#F5F2EB] border border-[#E5B83B]/30 shadow-[inset_0_1px_0_rgba(252,224,139,0.22),inset_0_-2px_0_rgba(0,0,0,0.6),0_12px_28px_-10px_rgba(0,0,0,0.65)] hover:border-[#E5B83B]/65 hover:bg-[#1A1C19]',
+      'bg-[#05073E] text-[#F4F8F8] border border-[#CCDADB]/30 shadow-[inset_0_1px_0_rgba(239,246,246,0.22),inset_0_-2px_0_rgba(1,2,50,0.7),0_12px_28px_-10px_rgba(1,2,50,0.65)] hover:border-[#CCDADB]/65 hover:bg-[#0A0E54]',
     variant === 'glass' &&
-      'border border-white/20 bg-white/10 text-[#F5F2EB] backdrop-blur-xl hover:bg-white/15',
+      'border border-white/20 bg-white/10 text-[#F4F8F8] backdrop-blur-xl hover:bg-white/15',
     variant === 'light' &&
-      'border border-[#E5B83B]/30 bg-[#F5F2EB] text-[#0B0C0B] hover:bg-white',
+      'border border-[#CCDADB]/40 bg-[#F4F8F8] text-[#010232] hover:bg-white',
     variant === 'solar' &&
-      'bg-gradient-to-r from-[#D4A024] via-[#F2CE63] to-[#E5B83B] text-[#0B0C0B] border border-[#FCE08B]/75 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.65),inset_0_-2px_0_rgba(128,88,8,0.38),0_14px_34px_-10px_rgba(229,184,59,0.48),0_2px_8px_rgba(0,0,0,0.28)] hover:brightness-105 hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75),0_18px_40px_-8px_rgba(229,184,59,0.58)]',
+      'bg-gradient-to-r from-[#B8CCCE] via-[#E1ECEC] to-[#CCDADB] text-[#010232] border border-white/75 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.85),inset_0_-2px_0_rgba(1,2,50,0.18),0_14px_34px_-10px_rgba(1,2,50,0.38),0_2px_8px_rgba(1,2,50,0.18)] hover:brightness-105 hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95),0_18px_38px_-10px_rgba(1,2,50,0.46)]',
     className
   );
 
@@ -130,13 +130,13 @@ export function PrimaryCta({
     'flex items-center justify-center rounded-[7px] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
     size === 'sm' ? 'h-7 w-7' : 'h-8 w-8',
     variant === 'dark' &&
-      'bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]',
+      'bg-gradient-to-br from-[#EFF6F6] to-[#9DB3B6] text-[#010232] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]',
     variant === 'glass' &&
-      'bg-[#E5B83B] text-[#0B0C0B]',
+      'bg-[#CCDADB] text-[#010232]',
     variant === 'light' &&
-      'bg-[#0B0C0B] text-[#E5B83B]',
+      'bg-[#010232] text-[#CCDADB]',
     variant === 'solar' &&
-      'bg-[#0B0C0B] text-[#F2CE63] shadow-[inset_0_1px_0_rgba(252,224,139,0.25)]'
+      'bg-[#010232] text-[#CCDADB] shadow-[inset_0_1px_0_rgba(204,218,219,0.28)]'
   );
 
   const content = (

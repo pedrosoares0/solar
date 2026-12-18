@@ -6,15 +6,15 @@
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
-  /* EnergiCoimbra Palette — Obsidian Black & Brushed Metallic Gold */
-  --color-obsidian: #0B0C0B;
-  --color-carbon: #131412;
-  --color-surface: #1A1B18;
-  --color-cream: #F5F2EB;
+  /* EnergiCoimbra Palette — Midnight Navy (#010232) & Glacial Mist (#CCDADB) */
+  --color-obsidian: #010232;
+  --color-carbon: #05073E;
+  --color-surface: #0A0E54;
+  --color-cream: #F4F8F8;
 
-  --color-gold-light: #FCE08B;
-  --color-gold: #E5B83B;
-  --color-gold-deep: #B88616;
+  --color-gold-light: #EFF6F6;
+  --color-gold: #CCDADB;
+  --color-gold-deep: #8FA5A8;
 
   /* Easing tokens */
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -48,15 +48,23 @@
   background-size: 220px 220px;
 }
 
-/* Subtle architectural gold micro-grid background */
+/* Subtle architectural mist micro-grid background on dark midnight navy */
 .gold-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(229, 184, 59, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(229, 184, 59, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(204, 218, 219, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(204, 218, 219, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Range slider styling for Savings Simulator — metallic gold knob over obsidian track */
+/* Subtle architectural navy micro-grid background on light #CCDADB section */
+.navy-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(1, 2, 50, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(1, 2, 50, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Range slider styling for Savings Simulator — glacial silver knob over midnight track */
 input[type="range"].solar-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -76,12 +84,12 @@ input[type="range"].solar-slider::-webkit-slider-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #0B0C0B;
-  border: 3.5px solid #E5B83B;
+  background: #010232;
+  border: 3.5px solid #CCDADB;
   box-shadow:
-    0 0 18px rgba(229, 184, 59, 0.42),
-    0 6px 14px -3px rgba(0, 0, 0, 0.65),
-    inset 0 1.5px 0 rgba(252, 224, 139, 0.45);
+    0 0 18px rgba(204, 218, 219, 0.38),
+    0 6px 14px -3px rgba(1, 2, 50, 0.65),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
   margin-top: -6px;
   transition: transform 160ms var(--ease-snappy), box-shadow 160ms var(--ease-snappy);
 }
@@ -89,9 +97,9 @@ input[type="range"].solar-slider::-webkit-slider-thumb {
 input[type="range"].solar-slider::-webkit-slider-thumb:hover {
   transform: scale(1.12);
   box-shadow:
-    0 0 24px rgba(229, 184, 59, 0.62),
-    0 8px 18px -3px rgba(0, 0, 0, 0.72),
-    inset 0 1.5px 0 rgba(252, 224, 139, 0.6);
+    0 0 24px rgba(204, 218, 219, 0.56),
+    0 8px 18px -3px rgba(1, 2, 50, 0.75),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6);
 }
 
 input[type="range"].solar-slider::-webkit-slider-thumb:active {
@@ -108,33 +116,16 @@ input[type="range"].solar-slider::-moz-range-thumb {
   height: 26px;
   width: 26px;
   border-radius: 9999px;
-  background: #0B0C0B;
-  border: 3.5px solid #E5B83B;
+  background: #010232;
+  border: 3.5px solid #CCDADB;
   box-shadow:
-    0 0 18px rgba(229, 184, 59, 0.42),
-    0 6px 14px -3px rgba(0, 0, 0, 0.65),
-    inset 0 1.5px 0 rgba(252, 224, 139, 0.45);
+    0 0 18px rgba(204, 218, 219, 0.38),
+    0 6px 14px -3px rgba(1, 2, 50, 0.65),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
   transition: transform 160ms var(--ease-snappy);
 }
 
-/* GPU-only diagonal sunlight breathing */
-@keyframes sun-drift {
-  0%, 100% {
-    opacity: 0.86;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(10px, 6px, 0) scale(1.02);
-  }
-}
-
-.animate-sun-drift {
-  animation: sun-drift 12s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* Kinetic metallic gold sweep on bold display text */
+/* Kinetic sweep on bold display text */
 @keyframes gold-shimmer {
   0% {
     background-position: 0% 50%;

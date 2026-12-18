@@ -81,25 +81,25 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
   return (
     <section
       id="solucoes"
-      className="gold-grid-bg relative flex min-h-[92dvh] flex-col justify-center bg-[#0B0C0B] py-14 text-[#F5F2EB] sm:py-16 lg:py-20"
+      className="gold-grid-bg relative flex min-h-[92dvh] flex-col justify-center bg-[#010232] py-14 text-[#F4F8F8] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.7rem] leading-[1.04]">
+          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-[#F4F8F8] sm:text-[2.7rem] leading-[1.04]">
             Solar, elétrica e{' '}
-            <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#EFF6F6] via-[#CCDADB] to-[#8FA5A8] bg-clip-text text-transparent">
               climatização
             </span>{' '}
             numa só equipa.
           </h2>
-          <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
+          <p className="hidden max-w-md text-[14.5px] leading-relaxed text-[#9AA7BD] sm:block">
             Do autoconsumo fotovoltaico e coletores térmicos às bombas de calor,
             ar condicionado certificado e instalações elétricas em Coimbra.
           </p>
         </Reveal>
 
-        {/* Bold Obsidian + Metallic Gold Split Showcase */}
-        <div className="mt-7 rounded-[28px] border border-[#E5B83B]/18 bg-[#121311] p-2.5 shadow-[0_32px_70px_-34px_rgba(0,0,0,0.85)] sm:p-3">
+        {/* Bold Midnight Navy + Glacial Mist Split Showcase */}
+        <div className="mt-7 rounded-[28px] border border-[#CCDADB]/18 bg-[#05073E] p-2.5 shadow-[0_32px_70px_-34px_rgba(1,2,30,0.9)] sm:p-3">
           <div className="grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-12 lg:gap-3">
             {/* Left Vertical Interactive Stack (6 cols) */}
             <div className="flex flex-col gap-2 lg:col-span-6">
@@ -117,10 +117,10 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       onSelectService(item.title);
                     }}
                     className={cn(
-                      'group w-full rounded-[16px] border px-5 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B83B]',
+                      'group w-full rounded-[16px] border px-5 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCDADB]',
                       isActive
-                        ? 'border-[#E5B83B]/45 bg-[#1B1D19] shadow-[0_14px_34px_-22px_rgba(229,184,59,0.28)]'
-                        : 'border-white/[0.06] bg-[#161715] hover:border-[#E5B83B]/25 hover:bg-[#1A1C18]'
+                        ? 'border-[#CCDADB]/45 bg-[#0C1058] shadow-[0_14px_34px_-22px_rgba(204,218,219,0.22)]'
+                        : 'border-white/[0.08] bg-[#080B4A] hover:border-[#CCDADB]/25 hover:bg-[#0B0F54]'
                     )}
                   >
                     <div className="flex items-center justify-between gap-4">
@@ -129,8 +129,8 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                           className={cn(
                             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
                             isActive
-                              ? 'bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B] shadow-[0_0_16px_rgba(229,184,59,0.35)]'
-                              : 'bg-white/[0.06] text-[#D8DCD5] group-hover:text-[#FCE08B]'
+                              ? 'bg-[#CCDADB] text-[#010232]'
+                              : 'bg-white/[0.08] text-[#D8E2EC] group-hover:text-white'
                           )}
                         >
                           <Icon weight="bold" className="h-[17px] w-[17px]" />
@@ -138,7 +138,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                         <span
                           className={cn(
                             'font-display text-[15.5px] font-semibold tracking-[-0.015em] transition-colors sm:text-[16.5px]',
-                            isActive ? 'text-[#F5F2EB]' : 'text-[#D6D9D2]'
+                            isActive ? 'text-[#F4F8F8]' : 'text-[#D6E0EB]'
                           )}
                         >
                           {item.title}
@@ -149,8 +149,8 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                         className={cn(
                           'flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-200',
                           isActive
-                            ? 'text-[#E5B83B]'
-                            : 'text-[#7C827A] group-hover:text-[#E5B83B]'
+                            ? 'text-[#CCDADB]'
+                            : 'text-[#7E8EA8] group-hover:text-[#CCDADB]'
                         )}
                         aria-hidden="true"
                       >
@@ -172,11 +172,11 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
                       )}
                     >
                       <div className="min-h-0 overflow-hidden">
-                        <p className="pt-2 pr-4 text-[13.5px] leading-relaxed text-[#A3A8A0] lg:pr-6">
+                        <p className="pt-2 pr-4 text-[13.5px] leading-relaxed text-[#A7B5C9] lg:pr-6">
                           {item.description}
                         </p>
 
-                        <div className="mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#0E100E] lg:hidden">
+                        <div className="mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#010232] lg:hidden">
                           <img
                             src={item.image}
                             alt={item.title}
@@ -199,7 +199,7 @@ export function SolutionsStage({ onSelectService }: SolutionsStageProps) {
             </div>
 
             {/* Right Clean Full-Height Photography — Desktop only */}
-            <div className="relative hidden overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0E100E] lg:col-span-6 lg:block lg:min-h-full">
+            <div className="relative hidden overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#010232] lg:col-span-6 lg:block lg:min-h-full">
               {BENEFIT_ITEMS.map((item, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (

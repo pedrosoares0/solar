@@ -1,7 +1,7 @@
 import { cn } from '../../lib/cn';
 
 interface EnergicoimbraLogoProps {
-  /** 'dark' for bright Hero sky, 'gold' for dark obsidian surfaces, 'monumental' for Footer */
+  /** 'dark' for bright Hero sky, 'gold' for dark midnight surfaces, 'monumental' for Footer */
   tone?: 'dark' | 'gold' | 'monumental';
   className?: string;
 }
@@ -34,16 +34,16 @@ export function EnergicoimbraLogo({
       >
         <defs>
           <linearGradient
-            id={`ec-gold-${tone}`}
+            id={`ec-ice-${tone}`}
             x1="8"
             y1="6"
             x2="56"
             y2="58"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#FCE08B" />
-            <stop offset="48%" stopColor="#E5B83B" />
-            <stop offset="100%" stopColor="#B07D14" />
+            <stop offset="0%" stopColor="#EFF6F6" />
+            <stop offset="48%" stopColor="#CCDADB" />
+            <stop offset="100%" stopColor="#8FA5A8" />
           </linearGradient>
         </defs>
         <rect
@@ -52,8 +52,8 @@ export function EnergicoimbraLogo({
           width="58"
           height="58"
           rx="13"
-          fill={isDarkInk ? '#0E100E' : '#111210'}
-          stroke={isDarkInk ? '#0E100E' : `url(#ec-gold-${tone})`}
+          fill={isDarkInk ? '#010232' : '#05073E'}
+          stroke={isDarkInk ? '#010232' : `url(#ec-ice-${tone})`}
           strokeWidth="3.2"
         />
         <rect
@@ -62,13 +62,13 @@ export function EnergicoimbraLogo({
           width="36"
           height="3.2"
           rx="1.6"
-          fill={`url(#ec-gold-${tone})`}
+          fill={`url(#ec-ice-${tone})`}
         />
         <text
           x="32"
           y="42"
           textAnchor="middle"
-          fill={isDarkInk ? '#F5F2EB' : `url(#ec-gold-${tone})`}
+          fill={isDarkInk ? '#F4F8F8' : `url(#ec-ice-${tone})`}
           fontFamily="'Space Grotesk', system-ui, -apple-system, sans-serif"
           fontSize="24"
           fontWeight="700"
@@ -82,7 +82,7 @@ export function EnergicoimbraLogo({
           width="24"
           height="2.6"
           rx="1.3"
-          fill={`url(#ec-gold-${tone})`}
+          fill={`url(#ec-ice-${tone})`}
         />
       </svg>
 
@@ -95,8 +95,8 @@ export function EnergicoimbraLogo({
               ? 'text-2xl sm:text-5xl lg:text-6xl'
               : 'text-[15.5px] sm:text-[17.5px]',
             isDarkInk
-              ? 'text-[#0E100E]'
-              : 'bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent'
+              ? 'text-[#010232]'
+              : 'bg-gradient-to-r from-[#EFF6F6] via-[#CCDADB] to-[#9AB0B3] bg-clip-text text-transparent'
           )}
         >
           ENERGICOIMBRA
@@ -107,7 +107,7 @@ export function EnergicoimbraLogo({
             tone === 'monumental'
               ? 'mt-1 text-[8.5px] sm:mt-1.5 sm:text-[11px]'
               : 'mt-[2px] text-[7px] sm:text-[7.5px]',
-            isDarkInk ? 'text-[#0E100E]/75' : 'text-[#E5B83B]/80'
+            isDarkInk ? 'text-[#010232]/75' : 'text-[#CCDADB]/80'
           )}
         >
           Solar · Elétrica · Climatização

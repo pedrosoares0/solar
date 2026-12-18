@@ -22,7 +22,7 @@ export function Footer() {
   const skyY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
-    <footer className="relative bg-[#0B0C0B] text-[#F5F2EB]">
+    <footer className="relative bg-[#010232] text-[#F4F8F8]">
       {/* 1. Iconic Sky Banner with Mirrored Solar Panels + Monumental EnergiCoimbra Logo */}
       <div
         ref={bannerRef}
@@ -93,12 +93,12 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.26, ease: SNAPPY_EASE }}
-            className="mt-3 space-y-0.5 text-[10.5px] leading-relaxed font-medium text-[#0E100E]/85 sm:mt-4 sm:text-xs"
+            className="mt-3 space-y-0.5 text-[10.5px] leading-relaxed font-medium text-[#010232]/85 sm:mt-4 sm:text-xs"
           >
             <p>
               © {new Date().getFullYear()} {COMPANY.legalName}
             </p>
-            <p className="font-mono text-[10px] text-[#0E100E]/78 tabular-nums sm:text-[11px]">
+            <p className="font-mono text-[10px] text-[#010232]/78 tabular-nums sm:text-[11px]">
               NIF {COMPANY.nif} · CAE {COMPANY.cae} · Coimbra, Portugal
             </p>
           </motion.div>
@@ -113,7 +113,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7, delay: 0.34, ease: SNAPPY_EASE }}
-            className="group mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-medium text-[#0E100E]/82 transition-opacity duration-200 hover:text-[#0E100E] sm:mt-2.5 sm:gap-2 sm:text-[11px]"
+            className="group mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-medium text-[#010232]/82 transition-opacity duration-200 hover:text-[#010232] sm:mt-2.5 sm:gap-2 sm:text-[11px]"
           >
             <span>Desenvolvido por</span>
             <span className="relative inline-block h-[15px] w-auto sm:h-[18px]">
@@ -124,7 +124,7 @@ export function Footer() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-[#0E100E] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                className="absolute inset-0 bg-[#010232] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
                 style={{
                   maskImage: "url('/images/logo-pedro.webp')",
                   WebkitMaskImage: "url('/images/logo-pedro.webp')",
@@ -141,29 +141,29 @@ export function Footer() {
         </div>
       </div>
 
-      {/* 2. Sleek Dark Obsidian Essential Contact Strip Below the Sky Banner */}
-      <div className="border-t border-[#E5B83B]/20 bg-[#0B0C0B]">
+      {/* 2. Sleek Midnight Navy Essential Contact Strip Below the Sky Banner */}
+      <div className="border-t border-[#CCDADB]/20 bg-[#010232]">
         <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-6 sm:px-10 sm:py-5 lg:px-12">
           <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[#D8DCD5] sm:gap-x-6 sm:text-[13.5px]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[#D8E2EC] sm:gap-x-6 sm:text-[13.5px]">
               <a
                 href={COMPANY.phoneHref}
-                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-[#FCE08B]"
+                className="inline-flex items-center gap-2 font-mono font-medium tabular-nums transition-colors hover:text-white"
               >
                 <Phone
                   weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#E5B83B]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#CCDADB]"
                 />
                 <span>{COMPANY.phone}</span>
               </a>
 
               <a
                 href={COMPANY.emailHref}
-                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#FCE08B]"
+                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-white"
               >
                 <EnvelopeSimple
                   weight="fill"
-                  className="h-3.5 w-3.5 shrink-0 text-[#E5B83B]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#CCDADB]"
                 />
                 <span>{COMPANY.email}</span>
               </a>
@@ -174,9 +174,9 @@ export function Footer() {
                 href={COMPANY.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/12 bg-[#161715] px-3 py-1.5 text-[11.5px] font-medium text-[#F5F2EB] transition-colors hover:border-[#E5B83B]/55 hover:text-[#FCE08B] active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/12 bg-[#080B4A] px-3 py-1.5 text-[11.5px] font-medium text-[#F4F8F8] transition-colors hover:border-[#CCDADB]/55 hover:text-white active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
-                <MapPin weight="fill" className="h-3.5 w-3.5 text-[#E5B83B]" />
+                <MapPin weight="fill" className="h-3.5 w-3.5 text-[#CCDADB]" />
                 <span>Google Maps</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
               </a>
@@ -184,11 +184,11 @@ export function Footer() {
                 href={COMPANY.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/12 bg-[#161715] px-3 py-1.5 text-[11.5px] font-medium text-[#F5F2EB] transition-colors hover:border-[#E5B83B]/55 hover:text-[#FCE08B] active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/12 bg-[#080B4A] px-3 py-1.5 text-[11.5px] font-medium text-[#F4F8F8] transition-colors hover:border-[#CCDADB]/55 hover:text-white active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
                 <WhatsappLogo
                   weight="fill"
-                  className="h-3.5 w-3.5 text-[#E5B83B]"
+                  className="h-3.5 w-3.5 text-[#CCDADB]"
                 />
                 <span>WhatsApp</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />
@@ -197,11 +197,11 @@ export function Footer() {
                 href={COMPANY.facebookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/12 bg-[#161715] px-3 py-1.5 text-[11.5px] font-medium text-[#F5F2EB] transition-colors hover:border-[#E5B83B]/55 hover:text-[#FCE08B] active:scale-[0.98] sm:px-3.5 sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/12 bg-[#080B4A] px-3 py-1.5 text-[11.5px] font-medium text-[#F4F8F8] transition-colors hover:border-[#CCDADB]/55 hover:text-white active:scale-[0.98] sm:px-3.5 sm:text-xs"
               >
                 <FacebookLogo
                   weight="fill"
-                  className="h-3.5 w-3.5 text-[#E5B83B]"
+                  className="h-3.5 w-3.5 text-[#CCDADB]"
                 />
                 <span>Facebook</span>
                 <ArrowUpRight weight="bold" className="h-3 w-3" />

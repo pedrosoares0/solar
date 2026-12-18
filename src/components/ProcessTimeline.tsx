@@ -51,6 +51,9 @@ const STEP_VISUALS: StepVisualMeta[] = [
   },
 ];
 
+/**
+ * Light Glacial Mist (#CCDADB) inverted contrast section to break up the dark #010232 flow.
+ */
 export function ProcessTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -90,28 +93,26 @@ export function ProcessTimeline() {
     <section
       id="processo"
       ref={sectionRef}
-      className="gold-grid-bg relative border-y border-[#E5B83B]/15 bg-[#10110F] py-16 text-[#F5F2EB] sm:py-20 lg:py-24"
+      className="navy-grid-bg relative border-y border-[#010232]/12 bg-[#CCDADB] py-16 text-[#010232] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
             <Reveal>
-              <h2 className="text-3xl font-bold tracking-tight text-[#F5F2EB] sm:text-[2.45rem] leading-[1.05]">
+              <h2 className="text-3xl font-bold tracking-tight text-[#010232] sm:text-[2.45rem] leading-[1.05]">
                 Do primeiro estudo ao sistema{' '}
-                <span className="bg-gradient-to-r from-[#FCE08B] via-[#E5B83B] to-[#C69214] bg-clip-text text-transparent">
-                  a produzir poupança.
-                </span>
+                <span className="text-[#213B70]">a produzir poupança.</span>
               </h2>
-              <p className="mt-3 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#9FA49C] sm:block">
+              <p className="mt-3 hidden max-w-[42ch] text-[14.5px] leading-relaxed text-[#010232]/75 sm:block">
                 Acompanhamento técnico direto em Coimbra e Região Centro — da
                 análise da fatura à instalação e assistência pós-obra.
               </p>
             </Reveal>
 
             {/* Desktop-only Sticky Visual Frame */}
-            <div className="mt-5 hidden overflow-hidden rounded-[22px] border border-[#E5B83B]/25 bg-[#161715] p-2 shadow-[0_28px_60px_-30px_rgba(0,0,0,0.85)] lg:block">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#0B0C0B]">
+            <div className="mt-5 hidden overflow-hidden rounded-[22px] border border-[#010232]/15 bg-[#010232] p-2 shadow-[0_26px_54px_-30px_rgba(1,2,50,0.4)] lg:block">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#05073E]">
                 {STEP_VISUALS.map((visual, i) => {
                   const isCurrent = i === activeIndex;
                   return (
@@ -131,28 +132,28 @@ export function ProcessTimeline() {
                   );
                 })}
 
-                {/* Dark Frosted Glass Caption Bar */}
-                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-[#E5B83B]/25 bg-[#0B0C0B]/74 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.8)]">
+                {/* Midnight Frosted Glass Caption Bar */}
+                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-[#CCDADB]/25 bg-[#010232]/80 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_14px_34px_-14px_rgba(1,2,30,0.8)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#E5B83B]">
+                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#CCDADB]">
                       Etapa {currentStep.step}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#D8DCD5]">
-                      <Clock weight="regular" className="h-3 w-3 text-[#E5B83B]" />
+                    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[#D8E2EC]">
+                      <Clock weight="regular" className="h-3 w-3 text-[#CCDADB]" />
                       {currentStep.duration}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[13px] font-medium text-[#F5F2EB] line-clamp-1">
+                  <p className="mt-1.5 text-[13px] font-medium text-[#F4F8F8] line-clamp-1">
                     {currentVisual.caption}
                   </p>
                 </div>
               </div>
 
               <div className="mt-2.5 px-1 pb-0.5">
-                <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-white/15">
                   <motion.div
                     style={{ scaleX: smoothProgress }}
-                    className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#C69214] via-[#E5B83B] to-[#FCE08B]"
+                    className="h-full w-full origin-left rounded-full bg-[#CCDADB]"
                   />
                 </div>
               </div>
@@ -176,8 +177,8 @@ export function ProcessTimeline() {
                     className={cn(
                       'relative flex cursor-pointer flex-col justify-between rounded-[24px] border p-6 transition-[background-color,border-color,opacity,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 lg:min-h-[36vh]',
                       isActive
-                        ? 'border-[#E5B83B]/45 bg-[#181A16] opacity-100 shadow-[0_24px_54px_-32px_rgba(229,184,59,0.22)]'
-                        : 'border-white/[0.07] bg-[#131412]/70 opacity-60 hover:border-[#E5B83B]/25 hover:opacity-90'
+                        ? 'border-[#010232]/16 bg-[#F4F8F8] opacity-100 shadow-[0_24px_54px_-32px_rgba(1,2,50,0.28)]'
+                        : 'border-[#010232]/12 bg-[#F4F8F8]/50 opacity-62 hover:border-[#010232]/24 hover:opacity-90'
                     )}
                   >
                     <div>
@@ -186,35 +187,35 @@ export function ProcessTimeline() {
                           className={cn(
                             'inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 font-mono text-xs font-bold transition-colors duration-300',
                             isActive
-                              ? 'bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B] shadow-[0_0_16px_rgba(229,184,59,0.35)]'
-                              : 'bg-white/[0.08] text-[#B3B8B0]'
+                              ? 'bg-[#010232] text-[#CCDADB]'
+                              : 'bg-[#010232]/10 text-[#010232]'
                           )}
                         >
                           {item.step}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-[1.75rem] leading-tight">
+                      <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#010232] sm:text-[1.75rem] leading-tight">
                         {item.title}
                       </h3>
 
-                      <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.55] text-[#A3A8A0] sm:mt-2.5 sm:text-[15px] sm:leading-[1.6]">
+                      <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.55] text-[#010232]/78 sm:mt-2.5 sm:text-[15px] sm:leading-[1.6]">
                         {item.description}
                       </p>
                     </div>
 
                     <ul
                       className={cn(
-                        'mt-5 hidden space-y-2 border-t border-white/[0.08] pt-4 transition-opacity duration-500 sm:block',
+                        'mt-5 hidden space-y-2 border-t border-[#010232]/10 pt-4 transition-opacity duration-500 sm:block',
                         isActive ? 'opacity-100' : 'opacity-65'
                       )}
                     >
                       {visual.deliverables.map((d) => (
                         <li
                           key={d}
-                          className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#E8E4DB]"
+                          className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#010232]"
                         >
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FCE08B] to-[#C69214] text-[#0B0C0B]">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#010232] text-[#CCDADB]">
                             <Check weight="bold" className="h-3 w-3" />
                           </span>
                           <span>{d}</span>
@@ -223,7 +224,7 @@ export function ProcessTimeline() {
                     </ul>
 
                     {/* Mobile-only inline photo */}
-                    <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#0B0C0B] lg:hidden">
+                    <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[#010232]/10 lg:hidden">
                       <img
                         src={visual.image}
                         alt={item.title}

@@ -49,17 +49,17 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         className={cn(
           'pointer-events-none mx-auto flex h-[56px] max-w-[1060px] items-center justify-between rounded-[16px] border border-transparent bg-transparent px-0.5 shadow-none transition-[max-width,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:pointer-events-auto lg:px-4',
           scrolled
-            ? 'lg:max-w-[1060px] lg:justify-between lg:border-[#E5B83B]/25 lg:bg-[#0E100E]/86 lg:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(252,224,139,0.14)] lg:backdrop-blur-2xl'
+            ? 'lg:max-w-[1060px] lg:justify-between lg:border-[#CCDADB]/25 lg:bg-[#010232]/88 lg:shadow-[0_16px_40px_-14px_rgba(1,2,50,0.75),inset_0_1px_0_rgba(204,218,219,0.16)] lg:backdrop-blur-2xl'
             : 'lg:max-w-[820px] lg:justify-center lg:border-transparent lg:bg-transparent lg:shadow-none'
         )}
       >
-        {/* Brand Logo: Obsidian Glass Island on mobile scroll, crisp dark over Hero sky */}
+        {/* Brand Logo: Midnight Navy Glass Island on mobile scroll, crisp #010232 over Hero sky */}
         <a
           href="#topo"
           className={cn(
-            'pointer-events-auto relative flex h-10 shrink-0 items-center rounded-[13px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B83B] lg:h-8 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
+            'pointer-events-auto relative flex h-10 shrink-0 items-center rounded-[13px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCDADB] lg:h-8 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
             scrolled
-              ? 'border border-[#E5B83B]/25 bg-[#0E100E]/90 px-3 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.65)] backdrop-blur-xl'
+              ? 'border border-[#CCDADB]/25 bg-[#010232]/92 px-3 shadow-[0_10px_24px_-8px_rgba(1,2,50,0.68)] backdrop-blur-xl'
               : 'border border-transparent bg-transparent px-0.5'
           )}
           aria-label="EnergiCoimbra — Página inicial"
@@ -79,10 +79,10 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               <a
                 href={link.href}
                 className={cn(
-                  'rounded-lg px-3.5 py-1.5 font-display text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B83B]',
+                  'rounded-lg px-3.5 py-1.5 font-display text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCDADB]',
                   scrolled
-                    ? 'text-[#D6D9D2]/82 hover:bg-white/[0.06] hover:text-[#FCE08B]'
-                    : 'text-[#0E100E]/82 hover:bg-white/35 hover:text-[#0E100E]'
+                    ? 'text-[#CCDADB]/85 hover:bg-white/[0.08] hover:text-white'
+                    : 'text-[#010232]/85 hover:bg-white/35 hover:text-[#010232]'
                 )}
               >
                 {link.label}
@@ -91,7 +91,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           ))}
         </ul>
 
-        {/* Action Button — collapsed while inside Hero so logo + links stay optically centered */}
+        {/* Action Button */}
         <div
           className={cn(
             'pointer-events-auto flex items-center gap-2 transition-[max-width,opacity,transform] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]',
@@ -124,8 +124,8 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             className={cn(
               'inline-flex h-10 w-10 items-center justify-center rounded-[13px] border transition-all active:scale-95 lg:hidden',
               scrolled
-                ? 'border-[#E5B83B]/25 bg-[#0E100E]/90 text-[#FCE08B] shadow-[0_8px_22px_-8px_rgba(0,0,0,0.6)] backdrop-blur-xl'
-                : 'border-white/65 bg-white/45 text-[#0E100E] backdrop-blur-md'
+                ? 'border-[#CCDADB]/25 bg-[#010232]/92 text-[#CCDADB] shadow-[0_8px_22px_-8px_rgba(1,2,50,0.65)] backdrop-blur-xl'
+                : 'border-white/65 bg-white/45 text-[#010232] backdrop-blur-md'
             )}
           >
             {mobileOpen ? (
@@ -137,7 +137,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         </div>
       </motion.nav>
 
-      {/* Mobile Dark Obsidian Glass Drawer */}
+      {/* Mobile Midnight Glass Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -145,7 +145,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: SNAPPY_EASE }}
-            className="pointer-events-auto mx-auto mt-2 max-w-[1060px] overflow-hidden rounded-[20px] border border-[#E5B83B]/25 bg-[#0E100E]/95 p-4 shadow-[0_24px_54px_-20px_rgba(0,0,0,0.8)] backdrop-blur-2xl lg:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-[1060px] overflow-hidden rounded-[20px] border border-[#CCDADB]/25 bg-[#010232]/96 p-4 shadow-[0_24px_54px_-20px_rgba(1,2,50,0.85)] backdrop-blur-2xl lg:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
@@ -153,7 +153,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                   <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-xl px-4 py-2.5 font-display text-[15px] font-medium text-[#F5F2EB] transition-colors hover:bg-white/[0.06] hover:text-[#FCE08B]"
+                    className="block rounded-xl px-4 py-2.5 font-display text-[15px] font-medium text-[#F4F8F8] transition-colors hover:bg-white/[0.08] hover:text-[#CCDADB]"
                   >
                     {link.label}
                   </a>
