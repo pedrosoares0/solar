@@ -82,7 +82,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, delay: 0.14, ease: SNAPPY_EASE }}
-            className="inline-flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015]"
+            className="block w-[72%] max-w-[260px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015] sm:w-[72%] sm:max-w-[420px]"
           >
             <EnergicoimbraLogo tone="monumental" />
           </motion.a>

@@ -49,22 +49,22 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         className={cn(
           'pointer-events-none mx-auto flex h-[56px] max-w-[1060px] items-center justify-between rounded-[16px] border border-transparent bg-transparent px-0.5 shadow-none transition-[max-width,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:pointer-events-auto lg:px-4',
           scrolled
-            ? 'lg:max-w-[1060px] lg:justify-between lg:border-[#CCDADB]/25 lg:bg-[#010232]/88 lg:shadow-[0_16px_40px_-14px_rgba(1,2,50,0.75),inset_0_1px_0_rgba(204,218,219,0.16)] lg:backdrop-blur-2xl'
+            ? 'lg:max-w-[1060px] lg:justify-between lg:border-[#010232]/12 lg:bg-[#F4F8F8]/92 lg:shadow-[0_14px_34px_-16px_rgba(1,2,50,0.28)] lg:backdrop-blur-2xl'
             : 'lg:max-w-[820px] lg:justify-center lg:border-transparent lg:bg-transparent lg:shadow-none'
         )}
       >
-        {/* Brand Logo: Midnight Navy Glass Island on mobile scroll, crisp #010232 over Hero sky */}
+        {/* Brand Logo: Crisp Frosted Light-Ice Island on mobile scroll, clean over Hero sky */}
         <a
           href="#topo"
           className={cn(
-            'pointer-events-auto relative flex h-10 shrink-0 items-center rounded-[13px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCDADB] lg:h-8 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
+            'pointer-events-auto relative flex h-11 shrink-0 items-center rounded-[13px] transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#010232] lg:h-9 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:px-0 lg:pl-1 lg:shadow-none lg:backdrop-blur-none',
             scrolled
-              ? 'border border-[#CCDADB]/25 bg-[#010232]/92 px-3 shadow-[0_10px_24px_-8px_rgba(1,2,50,0.68)] backdrop-blur-xl'
+              ? 'border border-[#010232]/12 bg-[#F4F8F8]/94 px-3 shadow-[0_8px_20px_-8px_rgba(1,2,50,0.22)] backdrop-blur-xl'
               : 'border border-transparent bg-transparent px-0.5'
           )}
           aria-label="EnergiCoimbra — Página inicial"
         >
-          <EnergicoimbraLogo tone={scrolled ? 'gold' : 'dark'} />
+          <EnergicoimbraLogo tone="dark" />
         </a>
 
         {/* Clean Centered Desktop Links */}
@@ -79,9 +79,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               <a
                 href={link.href}
                 className={cn(
-                  'rounded-lg px-3.5 py-1.5 font-display text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCDADB]',
+                  'rounded-lg px-3.5 py-1.5 font-display text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#010232]',
                   scrolled
-                    ? 'text-[#CCDADB]/85 hover:bg-white/[0.08] hover:text-white'
+                    ? 'text-[#010232]/82 hover:bg-[#010232]/[0.06] hover:text-[#010232]'
                     : 'text-[#010232]/85 hover:bg-white/35 hover:text-[#010232]'
                 )}
               >
@@ -112,7 +112,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               href="#contacto"
               onClick={onOpenContact}
               size="sm"
-              variant="solar"
+              variant="dark"
             />
           </div>
 
@@ -124,7 +124,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             className={cn(
               'inline-flex h-10 w-10 items-center justify-center rounded-[13px] border transition-all active:scale-95 lg:hidden',
               scrolled
-                ? 'border-[#CCDADB]/25 bg-[#010232]/92 text-[#CCDADB] shadow-[0_8px_22px_-8px_rgba(1,2,50,0.65)] backdrop-blur-xl'
+                ? 'border-[#010232]/12 bg-[#F4F8F8]/94 text-[#010232] shadow-[0_8px_20px_-8px_rgba(1,2,50,0.22)] backdrop-blur-xl'
                 : 'border-white/65 bg-white/45 text-[#010232] backdrop-blur-md'
             )}
           >
